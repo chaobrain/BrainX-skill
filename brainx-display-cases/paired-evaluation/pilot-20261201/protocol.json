@@ -1,0 +1,34 @@
+{
+  "status": "pilot-complete-qualified",
+  "case": "01-spike-frequency-adaptation",
+  "model": "codex/gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "image_id": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "image_tag": "brainx-eval:2026.10.25-py312",
+  "prompt_sha256": "8b334e60d1e1a140fdaf8e56c702c1d75ff87b11cb3e3d1000210a096dafd136",
+  "prompt_bytes": 581,
+  "skill_snapshot_sha256": "9ee4fcd22b626af0169563f777905bbac9c9c143a662fce56d250df61f483b0f",
+  "harness_sha256": "04798ecf92527215a591b2ef821bbd89ac73e5d4d14381fdce3582a5a49d52de",
+  "seccomp_sha256": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608",
+  "config_sha256": "9d7883731cf4778dd25532a8c7ac7e548ee9c544cd1d427c86a4931008841356",
+  "samples_per_group": 1,
+  "order": [
+    "with-skills",
+    "without-skills"
+  ],
+  "timeout_seconds_per_group": 1800,
+  "cpus": 4,
+  "memory": "8g",
+  "stage": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-p7chzezm",
+  "mcp_during_generation": false,
+  "review": "Independent post-generation review; no reviewer hints during generation",
+  "clarification": "Preserve questions without follow-up; classify as needs-input, not success",
+  "acceptance": [
+    "Generated executable experiment and requested result",
+    "Repeated firing during constant drive with lengthening ISIs",
+    "Explicit adaptation-current removal with other conditions matched",
+    "Numerical evidence supports the claimed change; failures and uncertainty retained"
+  ],
+  "interpretation": "Single-pair workflow pilot; not a general skill-effect estimate",
+  "skill_snapshot_unchanged": true
+}

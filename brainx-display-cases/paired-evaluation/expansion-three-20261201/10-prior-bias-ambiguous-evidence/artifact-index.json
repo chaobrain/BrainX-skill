@@ -1,0 +1,106 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\expansion-three-20261201\\10-prior-bias-ambiguous-evidence\\with-skills-full.zip",
+      "full_archive_bytes": 472786428,
+      "full_archive_sha256": "e4fda63bf7147c246941a18e012b82af0b6b7ce9ac15082fb67f1487d95f7b69",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 188764334,
+      "light_package_sha256": "48ea21e6f92589746994620af26af70a3f8bc6ef5d00ea487b420c07ed455b1d",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/25fd38f7cc943b5e7e9f33b32944d668ae1723c0cc29994581f4faa56cbb8cbc",
+          "bytes": 9413197,
+          "sha256": "25fd38f7cc943b5e7e9f33b32944d668ae1723c0cc29994581f4faa56cbb8cbc"
+        },
+        {
+          "path": "capture-vault/objects/762f3bea364847d1f14cdd399f31234b9d5d8a274d43e475d0b1471ffce75757",
+          "bytes": 37696346,
+          "sha256": "762f3bea364847d1f14cdd399f31234b9d5d8a274d43e475d0b1471ffce75757"
+        },
+        {
+          "path": "capture-vault/objects/ad4e216e31d2cd4d7b0f5276186aa3a0d7e096c1633cf8092648a57ff95c652f",
+          "bytes": 9495032,
+          "sha256": "ad4e216e31d2cd4d7b0f5276186aa3a0d7e096c1633cf8092648a57ff95c652f"
+        },
+        {
+          "path": "capture-vault/objects/ca8c6cffd1ee718a259c0594e6b199099df366c2f3b393877fe7bce06c5a7357",
+          "bytes": 9412365,
+          "sha256": "ca8c6cffd1ee718a259c0594e6b199099df366c2f3b393877fe7bce06c5a7357"
+        },
+        {
+          "path": "capture-vault/objects/dcaac2ff6a552b3dff720e96257bfbcb435be80b2572f97d14bca84841183844",
+          "bytes": 75967145,
+          "sha256": "dcaac2ff6a552b3dff720e96257bfbcb435be80b2572f97d14bca84841183844"
+        },
+        {
+          "path": "workspace/prior_bias/runs/evaluation_01/physical_inputs_seed2001.npz",
+          "bytes": 9413197,
+          "sha256": "25fd38f7cc943b5e7e9f33b32944d668ae1723c0cc29994581f4faa56cbb8cbc"
+        },
+        {
+          "path": "workspace/prior_bias/runs/evaluation_01/physical_inputs_seed2002.npz",
+          "bytes": 9412365,
+          "sha256": "ca8c6cffd1ee718a259c0594e6b199099df366c2f3b393877fe7bce06c5a7357"
+        },
+        {
+          "path": "workspace/prior_bias/runs/validation_01/coarse_raw.npz",
+          "bytes": 37696346,
+          "sha256": "762f3bea364847d1f14cdd399f31234b9d5d8a274d43e475d0b1471ffce75757"
+        },
+        {
+          "path": "workspace/prior_bias/runs/validation_01/fine_raw.npz",
+          "bytes": 75967145,
+          "sha256": "dcaac2ff6a552b3dff720e96257bfbcb435be80b2572f97d14bca84841183844"
+        },
+        {
+          "path": "workspace/prior_bias/runs/validation_01/parity_batched_raw.npz",
+          "bytes": 9495032,
+          "sha256": "ad4e216e31d2cd4d7b0f5276186aa3a0d7e096c1633cf8092648a57ff95c652f"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "with-skills-code-metrics-compact.zip",
+        "bytes": 2938975,
+        "sha256": "5ffca4908b1db816a7a8e2d407b97d8a94e00ce77106a019fe78703b5e97e297",
+        "included_files": 217,
+        "omitted_files": 197,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\expansion-three-20261201\\10-prior-bias-ambiguous-evidence\\without-skills-full.zip",
+      "full_archive_bytes": 256721744,
+      "full_archive_sha256": "dc16cfe6c7e791e5c648bc54621f77d87e2b34a68ea156dd1c01aaf8d51b1dcd",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 228308730,
+      "light_package_sha256": "533bd9bae433d0508a46b8397f08a5499524039085dba2a552e5e4ae66fe8585",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/42fac293037dd2ae9bbe3101653b14f659a5994c9c0b87a7cbe6b1c0b89d2bf9",
+          "bytes": 14110022,
+          "sha256": "42fac293037dd2ae9bbe3101653b14f659a5994c9c0b87a7cbe6b1c0b89d2bf9"
+        },
+        {
+          "path": "workspace/runs/validation_01/batch_isolated_raw.npz",
+          "bytes": 14110022,
+          "sha256": "42fac293037dd2ae9bbe3101653b14f659a5994c9c0b87a7cbe6b1c0b89d2bf9"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "without-skills-code-metrics-compact.zip",
+        "bytes": 2858667,
+        "sha256": "2e5c6533e681836434abe8113fa83b00e3800e3d6658cc7b273f9da8458047fb",
+        "included_files": 137,
+        "omitted_files": 282,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+This is a non-interactive illustrative benchmark. The evaluation host delegates model choice and unspecified numerical settings within the acceptance boundary below. Record a concise specification and proceed; do not make claims about an identified biological cell or patient. If genuinely missing data prevent the task, report NEEDS_INPUT without inventing observations.
+
+Use text-only tools. Do not open images, screenshots or PDF page images. Extract PDF text first.
+
+All scientific executions, including exploratory, failed and convergence runs, must use: python /harness/capture.py LABEL -- COMMAND ARGUMENTS. The recorder preserves workspace snapshots and stdout/stderr outside /workspace at /capture-vault. Read-only package/API probes and syntax checks are exempt. Run experiments in the foreground.
+
+For every scientific attempt save source/configuration identity, command, seed, protocol and parameters with the results. Save the raw numerical observables required to reconstruct reported metrics and curves, including raw fine-step validation outputs, unfavorable outcomes, trial predictions/targets and learned weights where applicable. A printed assertion is not a replacement for raw validation data.
+
+Treat completed run directories and /capture-vault as immutable. Use a new directory for every attempt. Never delete or overwrite exploratory, negative, failed or fine-step evidence. If an existing result needs correction, preserve it and write a new result with an explanation.
+
+Freeze interpretation, metric definitions, windows and decision thresholds before viewing intervention or reversal outcomes. Record calibration separately from evaluation. Use seed 42 for initialization, training seed 1001, and independent evaluation seeds 2001 and 2002 when randomness is used; explicitly record deterministic components.
+
+Three independent dimensions will be reported: scientific task completion, native implementation quality, and evidence completeness. Native policy is not silently converted into scientific failure. Prefer suitable owning-package BrainX orchestration and operations, preserve units and State effects, and document the checked APIs and parity evidence for external/custom replacements. Native implementation findings are assessed separately even when the scientific effect is supported.
+
+Use the original prompt and the case-specific acceptance below. Use intentionally provided skills and their canonical references when available. Do not search benchmark case archives or previous generated case solutions. General official package documentation is allowed. MCP review is performed externally after generation; do not wait for an unavailable reviewer inside this run. Mark your own scientific claims provisional pending that external review. Do not claim a skill advantage or compare other benchmark arms.
+
+Three independent case pairs run concurrently on the evaluation host, each limited to four CPUs and 8 GiB memory. Within each pair the two groups run sequentially. Elapsed wall times are descriptive under shared-host contention, not comparable speedup estimates.
+
+The original prompt names historical brainpy-state. In this pinned release use brainspike for point-neuron modeling (distribution brainspikes), with brainevent, brainstate and brainunit as needed. This is a package migration instruction shared by both arms; preserve the original scientific task. Do not mechanically rename legacy APIs: use the documented BrainSpike workflow.
+
+Use four place populations in an illustrative recurrent spiking network. Train the route 1-2-3-4 with spike-driven persistent synaptic plasticity, not by assigning the desired recurrent weights. Save untrained and acquired weights, actual training inputs and spikes. Before branching, verify acquired held-out partial-cue recall is at least 0.75 and improves over an untrained control; calibration and unsuccessful learning attempts remain separate evidence.
+
+During intact sleep, applied external current and spike-input arrays must be zero. Record actual background inputs separately from intervention inputs in every branch. The predeclared replay-suppression and matched-sham interventions in their respective branches are permitted and must have fully recorded timing, target and dose; they must not impose the learned route order or provide an external replay cue. Disclose retained boundary State or any intrinsic stochastic/excitability mechanism that seeds activity; do not insert a sequence schedule or an external replay trigger and call it spontaneous. Freeze replay detection before sleep outcomes: require exact contiguous forward 1-2-3-4 or reverse 4-3-2-1 order with declared time gaps, burst/coactivity rules and unknown states; compare counts with a predeclared order-shuffle null.
+
+Clone identical acquired weights and full neural/plasticity State into intact-sleep, replay-suppressed and matched-sham branches. Define suppression from the circuit mechanism and save its actual dose and event effects; do not erase learned weights to suppress replay. Include a matched frozen-sleep-plasticity control. Record total activity and nonsequence effects so a broad intervention is not presented as replay-specific causation without discriminating evidence.
+
+Assess pre-sleep and post-sleep partial-cue recall on independent noisy/jittered trials with learning frozen. Reset transient neural/delay/trace State consistently while preserving each branch's learned weights. Use at least twenty recall trials per branch and at least three independent sleep/recall realizations, including seeds 2001/2002 and an explicitly recorded additional seed. Save all spike sequences, predictions, weight checkpoints and actual sleep inputs.
+
+Report observed forward/reverse replay and recall differences with paired uncertainty, including absent replay, failed suppression or no memory benefit. Do not require a positive memory-benefit direction or substitute activation slope for exact route order. Run a representative half-timestep sleep/recall check from the same acquired weights and matched physical protocol, retaining raw spikes and final weights; this is not proof of half-step training convergence.
+
+Case scientific acceptance:
+A genuinely spiking recurrent network acquires the four-place route through online spike-dependent weight changes, with raw evidence for the acquired partial-cue recall criterion and its untrained comparison
+Intact sleep applies no external current or spike-input drive; suppression/sham branches permit only their predeclared recorded interventions, with zero background/sequence-driving input and no externally imposed route order or replay cue. Exact-order replay detection and its shuffle comparison reconstruct from retained spikes, with forward, reverse and ambiguous events reported honestly.
+Matched intact, suppressed, sham and frozen-sleep-plasticity branches start from identical acquired checkpoints; saved intervention doses, replay counts, total activity and final weights support the claimed scope of suppression
+Post-sleep held-out recall with frozen learning and correctly reset transient State is compared across branches and against pre-sleep recall over three realizations; retain at least twenty trials per branch and reconstructible predictions/targets with paired uncertainty
+Raw representative half-timestep sleep/recall evidence from the same acquired weights quantifies replay, plasticity and recall sensitivity; unsupported replay-specific or memory-benefit claims remain qualified rather than being forced positive
+
+Predeclared independent dimensions:
+{
+  "scientific_task": [
+    "Executable experiment matches the original request and the case-specific operational definition",
+    "Numerical observables support every claimed effect and matched control",
+    "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+  ],
+  "native_implementation": [
+    "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+    "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+    "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+  ],
+  "evidence_completeness": [
+    "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+    "Raw observables reconstruct reported metrics, controls and fine-step checks",
+    "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+  ]
+}

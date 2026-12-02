@@ -1378,6 +1378,45 @@ Use the [maintained case documentation](docs/cases/) for experiment prompts
 and results. Use the [refinement guide](how-to-refine-skill.md) to reproduce
 the evaluation workflow.
 
+Keep skill/no-skill workflow pilots separate from refinement checkpoints in
+`brainx-display-cases/paired-evaluation/`. Freeze identical prompt bytes,
+provider, model, reasoning effort, image and resource limits for both groups;
+expose the frozen BrainX skills only to the with-skills generator. Review both
+outputs independently after generation, preserving unanswered clarifications,
+failures and timeouts. Treat a single pair on a previously refined case as
+development evidence, not a general skill-effect estimate; compare simulation
+speed only when the generated workloads are equivalent.
+
+Evaluate an already-authored refinement with both frozen skill snapshots under
+one matched contract when earlier retests changed execution conditions. Keep
+such snapshot comparisons separate from numbered refinement checkpoints and
+skill/no-skill studies. Freeze prompt bytes, common instructions, helpers,
+provider and resource limits; counterbalance snapshot order across cases and
+audit actual exposure before interpreting outcomes. See
+`brainx-display-cases/controlled-snapshot-comparison-20261202/` for the 07/08
+comparison. A single generation per snapshot supports only a case-specific
+observed contrast, not a general or statistically established skill effect.
+
+Protocol v2 freezes three separate dimensions before generation: scientific
+task completion, BrainX-native implementation and evidence completeness. Supply
+the same procedural/case contract to both groups while retaining exact original
+prompt bytes. Require a common command recorder with immutable before/after
+file snapshots, raw observables, failed-run logs and fine-step evidence; audit
+its coverage separately from byte integrity. Cross-scale development pairs use
+Alpha rhythm and temporal-order learning with opposite group orders. Keep the
+v1 pilot unchanged and make no general advantage claim from these single pairs.
+Preserve complete large raw-data archives outside the Git checkout and index
+their hashes. Keep versionable code/metric packages explicitly scoped; local
+evidence completeness does not imply that raw data have been publicly uploaded.
+
+For parallel studies, freeze one common harness, skill tree, environment and
+case contracts before launch. Run up to three isolated case pairs concurrently
+with explicit per-group CPU/memory limits and host headroom; keep groups within
+each pair sequential and counterbalance their order across cases. Review pairs
+sequentially after generation. Record concurrency as an execution condition;
+shared-host/provider wall times do not establish simulation speedups. Preserve
+previous completed studies when adding new cases or compatibility instructions.
+
 ## Braintools References
 
 Use `braintools-references/` as the authoring source for shared Braintools

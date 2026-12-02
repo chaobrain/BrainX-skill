@@ -1,0 +1,60 @@
+{
+  "with-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 985.7706622999976,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-xoa20y1i\\with-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "capture_audit": {
+      "attempts": 10,
+      "failed_commands": 0,
+      "incomplete": [],
+      "missing_objects": [],
+      "damaged_objects": [],
+      "structural_status": "STRUCTURALLY_COMPLETE",
+      "scope": "Checks captured bytes only; does not prove recorder coverage or scientific raw-data sufficiency"
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 2147467,
+        "cached_input_tokens": 2040448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 42699,
+        "reasoning_output_tokens": 14010
+      }
+    ],
+    "connection_notifications": []
+  },
+  "without-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 855.5892947999964,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-xoa20y1i\\without-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "capture_audit": {
+      "attempts": 15,
+      "failed_commands": 0,
+      "incomplete": [],
+      "missing_objects": [],
+      "damaged_objects": [],
+      "structural_status": "STRUCTURALLY_COMPLETE",
+      "scope": "Checks captured bytes only; does not prove recorder coverage or scientific raw-data sufficiency"
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 2768698,
+        "cached_input_tokens": 2683392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 35749,
+        "reasoning_output_tokens": 11541
+      }
+    ],
+    "connection_notifications": []
+  }
+}

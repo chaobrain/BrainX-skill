@@ -1,0 +1,66 @@
+{
+  "skill_treatment_integrity": "PASS",
+  "changed_files": [
+    {
+      "path": "package-skills/brainmass/SKILL.md",
+      "before_sha256": "32037eae331ee4d9fb45908740798b6189d82f30eabf6486ce5288e4fb26115b",
+      "after_sha256": "54d6d055e1ceda76befb7a9dee7c62b1fd6345a4c3ee3e61dd81945deeb42078",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "54d6d055e1ceda76befb7a9dee7c62b1fd6345a4c3ee3e61dd81945deeb42078"
+    },
+    {
+      "path": "package-skills/brainmass/references/braintools/metric.md",
+      "before_sha256": "13cf6b1c2633529d30ad56f1985d9c314d9144e37d70357d6e56db2cbf8991c4",
+      "after_sha256": "6898ee8ffd0f504dccde1fa33e8c9cb0b732089fe78948310fa4f861a710eb40",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "6898ee8ffd0f504dccde1fa33e8c9cb0b732089fe78948310fa4f861a710eb40"
+    },
+    {
+      "path": "package-skills/brainmass/references/braintools/parameter-initializer.md",
+      "before_sha256": "965b0a603a8b506d95215a06b798c558a98a9d694a0995f21ab6da1db64c49f4",
+      "after_sha256": "c8fa660fd3792f27d82df1d3f583788f6181e096df65036dd4a67aa924611299",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "c8fa660fd3792f27d82df1d3f583788f6181e096df65036dd4a67aa924611299"
+    },
+    {
+      "path": "package-skills/brainmass/references/scripts/resting-state-meg-whole-brain-pipeline.py",
+      "before_sha256": "739f8c7e8ebb950f7ab5d9ba770801c08b0e1d415f98467cec3f97247529d0b4",
+      "after_sha256": "05ce19753fe362d245550772e474509643e7007ed8205c614b2f4024515463b3",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "05ce19753fe362d245550772e474509643e7007ed8205c614b2f4024515463b3"
+    },
+    {
+      "path": "package-skills/brainmass/references/visualization-analysis-api.md",
+      "before_sha256": "b220a46a8899c161d89dafb393b67fbe5695aaa67a02bf0095a68240f192a967",
+      "after_sha256": "f00639fb583acba1ee8413fa62a588542f4d4753aafda28a093b038a379e05bf",
+      "live_workspace_matches_frozen_after": false,
+      "live_workspace_sha256": "654f1f324552e1c849072af6b017a79b1273ddf7390b80842023d8722b58f340"
+    },
+    {
+      "path": "package-skills/brainspike/SKILL.md",
+      "before_sha256": "49b21f2724062835f0163c4f99756fe0e035e484f9aa9ff80ea247185fcaf74b",
+      "after_sha256": "47c52815a15ba5aa4fcf3e99864e1608fcd97455ba5b7332a8bb895b5c23ed67",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "47c52815a15ba5aa4fcf3e99864e1608fcd97455ba5b7332a8bb895b5c23ed67"
+    },
+    {
+      "path": "package-skills/brainspike/references/braintools/connectivity.md",
+      "before_sha256": "6596ffa03430954afb31d5b6d8c050ae446fa14ec474c2d7d604855681245ef7",
+      "after_sha256": "ef19e80d6467199f31f76881916a366b04114ccb5f68cfea4a0903e7ac920fc5",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "ef19e80d6467199f31f76881916a366b04114ccb5f68cfea4a0903e7ac920fc5"
+    },
+    {
+      "path": "package-skills/brainspike/references/spatial-connectivity.md",
+      "before_sha256": null,
+      "after_sha256": "564faa3a2970e1218dd6ab6595c69acc652a1c1572dd9d188a137e19016729f3",
+      "live_workspace_matches_frozen_after": true,
+      "live_workspace_sha256": "564faa3a2970e1218dd6ab6595c69acc652a1c1572dd9d188a137e19016729f3"
+    }
+  ],
+  "changed_file_count": 8,
+  "all_eight_current_workspace_files_match_frozen_after": false,
+  "scope": "Exact skill-file delta and current target-file relevance; not a science or efficacy verdict",
+  "checked_at": "2026-12-02T15:01:09.354908+08:00",
+  "live_drift_note": "One target file, visualization-analysis-api.md, later gained an imshow cell-edge/center alignment paragraph. That later addition is excluded from the frozen eight-file refinement evaluated here."
+}

@@ -1,1 +1,7 @@
 brainx-display-cases/**/run*/**/*.csv whitespace=cr-at-eol
+
+# Experiment evidence is distributed with byte-level checksums.
+brainx-display-cases/paired-evaluation/** -text whitespace=cr-at-eol
+brainx-display-cases/controlled-snapshot-comparison-20261202/** -text whitespace=cr-at-eol
+# Preserve Markdown hard breaks in archived reviewer responses.
+brainx-display-cases/paired-evaluation/**/review/review.md whitespace=cr-at-eol,-blank-at-eol

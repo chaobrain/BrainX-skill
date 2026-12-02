@@ -1,0 +1,68 @@
+{
+  "observed_docker_exclusion": "PASS",
+  "generation_intervals": [
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "before-skills",
+      "samples": 1289,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 2.3302476000008028,
+      "started_monotonic": 14724.7831023,
+      "ended_monotonic": 16076.6541369
+    },
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "after-skills",
+      "samples": 1717,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 3.6486604000019724,
+      "started_monotonic": 16120.3241696,
+      "ended_monotonic": 17921.1251709
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "after-skills",
+      "samples": 1408,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 3.7882290999987163,
+      "started_monotonic": 17988.2171553,
+      "ended_monotonic": 19486.0400415
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "before-skills",
+      "samples": 1630,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 4.221232500000042,
+      "started_monotonic": 19540.4404219,
+      "ended_monotonic": 21272.1437476
+    }
+  ],
+  "review_phases": {
+    "reviewing-07-cortical-wave-obstacle": {
+      "samples": 731,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 1.0724716999975499
+    },
+    "reviewing-08-binocular-rivalry": {
+      "samples": 570,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 1.0913537999986147
+    }
+  },
+  "complete_generation_driver_phases": {
+    "generating-07-cortical-wave-obstacle": {
+      "samples": 3074,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 3.6486604000019724
+    },
+    "generating-08-binocular-rivalry": {
+      "samples": 3172,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 6.266292600001179
+    }
+  },
+  "coverage_rule": "Five-second maximum gap for actual generator intervals and review phases; post-exit driver gaps are retained separately; observed peers are rejected in every phase",
+  "scope": "All visible Docker names at sampled instants; does not measure non-container host or remote-provider activity",
+  "scientific_or_native_acceptance": "Requires independent review"
+}

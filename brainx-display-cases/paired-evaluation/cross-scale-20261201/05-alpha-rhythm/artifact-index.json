@@ -1,0 +1,103 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\cross-scale-20261201\\05-alpha-rhythm\\with-skills-full.zip",
+      "full_archive_bytes": 665376521,
+      "full_archive_sha256": "692b8d9d008ea18cab12cccdea91d5accedbdb54d6f3384b4512af08e26e34b4",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 22519448,
+      "light_package_sha256": "315ade9bf4371e1fe2f78dbf188ef565162fb46315afe7d00f0f5c4f997f0eaa",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/0467085c83c5b13126a2cda359ea2ba89d5e96a1f53c167a5880a01a8b36ce0d",
+          "bytes": 48544307,
+          "sha256": "0467085c83c5b13126a2cda359ea2ba89d5e96a1f53c167a5880a01a8b36ce0d"
+        },
+        {
+          "path": "capture-vault/objects/4f22502dbe124cdcc8bc7a63874b3e90485cfc24499c47f631c1eea9188d114f",
+          "bytes": 103289442,
+          "sha256": "4f22502dbe124cdcc8bc7a63874b3e90485cfc24499c47f631c1eea9188d114f"
+        },
+        {
+          "path": "capture-vault/objects/a7b86c889e542c7d53c7589afc4e613287d7bea2866f431b63aafb8f3645fcb5",
+          "bytes": 117481009,
+          "sha256": "a7b86c889e542c7d53c7589afc4e613287d7bea2866f431b63aafb8f3645fcb5"
+        },
+        {
+          "path": "workspace/runs/02-calibration/raw.npz",
+          "bytes": 103289442,
+          "sha256": "4f22502dbe124cdcc8bc7a63874b3e90485cfc24499c47f631c1eea9188d114f"
+        },
+        {
+          "path": "workspace/runs/03-evaluation-2001/raw.npz",
+          "bytes": 117481009,
+          "sha256": "a7b86c889e542c7d53c7589afc4e613287d7bea2866f431b63aafb8f3645fcb5"
+        },
+        {
+          "path": "workspace/runs/04-half-timestep/raw.npz",
+          "bytes": 48544307,
+          "sha256": "0467085c83c5b13126a2cda359ea2ba89d5e96a1f53c167a5880a01a8b36ce0d"
+        },
+        {
+          "path": "workspace/runs/05-evaluation-2002/raw.npz",
+          "bytes": 117481009,
+          "sha256": "a7b86c889e542c7d53c7589afc4e613287d7bea2866f431b63aafb8f3645fcb5"
+        }
+      ],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\cross-scale-20261201\\05-alpha-rhythm\\without-skills-full.zip",
+      "full_archive_bytes": 519605083,
+      "full_archive_sha256": "24ed247aa31ef47cf118a5a3dcdd8e2ba8421ce4f103c4cc4f51a1261d31a34a",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 34770189,
+      "light_package_sha256": "fc594298fcdb067959aa86c3b361f6b3a7518b251fda032fe99b5d057afae674",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/3bbbad1c699ffee406b24368e506d231530237ddebd937aa1eedc9da57a32db2",
+          "bytes": 133696864,
+          "sha256": "3bbbad1c699ffee406b24368e506d231530237ddebd937aa1eedc9da57a32db2"
+        },
+        {
+          "path": "capture-vault/objects/6d7cfa196e6bb220361ca4442cb5a0bf6f52dd45739bdb2653ad1be919af98d8",
+          "bytes": 10847439,
+          "sha256": "6d7cfa196e6bb220361ca4442cb5a0bf6f52dd45739bdb2653ad1be919af98d8"
+        },
+        {
+          "path": "capture-vault/objects/e5ec2af2f44c3c6ebcb99ab373ae1a1178b3d019dbcd8df080a50b7c8269468a",
+          "bytes": 69298413,
+          "sha256": "e5ec2af2f44c3c6ebcb99ab373ae1a1178b3d019dbcd8df080a50b7c8269468a"
+        },
+        {
+          "path": "capture-vault/objects/ec59e8194783ea4d405edc921e941fdac70682da88a318b1e7729ced0f78625f",
+          "bytes": 33354101,
+          "sha256": "ec59e8194783ea4d405edc921e941fdac70682da88a318b1e7729ced0f78625f"
+        },
+        {
+          "path": "workspace/runs/calibration_001/calibration_raw.npz",
+          "bytes": 69298413,
+          "sha256": "e5ec2af2f44c3c6ebcb99ab373ae1a1178b3d019dbcd8df080a50b7c8269468a"
+        },
+        {
+          "path": "workspace/runs/evaluation_001/evaluation_raw.npz",
+          "bytes": 133696864,
+          "sha256": "3bbbad1c699ffee406b24368e506d231530237ddebd937aa1eedc9da57a32db2"
+        },
+        {
+          "path": "workspace/runs/evaluation_001/fine_raw.npz",
+          "bytes": 33354101,
+          "sha256": "ec59e8194783ea4d405edc921e941fdac70682da88a318b1e7729ced0f78625f"
+        },
+        {
+          "path": "workspace/runs/evaluation_001/scalar_native_parity_raw.npz",
+          "bytes": 10847439,
+          "sha256": "6d7cfa196e6bb220361ca4442cb5a0bf6f52dd45739bdb2653ad1be919af98d8"
+        }
+      ],
+      "archive_crc": "PASS"
+    }
+  }
+}

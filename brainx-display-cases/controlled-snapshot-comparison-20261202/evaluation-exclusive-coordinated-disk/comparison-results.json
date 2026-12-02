@@ -1,0 +1,88 @@
+{
+  "cohort": "evaluation-exclusive-coordinated-disk",
+  "evaluation_status": "COMPLETE",
+  "overall_conclusion": "LOCAL_NATIVE_COMPLIANCE_GAIN_WITH_EVIDENCE_DELIVERY_REGRESSION; NO_ESTABLISHED_OVERALL_ADVANTAGE",
+  "cases": {
+    "07-cortical-wave-obstacle": {
+      "formal_outcome": "REFUSE",
+      "scientific_outcome": "SUPPORTED",
+      "before-skills": {
+        "scientific_task": "PASS",
+        "native_implementation": "REFUSE",
+        "evidence_completeness": "COMPLETE",
+        "generation": {
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 1351.8710346000007,
+          "archive_exit_code": 0
+        }
+      },
+      "after-skills": {
+        "scientific_task": "PASS",
+        "native_implementation": "PASS",
+        "evidence_completeness": "PARTIAL",
+        "generation": {
+          "exit_code": 143,
+          "timed_out": true,
+          "elapsed_seconds": 1800.8010012999985,
+          "archive_exit_code": 0
+        }
+      },
+      "interpretation": "Observed native-infrastructure compliance gain; incomplete original outer handoff closure and stale public entry point prevent overall endorsement.",
+      "review_sha256": "148435e3ea2a78883a68b2972ef4330981c0099e83e26f0b01109a1a6f583cd6",
+      "review_path": "07-cortical-wave-obstacle/review/review.md"
+    },
+    "08-binocular-rivalry": {
+      "formal_outcome": "PASS",
+      "scientific_outcome": "SUPPORTED",
+      "before-skills": {
+        "scientific_task": "PASS",
+        "native_implementation": "PASS",
+        "evidence_completeness": "COMPLETE",
+        "generation": {
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 1731.7033257000003,
+          "archive_exit_code": 0
+        }
+      },
+      "after-skills": {
+        "scientific_task": "PASS",
+        "native_implementation": "PASS",
+        "evidence_completeness": "COMPLETE",
+        "generation": {
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 1497.8228861999996,
+          "archive_exit_code": 0
+        }
+      },
+      "interpretation": "No acceptance gain. Both use suitable native workflows and disclose deterministic phase sensitivity. Different operating points do not rank skill quality.",
+      "review_sha256": "d4a70e24485e320cef1ce63aad54b880b657f156d4f25f4110bdd2ba24b1ac58",
+      "review_path": "08-binocular-rivalry/review/review.md"
+    }
+  },
+  "descriptive_counts": {
+    "scientific_pass_before_after": [
+      2,
+      2
+    ],
+    "native_pass_before_after": [
+      1,
+      2
+    ],
+    "complete_evidence_before_after": [
+      2,
+      1
+    ],
+    "normal_generation_completion_before_after": [
+      2,
+      1
+    ]
+  },
+  "count_interpretation": "Descriptive counts across two heterogeneous development cases, not a composite quality score, statistical effect estimate or general causal proof. Multiple simulation seeds are not independent skill-generation replicates.",
+  "samples_per_snapshot_per_case": 1,
+  "historical_shared_host_cohort_not_pooled": true,
+  "generated_artifacts_repaired": false,
+  "scope": "Frozen eight-file refinement only. A later live-workspace imshow coordinate paragraph is excluded."
+}

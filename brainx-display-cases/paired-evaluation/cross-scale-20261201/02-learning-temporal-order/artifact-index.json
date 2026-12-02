@@ -1,0 +1,26 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\cross-scale-20261201\\02-learning-temporal-order\\with-skills-full.zip",
+      "full_archive_bytes": 14103379,
+      "full_archive_sha256": "4ff72b48b0d3e39a3e41d75a58c5521f56325b6707c76fe3c1e61db11b8c2be9",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 13827567,
+      "light_package_sha256": "dc34567187a98a17afe647f51e41b47a2cf520b23c4563e7f1139c51cb278df1",
+      "large_files": [],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\cross-scale-20261201\\02-learning-temporal-order\\without-skills-full.zip",
+      "full_archive_bytes": 14836883,
+      "full_archive_sha256": "760c61fe574793521a4d39a07bdc7807771fa9ed47bd47c0a95f6fb687f6e236",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 14768049,
+      "light_package_sha256": "cd24bcdc2517f931376603fefa8e2626d3b81abcc0e4f5088fdea46ee539a6cd",
+      "large_files": [],
+      "archive_crc": "PASS"
+    }
+  }
+}

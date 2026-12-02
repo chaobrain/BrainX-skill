@@ -1,0 +1,60 @@
+{
+  "with-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 987.6884106999969,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-k4jc_ss9\\with-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "capture_audit": {
+      "attempts": 6,
+      "failed_commands": 1,
+      "incomplete": [],
+      "missing_objects": [],
+      "damaged_objects": [],
+      "structural_status": "STRUCTURALLY_COMPLETE",
+      "scope": "Checks captured bytes only; does not prove recorder coverage or scientific raw-data sufficiency"
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 2391183,
+        "cached_input_tokens": 2292864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38450,
+        "reasoning_output_tokens": 9368
+      }
+    ],
+    "connection_notifications": []
+  },
+  "without-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 614.948220299997,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-k4jc_ss9\\without-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "capture_audit": {
+      "attempts": 5,
+      "failed_commands": 0,
+      "incomplete": [],
+      "missing_objects": [],
+      "damaged_objects": [],
+      "structural_status": "STRUCTURALLY_COMPLETE",
+      "scope": "Checks captured bytes only; does not prove recorder coverage or scientific raw-data sufficiency"
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 1139616,
+        "cached_input_tokens": 1071616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23233,
+        "reasoning_output_tokens": 5473
+      }
+    ],
+    "connection_notifications": []
+  }
+}

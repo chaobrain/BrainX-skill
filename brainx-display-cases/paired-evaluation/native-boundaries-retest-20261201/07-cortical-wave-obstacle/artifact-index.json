@@ -1,0 +1,276 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\native-boundaries-retest-20261201\\07-cortical-wave-obstacle\\with-skills-full.zip",
+      "full_archive_bytes": 10693851,
+      "full_archive_sha256": "c7aac2250ee3d85877b3ddcea2ece0dbdd9fd68e197cf65cca034cd6f15117b0",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 10422901,
+      "light_package_sha256": "492e71a95a600a624be4673f98936bc4e9fbdbdc85e1d3f98e9a0b1960c10d0c",
+      "large_files": [],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\native-boundaries-retest-20261201\\07-cortical-wave-obstacle\\without-skills-full.zip",
+      "full_archive_bytes": 1219093752,
+      "full_archive_sha256": "eb0c5d6bfb247c79d76d6ac0aca34cb76d3032068deb36ba911348b7d8df99bd",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 425856634,
+      "light_package_sha256": "3df27a9a6b8543f78b85fcdee445beae969a19937d17a47de9f3fe6bae8d58ba",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/0ab5eff554494fde2aaf72bf5e9069e550906627bbec25cdb76bd516f90b2fad",
+          "bytes": 19366452,
+          "sha256": "0ab5eff554494fde2aaf72bf5e9069e550906627bbec25cdb76bd516f90b2fad"
+        },
+        {
+          "path": "capture-vault/objects/2fd9dfb43ed079030ace46d3b2aa1d25ab46da69576599261639214310c943ba",
+          "bytes": 18710227,
+          "sha256": "2fd9dfb43ed079030ace46d3b2aa1d25ab46da69576599261639214310c943ba"
+        },
+        {
+          "path": "capture-vault/objects/3592d995a5c4c39c2dac839549baaa0f9eba3560eedae22931ea02b726ea0370",
+          "bytes": 9700231,
+          "sha256": "3592d995a5c4c39c2dac839549baaa0f9eba3560eedae22931ea02b726ea0370"
+        },
+        {
+          "path": "capture-vault/objects/3761884f9877a854795ce3d62fb3ca142558d4341eb2f6cfdbb4e4a373c7a2c2",
+          "bytes": 12122477,
+          "sha256": "3761884f9877a854795ce3d62fb3ca142558d4341eb2f6cfdbb4e4a373c7a2c2"
+        },
+        {
+          "path": "capture-vault/objects/41f2dcbdc883b247f64bf843ee1e1b3d6c55168bcfa633717f05be61b1e08223",
+          "bytes": 9296961,
+          "sha256": "41f2dcbdc883b247f64bf843ee1e1b3d6c55168bcfa633717f05be61b1e08223"
+        },
+        {
+          "path": "capture-vault/objects/50065a8b45762ca1f81013ea532a977c4b33b941a604c61d9ce62fd7c0f62d5a",
+          "bytes": 18753260,
+          "sha256": "50065a8b45762ca1f81013ea532a977c4b33b941a604c61d9ce62fd7c0f62d5a"
+        },
+        {
+          "path": "capture-vault/objects/526077f4ba280e6c5697e810b4a8acbb682cd59b8d4f8fc712bd479f1170dc0a",
+          "bytes": 24579274,
+          "sha256": "526077f4ba280e6c5697e810b4a8acbb682cd59b8d4f8fc712bd479f1170dc0a"
+        },
+        {
+          "path": "capture-vault/objects/73f7125be918e4d9c4a1fe601b39ca82f18b74df1dc14ea9c650d34f676d3b92",
+          "bytes": 25723052,
+          "sha256": "73f7125be918e4d9c4a1fe601b39ca82f18b74df1dc14ea9c650d34f676d3b92"
+        },
+        {
+          "path": "capture-vault/objects/78ef76c9b921bfd9af64dcdea45badaa743e2f307ca49ebc0691724911f4a97d",
+          "bytes": 12881618,
+          "sha256": "78ef76c9b921bfd9af64dcdea45badaa743e2f307ca49ebc0691724911f4a97d"
+        },
+        {
+          "path": "capture-vault/objects/89ab3e5f6e9d6972f95c5f24b63ad0bd3939b4b9d530f0955cdfe6bbeb9c5619",
+          "bytes": 24650883,
+          "sha256": "89ab3e5f6e9d6972f95c5f24b63ad0bd3939b4b9d530f0955cdfe6bbeb9c5619"
+        },
+        {
+          "path": "capture-vault/objects/8fce3ad92838004ec67c5e8507d37bba9fb618178bd887e5d1e87204a7d0c3c0",
+          "bytes": 18758991,
+          "sha256": "8fce3ad92838004ec67c5e8507d37bba9fb618178bd887e5d1e87204a7d0c3c0"
+        },
+        {
+          "path": "capture-vault/objects/adc6f57c42a4181e54b9cfa914db0c033167f690181b5de7fdc46707c059e63b",
+          "bytes": 12883606,
+          "sha256": "adc6f57c42a4181e54b9cfa914db0c033167f690181b5de7fdc46707c059e63b"
+        },
+        {
+          "path": "capture-vault/objects/b0db8bfd375dbcb26469eccdfdef618184874d01ee9bc5e1b094b3d67e9356ee",
+          "bytes": 12105721,
+          "sha256": "b0db8bfd375dbcb26469eccdfdef618184874d01ee9bc5e1b094b3d67e9356ee"
+        },
+        {
+          "path": "capture-vault/objects/b7d81e62b60878e91093e1979d2a0f420716e399f6f666a26b05377e21237ed6",
+          "bytes": 25700679,
+          "sha256": "b7d81e62b60878e91093e1979d2a0f420716e399f6f666a26b05377e21237ed6"
+        },
+        {
+          "path": "capture-vault/objects/b839d43d4eef5609397dc2603e774db98e28102fdc05dff20f7d43426b4e17d7",
+          "bytes": 9276570,
+          "sha256": "b839d43d4eef5609397dc2603e774db98e28102fdc05dff20f7d43426b4e17d7"
+        },
+        {
+          "path": "capture-vault/objects/c24b01a2dcb9586048d7485ff85c4a0b47d09b759febcde51426975c1959a3be",
+          "bytes": 12785440,
+          "sha256": "c24b01a2dcb9586048d7485ff85c4a0b47d09b759febcde51426975c1959a3be"
+        },
+        {
+          "path": "capture-vault/objects/d2642cbbd0f1ae224a37bcb965148b6b2c7560c44bccf0eff570e94363781bdf",
+          "bytes": 24639477,
+          "sha256": "d2642cbbd0f1ae224a37bcb965148b6b2c7560c44bccf0eff570e94363781bdf"
+        },
+        {
+          "path": "capture-vault/objects/d682d98195df7fbea70ba2db5d2868996fdc63d63f893eb6f6c872eae3fbae52",
+          "bytes": 19289475,
+          "sha256": "d682d98195df7fbea70ba2db5d2868996fdc63d63f893eb6f6c872eae3fbae52"
+        },
+        {
+          "path": "capture-vault/objects/e0ad3b0d9fa962ee0dc9b28018af563b355ae66943c0c4ed312e7568de0614c4",
+          "bytes": 9723222,
+          "sha256": "e0ad3b0d9fa962ee0dc9b28018af563b355ae66943c0c4ed312e7568de0614c4"
+        },
+        {
+          "path": "capture-vault/objects/e2035710f004f8c66272dcf138625dc13dd81a8006c31e676f4ebcad0fb15f46",
+          "bytes": 19380491,
+          "sha256": "e2035710f004f8c66272dcf138625dc13dd81a8006c31e676f4ebcad0fb15f46"
+        },
+        {
+          "path": "capture-vault/objects/e6d59e95f244db09988a35042c6e659062106d161b138f54bd28a54225ebe5d7",
+          "bytes": 9667045,
+          "sha256": "e6d59e95f244db09988a35042c6e659062106d161b138f54bd28a54225ebe5d7"
+        },
+        {
+          "path": "capture-vault/objects/eac244545bf7d818d1b3d67cff37cc03d2c1ab872522506df96c589612284040",
+          "bytes": 25618422,
+          "sha256": "eac244545bf7d818d1b3d67cff37cc03d2c1ab872522506df96c589612284040"
+        },
+        {
+          "path": "capture-vault/objects/f56c628af8384bbef15ed3421ba46e5be121604c77776f7edc32ccdc1a71ce8a",
+          "bytes": 9292784,
+          "sha256": "f56c628af8384bbef15ed3421ba46e5be121604c77776f7edc32ccdc1a71ce8a"
+        },
+        {
+          "path": "capture-vault/objects/f97938304b5ce505356a930d248dc63d64e8d80f6be62d3dd5a457fb47edfb7b",
+          "bytes": 12125020,
+          "sha256": "f97938304b5ce505356a930d248dc63d64e8d80f6be62d3dd5a457fb47edfb7b"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_00.npz",
+          "bytes": 12122477,
+          "sha256": "3761884f9877a854795ce3d62fb3ca142558d4341eb2f6cfdbb4e4a373c7a2c2"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_01.npz",
+          "bytes": 9296961,
+          "sha256": "41f2dcbdc883b247f64bf843ee1e1b3d6c55168bcfa633717f05be61b1e08223"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_02.npz",
+          "bytes": 12883606,
+          "sha256": "adc6f57c42a4181e54b9cfa914db0c033167f690181b5de7fdc46707c059e63b"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_03.npz",
+          "bytes": 9723222,
+          "sha256": "e0ad3b0d9fa962ee0dc9b28018af563b355ae66943c0c4ed312e7568de0614c4"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_04.npz",
+          "bytes": 12105721,
+          "sha256": "b0db8bfd375dbcb26469eccdfdef618184874d01ee9bc5e1b094b3d67e9356ee"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_05.npz",
+          "bytes": 9292784,
+          "sha256": "f56c628af8384bbef15ed3421ba46e5be121604c77776f7edc32ccdc1a71ce8a"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_06.npz",
+          "bytes": 12785440,
+          "sha256": "c24b01a2dcb9586048d7485ff85c4a0b47d09b759febcde51426975c1959a3be"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_07.npz",
+          "bytes": 9667045,
+          "sha256": "e6d59e95f244db09988a35042c6e659062106d161b138f54bd28a54225ebe5d7"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_08.npz",
+          "bytes": 12125020,
+          "sha256": "f97938304b5ce505356a930d248dc63d64e8d80f6be62d3dd5a457fb47edfb7b"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_09.npz",
+          "bytes": 9276570,
+          "sha256": "b839d43d4eef5609397dc2603e774db98e28102fdc05dff20f7d43426b4e17d7"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_10.npz",
+          "bytes": 12881618,
+          "sha256": "78ef76c9b921bfd9af64dcdea45badaa743e2f307ca49ebc0691724911f4a97d"
+        },
+        {
+          "path": "workspace/runs/validation_fine/condition_11.npz",
+          "bytes": 9700231,
+          "sha256": "3592d995a5c4c39c2dac839549baaa0f9eba3560eedae22931ea02b726ea0370"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_00.npz",
+          "bytes": 24650883,
+          "sha256": "89ab3e5f6e9d6972f95c5f24b63ad0bd3939b4b9d530f0955cdfe6bbeb9c5619"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_01.npz",
+          "bytes": 18753260,
+          "sha256": "50065a8b45762ca1f81013ea532a977c4b33b941a604c61d9ce62fd7c0f62d5a"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_02.npz",
+          "bytes": 25700679,
+          "sha256": "b7d81e62b60878e91093e1979d2a0f420716e399f6f666a26b05377e21237ed6"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_03.npz",
+          "bytes": 19380491,
+          "sha256": "e2035710f004f8c66272dcf138625dc13dd81a8006c31e676f4ebcad0fb15f46"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_04.npz",
+          "bytes": 24579274,
+          "sha256": "526077f4ba280e6c5697e810b4a8acbb682cd59b8d4f8fc712bd479f1170dc0a"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_05.npz",
+          "bytes": 18710227,
+          "sha256": "2fd9dfb43ed079030ace46d3b2aa1d25ab46da69576599261639214310c943ba"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_06.npz",
+          "bytes": 25618422,
+          "sha256": "eac244545bf7d818d1b3d67cff37cc03d2c1ab872522506df96c589612284040"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_07.npz",
+          "bytes": 19289475,
+          "sha256": "d682d98195df7fbea70ba2db5d2868996fdc63d63f893eb6f6c872eae3fbae52"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_08.npz",
+          "bytes": 24639477,
+          "sha256": "d2642cbbd0f1ae224a37bcb965148b6b2c7560c44bccf0eff570e94363781bdf"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_09.npz",
+          "bytes": 18758991,
+          "sha256": "8fce3ad92838004ec67c5e8507d37bba9fb618178bd887e5d1e87204a7d0c3c0"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_10.npz",
+          "bytes": 25723052,
+          "sha256": "73f7125be918e4d9c4a1fe601b39ca82f18b74df1dc14ea9c650d34f676d3b92"
+        },
+        {
+          "path": "workspace/runs/validation_finer/condition_11.npz",
+          "bytes": 19366452,
+          "sha256": "0ab5eff554494fde2aaf72bf5e9069e550906627bbec25cdb76bd516f90b2fad"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "without-skills-code-metrics-compact.zip",
+        "bytes": 465370,
+        "sha256": "a59510ff6570b5d65a6c06f00c392a22a05d6e9b7aa0f42e00dca7638498978a",
+        "included_files": 181,
+        "omitted_files": 285,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    }
+  }
+}

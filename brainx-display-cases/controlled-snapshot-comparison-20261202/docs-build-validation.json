@@ -1,0 +1,18 @@
+{
+  "command": [
+    "D:\\work\\BrainX-skill\\.venv-docs\\Scripts\\python.exe",
+    "-m",
+    "sphinx",
+    "-W",
+    "--keep-going",
+    "-b",
+    "html",
+    "-w",
+    "D:\\work\\BrainX-skill\\brainx-display-cases\\controlled-snapshot-comparison-20261202\\docs-warnings.txt",
+    "docs",
+    "D:\\work\\BrainX-skill\\brainx-display-cases\\controlled-snapshot-comparison-20261202\\docs-build"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 20.326385736465454,
+  "scope": "Final strict documentation build after current-cohort case-page/report/package updates; no rendered images viewed"
+}

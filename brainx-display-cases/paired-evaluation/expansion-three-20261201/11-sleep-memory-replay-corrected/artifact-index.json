@@ -1,0 +1,186 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\expansion-three-20261201\\11-sleep-memory-replay-corrected\\with-skills-full.zip",
+      "full_archive_bytes": 990425044,
+      "full_archive_sha256": "7b08b972e4e9fede369ff7e33a45bc82ab4a3e41dc45f658c92da6c7338b924a",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 404993183,
+      "light_package_sha256": "0e2e788b100128ec8b810d941e85eeb7e7ed836551e9719db9f804bef56ffa46",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/1b6007222496100ecfcdcf39c5e4f51d19623a05b1907630ca0038cc1ceeed16",
+          "bytes": 10600100,
+          "sha256": "1b6007222496100ecfcdcf39c5e4f51d19623a05b1907630ca0038cc1ceeed16"
+        },
+        {
+          "path": "capture-vault/objects/217956b7a679c1b8e83c67322da86533d84b87649fb393fdf332a99cb11d9735",
+          "bytes": 10230639,
+          "sha256": "217956b7a679c1b8e83c67322da86533d84b87649fb393fdf332a99cb11d9735"
+        },
+        {
+          "path": "capture-vault/objects/39882671ad6e7e98de85fe33d2f250f667c15576aa8ef5acf7548291dd59420f",
+          "bytes": 72863126,
+          "sha256": "39882671ad6e7e98de85fe33d2f250f667c15576aa8ef5acf7548291dd59420f"
+        },
+        {
+          "path": "capture-vault/objects/524e82cfe70f9308cf18d92b446fcfd41a945b9b250cbd9d3f8a7ee6f2d695cb",
+          "bytes": 10300209,
+          "sha256": "524e82cfe70f9308cf18d92b446fcfd41a945b9b250cbd9d3f8a7ee6f2d695cb"
+        },
+        {
+          "path": "capture-vault/objects/58888d3eaf25a30e56c41ca9ff23085fe1e0abf7c6c2c925bef3b05a87f6e9e3",
+          "bytes": 36282378,
+          "sha256": "58888d3eaf25a30e56c41ca9ff23085fe1e0abf7c6c2c925bef3b05a87f6e9e3"
+        },
+        {
+          "path": "capture-vault/objects/638c95e0fefc23dc02bbdbe90e3fe08c4dc79aa8e8684b5a95eccbc663630292",
+          "bytes": 9174584,
+          "sha256": "638c95e0fefc23dc02bbdbe90e3fe08c4dc79aa8e8684b5a95eccbc663630292"
+        },
+        {
+          "path": "capture-vault/objects/69767869e9477af35f909f6fe9c83b7ab407f1953d4a65ce61591f6c7a02170e",
+          "bytes": 36386185,
+          "sha256": "69767869e9477af35f909f6fe9c83b7ab407f1953d4a65ce61591f6c7a02170e"
+        },
+        {
+          "path": "capture-vault/objects/6f68d025041d68c7231ea6fec1acf6851339ec207084c3c64db83f67bdd47523",
+          "bytes": 10616013,
+          "sha256": "6f68d025041d68c7231ea6fec1acf6851339ec207084c3c64db83f67bdd47523"
+        },
+        {
+          "path": "capture-vault/objects/7d207a33d05d4d658da950bd672ec7956c78625774ccf129981e68f22a660c90",
+          "bytes": 10230639,
+          "sha256": "7d207a33d05d4d658da950bd672ec7956c78625774ccf129981e68f22a660c90"
+        },
+        {
+          "path": "capture-vault/objects/8500143f733e6f261c59179ddc4ef99997afcff3aa47651f87d818193aa33c91",
+          "bytes": 10367165,
+          "sha256": "8500143f733e6f261c59179ddc4ef99997afcff3aa47651f87d818193aa33c91"
+        },
+        {
+          "path": "capture-vault/objects/92f4c260c9ccdc2bd57168551264322f7f9c76e1a8f0c8f2eca3e95f2490ddad",
+          "bytes": 10300208,
+          "sha256": "92f4c260c9ccdc2bd57168551264322f7f9c76e1a8f0c8f2eca3e95f2490ddad"
+        },
+        {
+          "path": "capture-vault/objects/a0653aad71304f9caa56fe6b839d37e5705a1998b70613596e967cf3b6fb869e",
+          "bytes": 10568172,
+          "sha256": "a0653aad71304f9caa56fe6b839d37e5705a1998b70613596e967cf3b6fb869e"
+        },
+        {
+          "path": "capture-vault/objects/b42549ebd1a8449753f9f78cc54afe92cb3f23da31fbaf3d7f228f1b089ea3bb",
+          "bytes": 10391877,
+          "sha256": "b42549ebd1a8449753f9f78cc54afe92cb3f23da31fbaf3d7f228f1b089ea3bb"
+        },
+        {
+          "path": "capture-vault/objects/bfabbbcabfcea78f463a431a540565fe8cbfb0d4d6165fe89f9605310991f8ac",
+          "bytes": 10367166,
+          "sha256": "bfabbbcabfcea78f463a431a540565fe8cbfb0d4d6165fe89f9605310991f8ac"
+        },
+        {
+          "path": "capture-vault/objects/eda930e52d60c48f37643c592cccb45c8e5fbdeb95dff8b6935723eea9f6835c",
+          "bytes": 36444081,
+          "sha256": "eda930e52d60c48f37643c592cccb45c8e5fbdeb95dff8b6935723eea9f6835c"
+        },
+        {
+          "path": "workspace/runs/05_learning_calibration/training_observables.npz",
+          "bytes": 9174584,
+          "sha256": "638c95e0fefc23dc02bbdbe90e3fe08c4dc79aa8e8684b5a95eccbc663630292"
+        },
+        {
+          "path": "workspace/runs/06_evaluation/sleep_seed2001.npz",
+          "bytes": 36444081,
+          "sha256": "eda930e52d60c48f37643c592cccb45c8e5fbdeb95dff8b6935723eea9f6835c"
+        },
+        {
+          "path": "workspace/runs/06_evaluation/sleep_seed2002.npz",
+          "bytes": 36386185,
+          "sha256": "69767869e9477af35f909f6fe9c83b7ab407f1953d4a65ce61591f6c7a02170e"
+        },
+        {
+          "path": "workspace/runs/06_evaluation/sleep_seed2003.npz",
+          "bytes": 36282378,
+          "sha256": "58888d3eaf25a30e56c41ca9ff23085fe1e0abf7c6c2c925bef3b05a87f6e9e3"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/post_seed2001_frozen.npz",
+          "bytes": 10367165,
+          "sha256": "8500143f733e6f261c59179ddc4ef99997afcff3aa47651f87d818193aa33c91"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/post_seed2001_intact.npz",
+          "bytes": 10300208,
+          "sha256": "92f4c260c9ccdc2bd57168551264322f7f9c76e1a8f0c8f2eca3e95f2490ddad"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/post_seed2001_sham.npz",
+          "bytes": 10300209,
+          "sha256": "524e82cfe70f9308cf18d92b446fcfd41a945b9b250cbd9d3f8a7ee6f2d695cb"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/post_seed2001_suppressed.npz",
+          "bytes": 10600100,
+          "sha256": "1b6007222496100ecfcdcf39c5e4f51d19623a05b1907630ca0038cc1ceeed16"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/pre_seed2001.npz",
+          "bytes": 10367166,
+          "sha256": "bfabbbcabfcea78f463a431a540565fe8cbfb0d4d6165fe89f9605310991f8ac"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/sleep_seed2001.npz",
+          "bytes": 72863126,
+          "sha256": "39882671ad6e7e98de85fe33d2f250f667c15576aa8ef5acf7548291dd59420f"
+        },
+        {
+          "path": "workspace/runs/07_half_timestep/untrained_seed2001.npz",
+          "bytes": 10568172,
+          "sha256": "a0653aad71304f9caa56fe6b839d37e5705a1998b70613596e967cf3b6fb869e"
+        },
+        {
+          "path": "workspace/runs/09_independent_post_recall/07_half_timestep_seed2001_frozen_fresh_post.npz",
+          "bytes": 10391877,
+          "sha256": "b42549ebd1a8449753f9f78cc54afe92cb3f23da31fbaf3d7f228f1b089ea3bb"
+        },
+        {
+          "path": "workspace/runs/09_independent_post_recall/07_half_timestep_seed2001_intact_fresh_post.npz",
+          "bytes": 10230639,
+          "sha256": "7d207a33d05d4d658da950bd672ec7956c78625774ccf129981e68f22a660c90"
+        },
+        {
+          "path": "workspace/runs/09_independent_post_recall/07_half_timestep_seed2001_sham_fresh_post.npz",
+          "bytes": 10230639,
+          "sha256": "217956b7a679c1b8e83c67322da86533d84b87649fb393fdf332a99cb11d9735"
+        },
+        {
+          "path": "workspace/runs/09_independent_post_recall/07_half_timestep_seed2001_suppressed_fresh_post.npz",
+          "bytes": 10616013,
+          "sha256": "6f68d025041d68c7231ea6fec1acf6851339ec207084c3c64db83f67bdd47523"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "with-skills-code-metrics-compact.zip",
+        "bytes": 941289,
+        "sha256": "4f64c77901bf512dab379f71ab4b5c3f7bbaac1263dbf0b78f2ac822b8ed9370",
+        "included_files": 264,
+        "omitted_files": 333,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\expansion-three-20261201\\11-sleep-memory-replay-corrected\\without-skills-full.zip",
+      "full_archive_bytes": 37485576,
+      "full_archive_sha256": "16e89443c27ec8e6b86f38bea4628ae06bc220e241e1bbca9a889bb60faaab36",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 37295835,
+      "light_package_sha256": "3fcc06edcb5e989ee82477889c5c4952d7d086e9638076834c0f0e040020eb1c",
+      "large_files": [],
+      "archive_crc": "PASS"
+    }
+  }
+}

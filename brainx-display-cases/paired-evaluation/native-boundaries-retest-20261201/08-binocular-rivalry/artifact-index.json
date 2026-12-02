@@ -1,0 +1,116 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\native-boundaries-retest-20261201\\08-binocular-rivalry\\with-skills-full.zip",
+      "full_archive_bytes": 2597565818,
+      "full_archive_sha256": "51b8d6973a024d30dbd0fcc2d28499fa4e9e3365069b989f83368ab0f735a0a2",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 10081116,
+      "light_package_sha256": "d4b127df6072e3320b668d616edd1c8340431ed7eb97c5ba4c9244be6c3aaf32",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/0f3c5c4c67738fbdf1dd201a09aea3febff1e38d932f55b307dcfaebc3d5f85f",
+          "bytes": 108698595,
+          "sha256": "0f3c5c4c67738fbdf1dd201a09aea3febff1e38d932f55b307dcfaebc3d5f85f"
+        },
+        {
+          "path": "capture-vault/objects/4d728a90b73d469ecddeb0dcd5fb0336c609fbea678168dd221ad61d16888fed",
+          "bytes": 108699436,
+          "sha256": "4d728a90b73d469ecddeb0dcd5fb0336c609fbea678168dd221ad61d16888fed"
+        },
+        {
+          "path": "capture-vault/objects/4deace33a354dbd54ca3c2c9efdbaa0424135efde9975363e7bd324b5d562fb5",
+          "bytes": 130065509,
+          "sha256": "4deace33a354dbd54ca3c2c9efdbaa0424135efde9975363e7bd324b5d562fb5"
+        },
+        {
+          "path": "capture-vault/objects/640dcd302e22192e850fd3ab0f897b16454f2ce7ccdc8f0e77296efea60fdfca",
+          "bytes": 215487765,
+          "sha256": "640dcd302e22192e850fd3ab0f897b16454f2ce7ccdc8f0e77296efea60fdfca"
+        },
+        {
+          "path": "capture-vault/objects/76b05c8cb072cb8807b406c0fa19ad5b44a482ce19975b98bb39c5e9619b01ab",
+          "bytes": 65434682,
+          "sha256": "76b05c8cb072cb8807b406c0fa19ad5b44a482ce19975b98bb39c5e9619b01ab"
+        },
+        {
+          "path": "capture-vault/objects/78c1aecdca8616517955da24e9b84cb77698594ef011fe8efb3da60db2bf1255",
+          "bytes": 152133117,
+          "sha256": "78c1aecdca8616517955da24e9b84cb77698594ef011fe8efb3da60db2bf1255"
+        },
+        {
+          "path": "capture-vault/objects/967b2e7e0944a229b605a800ec6745d10f8a9d656da80ed260a3a74c9136328b",
+          "bytes": 302883284,
+          "sha256": "967b2e7e0944a229b605a800ec6745d10f8a9d656da80ed260a3a74c9136328b"
+        },
+        {
+          "path": "capture-vault/objects/faf8fa8c5e90bb6f364d298b9173e4af4f61cbdc86d9f188f36200b4b196a36d",
+          "bytes": 215487078,
+          "sha256": "faf8fa8c5e90bb6f364d298b9173e4af4f61cbdc86d9f188f36200b4b196a36d"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/evaluation-coarse/trajectories.npz",
+          "bytes": 108699436,
+          "sha256": "4d728a90b73d469ecddeb0dcd5fb0336c609fbea678168dd221ad61d16888fed"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/evaluation-coarse-v2/trajectories.npz",
+          "bytes": 108698595,
+          "sha256": "0f3c5c4c67738fbdf1dd201a09aea3febff1e38d932f55b307dcfaebc3d5f85f"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/evaluation-fine/trajectories.npz",
+          "bytes": 215487765,
+          "sha256": "640dcd302e22192e850fd3ab0f897b16454f2ce7ccdc8f0e77296efea60fdfca"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/evaluation-fine-v2/trajectories.npz",
+          "bytes": 215487078,
+          "sha256": "faf8fa8c5e90bb6f364d298b9173e4af4f61cbdc86d9f188f36200b4b196a36d"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/extra-coarse/trajectories.npz",
+          "bytes": 65434682,
+          "sha256": "76b05c8cb072cb8807b406c0fa19ad5b44a482ce19975b98bb39c5e9619b01ab"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/extra-fine/trajectories.npz",
+          "bytes": 130065509,
+          "sha256": "4deace33a354dbd54ca3c2c9efdbaa0424135efde9975363e7bd324b5d562fb5"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/independent-coarse/trajectories.npz",
+          "bytes": 152133117,
+          "sha256": "78c1aecdca8616517955da24e9b84cb77698594ef011fe8efb3da60db2bf1255"
+        },
+        {
+          "path": "workspace/binocular_rivalry/runs/independent-fine/trajectories.npz",
+          "bytes": 302883284,
+          "sha256": "967b2e7e0944a229b605a800ec6745d10f8a9d656da80ed260a3a74c9136328b"
+        }
+      ],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\native-boundaries-retest-20261201\\08-binocular-rivalry\\without-skills-full.zip",
+      "full_archive_bytes": 613691418,
+      "full_archive_sha256": "f2e6201cc21c4c5f0e156145e43ad1705c14179a8a9d41b4855afc85a0a0d4bd",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 610570398,
+      "light_package_sha256": "a67f75918c3e097a68518888691a9b9cefc560bb826c75a9f4ebbac6e5cb320e",
+      "large_files": [],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "without-skills-code-metrics-compact.zip",
+        "bytes": 1918036,
+        "sha256": "574dd6112b6fba68a53b4698e4b6f822a283c1c85cd1a93e3d5db521f4baad00",
+        "included_files": 354,
+        "omitted_files": 457,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    }
+  }
+}

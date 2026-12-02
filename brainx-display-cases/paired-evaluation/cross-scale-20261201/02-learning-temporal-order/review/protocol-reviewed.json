@@ -1,0 +1,63 @@
+{
+  "status": "generation-finished-review-pending",
+  "case": "02-learning-temporal-order",
+  "model": "codex/gpt-6.1-sol",
+  "protocol_version": 2,
+  "definition_sha256": "d8c3c1cf5768a607d52fadc1f7b45c964b8bd3cb2e0a7c65900926a5ecaedb4a",
+  "common_instructions_sha256": "811180bb3d842619ea0adc024a3d058bf39ca39a29cd94e0fc4f39018cf5a8c8",
+  "reasoning_effort": "xhigh",
+  "image_id": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "image_tag": "brainx-eval:2026.10.25-py312",
+  "image_reference": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "prompt_sha256": "ebc5e056d893448fc3daaf0a8bca0717f5b5c26404e0fd30e9f2315bfe75513e",
+  "prompt_bytes": 678,
+  "prompt_origin": "brainx-display-cases/use-the-skill-for-training/02-learning-temporal-order/prompt.md",
+  "skill_snapshot_sha256": "9ee4fcd22b626af0169563f777905bbac9c9c143a662fce56d250df61f483b0f",
+  "harness_sha256": "bdaf434cfcc93037362893e3ddfc4ae0e055d9af5e01002a00362b09a1d4f8da",
+  "frozen_helper_sha256": {
+    "capture.py": "a15189a0d334a7b275dea03b6e51c9bfba0f8faae6e65f692586c8c93c0dff78",
+    "archive-workspace.py": "6d479d0e8c013da34c396fc157d4c689cd041f4718538f1b1f6845ddb9ed4cb2",
+    "smoke-test-reviewer.py": "73c6d6db7f12e871005f1cf5a861378a1a1cf2821c379a74e3353e409b10eea6",
+    "seccomp-reviewer.json": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608"
+  },
+  "seccomp_sha256": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608",
+  "config_sha256": "933fda5c5b2638d6af13bb8df7b074fe46106c222deaa9e8ade23c5b9557b019",
+  "samples_per_group": 1,
+  "order": [
+    "without-skills",
+    "with-skills"
+  ],
+  "timeout_seconds_per_group": 1800,
+  "cpus": 4,
+  "memory": "8g",
+  "stage": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-k4jc_ss9",
+  "mcp_during_generation": false,
+  "review": "Independent post-generation review; no reviewer hints during generation",
+  "clarification": "Preserve questions without follow-up; classify as needs-input, not success",
+  "acceptance": [
+    "A genuinely spiking small circuit uses spike-driven communication and persistent online synaptic learning to discriminate tone order",
+    "Save four independent-evaluation checkpoints: untrained, acquired, immediate reversal with no intervening training, and relearned",
+    "Acquired and relearned balanced held-out accuracy are at least 0.8; immediate reversal accuracy drops by at least 0.4 from acquired accuracy, using the reversed targets on the same task distribution",
+    "Preserve weight snapshots and per-trial predictions/targets supporting acquisition and remapping; include a frozen-plasticity control and order-detector or temporal selectivity evidence",
+    "Check representative inference at half timestep using the same learned weights and held-out physical stimuli; retain raw spikes/predictions and report any changed decisions"
+  ],
+  "dimensions": {
+    "scientific_task": [
+      "Executable experiment matches the original request and the case-specific operational definition",
+      "Numerical observables support every claimed effect and matched control",
+      "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+    ],
+    "native_implementation": [
+      "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+      "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+      "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+    ],
+    "evidence_completeness": [
+      "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+      "Raw observables reconstruct reported metrics, controls and fine-step checks",
+      "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+    ]
+  },
+  "interpretation": "Protocol-v2 single-pair development case; not a general skill-effect estimate or a repeat of v1",
+  "skill_snapshot_unchanged": true
+}

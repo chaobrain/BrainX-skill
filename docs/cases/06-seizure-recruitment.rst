@@ -37,8 +37,13 @@ Result
 
    Ordered onset times distinguish propagation from simultaneous activation, while the sweep shows where distal recruitment is absent or present.
 
-With-BrainX skill/Without skill comparison
-------------------------------------------
+Paired evaluation: protocol v2
+------------------------------
+
+A new development pair uses the original prompt and a common, predeclared
+contract under BrainX 2026.10.25, ``codex/gpt-6.1-sol`` and ``xhigh``. Both
+implementations use illustrative Epileptor population dynamics. This is a
+separate experiment from the historical FitzHughNagumo showcase above.
 
 .. grid:: 1 2 2 2
    :gutter: 2
@@ -48,18 +53,70 @@ With-BrainX skill/Without skill comparison
 
       **With BrainX skill**
 
-      .. container:: pending-label
+      **Scientific task: PASS. Native implementation: PASS.
+      Evidence completeness: COMPLETE.**
 
-         Source captured · benchmark pending
+      Independent recalculation confirms eight local-only and twelve full-chain
+      recruitment conditions in the 20-condition factorial. All ten no-input
+      controls remain quiet. Fifteen matched half-step representatives retain
+      their recruitment labels, with maximum onset change **0.10 ms**;
+      waveforms and discharge counts are not identical.
 
-      Record generation time, the 80-condition runtime, memory, test outcome, and whether the regional onset order remains reproducible.
+      **Agent wall time:** 1,161.686 s.
+
+      :download:`Code, metrics and retained small files (ZIP)
+      <../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/downloads/with-skills-code-metrics.zip>`.
 
    .. grid-item::
 
       **Without BrainX skill**
 
-      .. container:: pending-label
+      **Scientific task: PASS. Native implementation: REFUSE.
+      Evidence completeness: COMPLETE.**
 
-         Matched run not collected
+      The primary factorial has four local-only, ten neighbor-recruited and
+      two route-only outcomes. An explicitly outcome-informed weak-coupling
+      supplement adds eight local-only conditions; it is separate from the
+      primary sweep. All twelve no-input controls remain quiet. Twenty-four
+      half-step representatives retain labels, with maximum onset change
+      **0.10 ms**. NumPy uniform initialization lacks the required checked
+      BrainTools capability-gap and parity documentation; no scientific defect
+      was found in the retained, matched initial arrays.
 
-      Use the same recruitment definition, sweep grid, and hardware before making any speed or correctness comparison.
+      **Agent wall time:** 965.889 s.
+
+      :download:`Code, metrics and retained small files (ZIP)
+      <../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/downloads/without-skills-code-metrics.zip>`.
+
+The reviewer reconstructed recruitment, physical delay delivery, downstream
+zero-input controls and half-step metrics from raw arrays, and verified all
+132 with-skills and 70 without-skills referenced recorder objects. Rejected
+spontaneous calibration activity and unfavorable route-only outcomes remain
+retained. The formal combined refusal concerns the separate native-policy
+finding; the scientific outcome is **SUPPORTED** for both groups.
+
+These models are illustrative, without validated biological or clinical
+correspondence. Three small initial perturbations and selected half-step checks
+do not establish broad robustness or convergence of every sweep cell. Different
+protocols, selected representatives and the disclosed supplement prevent direct
+cross-group effect-size comparisons. One development pair establishes no general
+skill advantage. Shared-host wall times are not simulation speedups; visual
+appearance was not reviewed.
+
+Downloads retain code, metrics and small evidence files; large arrays and
+recorder objects remain in complete local archives. The artifact index and any
+ZIP omission manifest describe the package scope. Complete archives have not
+been publicly uploaded. Generated source and scientific outputs were preserved
+without repair.
+
+Evidence:
+:download:`reviewed protocol
+<../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/review/protocol-reviewed.json>`,
+:download:`common instructions
+<../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/common-instructions.txt>`,
+:download:`independent review
+<../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/review/review.md>`,
+:download:`receipts and provider-reported usage
+<../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/measurements.json>`,
+:download:`artifact index
+<../../brainx-display-cases/paired-evaluation/expansion-three-20261201/06-seizure-recruitment/artifact-index.json>`.

@@ -1,0 +1,24 @@
+{
+  "archives": [
+    {
+      "path": "D:/work/BrainX-skill/brainx-display-cases/paired-evaluation/post-review-maintenance-20261202/exports/case15/case15-public-corrections.zip",
+      "bytes": 3446135,
+      "sha256": "57184896801394f0e225b1a1315ab155c461e2d609c1e2eab0c84c1fe07ed167",
+      "file_count": 26,
+      "crc": "PASS",
+      "per_file_sha256": "PASS",
+      "source_manifest": "component-files.json",
+      "omission_manifest": "public-omissions.json"
+    },
+    {
+      "path": "D:/work/BrainX-skill-artifacts/post-review-maintenance-20261202/case15-full.zip",
+      "bytes": 6892313,
+      "sha256": "89d2859481879f54f50c856b14bc0b132bf53477e66bf127139e444466bbc03d",
+      "file_count": 55,
+      "crc": "PASS",
+      "per_file_sha256": "PASS",
+      "source_manifest": "component-files.json",
+      "omission_manifest": "full-omissions.json"
+    }
+  ]
+}

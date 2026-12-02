@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE",
+  "completed_at": "2026-12-02T15:44:50.094835+08:00",
+  "cohort": "evaluation-exclusive-coordinated-disk",
+  "completion_means": "The requested controlled comparison and assessment are complete; the refinement is not uniformly accepted.",
+  "overall_conclusion": "LOCAL_NATIVE_COMPLIANCE_GAIN_WITH_EVIDENCE_DELIVERY_REGRESSION; NO_ESTABLISHED_OVERALL_ADVANTAGE",
+  "cases": {
+    "07-cortical-wave-obstacle": {
+      "formal_outcome": "REFUSE",
+      "scientific_outcome": "SUPPORTED",
+      "interpretation": "Observed native-infrastructure compliance gain; incomplete original outer handoff closure and stale public entry point prevent overall endorsement."
+    },
+    "08-binocular-rivalry": {
+      "formal_outcome": "PASS",
+      "scientific_outcome": "SUPPORTED",
+      "interpretation": "No acceptance gain. Both use suitable native workflows and disclose deterministic phase sensitivity. Different operating points do not rank skill quality."
+    }
+  },
+  "actual_controls": "PASS",
+  "observed_docker_exclusion": "PASS",
+  "original_workspace_files": "UNCHANGED: 3083",
+  "artifact_checks": "PASS",
+  "strict_sphinx_build": "PASS",
+  "ci_wiring": "COMPLETE; unchanged native-test source and pinned runtime retain prior three-test local PASS; workflow test rechecked",
+  "remote_ci_run": false,
+  "public_upload": false,
+  "task_containers_running": [],
+  "task_transport_closed": true,
+  "no_more_messages_to_other_chats": true,
+  "user_will_restart_other_chats_manually": true,
+  "remaining_required_actions": [],
+  "limits": [
+    "One generation per snapshot per development case; no general statistical or causal superiority",
+    "Frozen eight-file treatment excludes later imshow coordinate guidance",
+    "Non-container host and remote-provider load unmeasured; visual appearance UNASSESSED"
+  ]
+}

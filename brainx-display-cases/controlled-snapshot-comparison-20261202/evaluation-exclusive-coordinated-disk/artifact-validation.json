@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "packages": [
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "before-skills",
+      "full_archive_bytes": 24909393,
+      "compact_bytes": 1574480,
+      "compact_sha256_verified": true,
+      "raw_arrays_and_vault_objects_omitted": true
+    },
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "after-skills",
+      "full_archive_bytes": 82060288,
+      "compact_bytes": 5440197,
+      "compact_sha256_verified": true,
+      "raw_arrays_and_vault_objects_omitted": true
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "before-skills",
+      "full_archive_bytes": 2233540883,
+      "compact_bytes": 1798741,
+      "compact_sha256_verified": true,
+      "raw_arrays_and_vault_objects_omitted": true
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "after-skills",
+      "full_archive_bytes": 2397936241,
+      "compact_bytes": 1293225,
+      "compact_sha256_verified": true,
+      "raw_arrays_and_vault_objects_omitted": true
+    }
+  ],
+  "scope": "Exporters verified full archive CRC/SHA at creation; this check verifies indexed file sizes, compact SHA identities and omission scope. All full archives are local-only."
+}
