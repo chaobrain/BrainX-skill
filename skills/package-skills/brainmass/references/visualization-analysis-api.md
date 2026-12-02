@@ -16,6 +16,8 @@ Use this reference when plotting BrainMass results or computing sample-by-signal
 
 Every helper accepts `ax=` and returns the `matplotlib.axes.Axes` it drew on. Pass axes explicitly when composing figures.
 
+Treat `imshow(..., extent=...)` bounds as cell edges, not sampled centers. For uniform centers `q_i=q_0+iΔ`, use edges `q_0−Δ/2` and `q_{N−1}+Δ/2`; align transpose, `origin`, and decoder overlays to those coordinates, including periodic wrapping. Verify array-index-to-plot-coordinate pairs numerically; successful export does not establish alignment. See the [official image-extent contract](https://matplotlib.org/stable/users/explain/artists/imshow_extent.html).
+
 ## Compute standard summaries
 
 The FC, FCD, and PSD examples require BrainTools 0.4.0 or newer and use
@@ -31,9 +33,40 @@ Strip units explicitly before a metric that operates on scale-free raw arrays. K
 | `brainmass.objectives.fc_corr()` | Score correlation between prediction and target FC without manually recomputing the comparison logic. |
 | `brainmass.objectives.fcd_distribution(fcd_matrix, ...)` | Estimate the off-diagonal FCD value distribution used by distributional FCD objectives. |
 
-For columnwise Pearson similarity over other observations, such as stimulus responses, evaluate this same API before writing a generic correlation implementation. This extends the documented time-series layout algebraically: verify the required centering, precision and reduction axis, and label the result by its actual observable rather than implying temporal or causal connectivity. A host-side data-generation boundary does not by itself exclude an applicable BrainTools metric.
+## Compute a two-signal diagnostic
 
-Check finite inputs and positive column variances before correlation when undefined Pearson values must remain undefined. In BrainTools 0.4.0, a constant column returned zeros off the diagonal and one on the diagonal in a CPU probe. Reject invalid columns or preserve an explicit validity mask under the scientific missing-value policy. Verify parity on a small witness before substituting the API into a source-defined analysis. See the [official Pearson matrix contract](https://brainx.chaobrain.com/braintools/apis/generated/braintools.analysis.population.functional_connectivity.html) for shapes and NaN handling.
+Pearson correlation operates on aligned observation columns. Use the same API
+for a noise-lag check or structure/function edge-pair comparison; name the
+actual statistic rather than implying anatomical or causal connectivity.
+
+| API | Description |
+|---|---|
+| `braintools.analysis.population.functional_connectivity(observations)[0, 1]` | Use for two unweighted aligned signals. Stack them as `(observations, 2)` and check that all values are finite and each column contains at least two distinct values. |
+
+```python
+import braintools
+import brainunit as u
+
+noise = u.math.asarray([0.2, 0.1, 0.4, 0.3, 0.5, 0.2])
+observations = u.math.stack([noise[:-1], noise[1:]], axis=1)
+valid = (
+    observations.shape[0] >= 2
+    and bool(u.math.all(u.math.isfinite(observations)))
+    and bool(u.math.all(u.math.any(observations != observations[0], axis=0)))
+)
+lag1_correlation = (
+    float(braintools.analysis.population.functional_connectivity(observations)[0, 1])
+    if valid else float("nan")
+)
+```
+
+Check for constant columns by comparing values directly, since rounding in a
+variance reduction can yield a positive result for identical values. Preserve
+the validity flag because BrainTools 0.4.0 replaces NaNs with zero and sets
+the diagonal to one. Check centering, precision and the observation axis
+on a small witness before replacing a source-defined statistic. For weighted
+or matrix-triangle correlation, open `references/braintools/metric.md` for the
+dedicated APIs. See the [official Pearson contract](https://brainx.chaobrain.com/braintools/apis/generated/braintools.analysis.population.functional_connectivity.html).
 
 ## Canonical analysis workflow
 

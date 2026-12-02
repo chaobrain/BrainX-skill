@@ -81,6 +81,7 @@ Connect source to target with a connection rule plus a unitful synapse spec, and
 | `sim.connect(pre, post, *, rule=..., weight=..., delay=..., ...)` | Use to build a projection, attach a source device, or register a recorder tap; it returns projection handles for realized projections and `None` for recorder taps or current injectors. |
 | `brainspike.all_to_all` | Use when every source must connect to every target; this is the default generator fan-out rule. |
 | `brainspike.fixed_indegree(k)` | Use when every target must draw exactly `k` presynaptic edges; set `seed` for reproducible BrainSpike wiring and `comm="sparse"` for large event fan-in. |
+| `brainspike.spatial.spatial_pairwise_bernoulli(p, mask=...)` | Use when positions and geometric cutoffs select edges; the Simulator constructs the spatial projection. |
 | `synapse=brainspike.<synapse_model>(...)` | Use when the edge is plastic or needs behavior beyond static weight and delay; keep rule parameters on the synapse spec. |
 | `sim.connect(generator, neuron)` | Use for current and spike sources; generators drive their targets. |
 | `sim.connect(neuron, spike_recorder)` | Use to tap emitted spikes. |
@@ -109,6 +110,8 @@ sim.connect(meter, sample)
 Do not interchange default and explicit synapse delay paths; open `references/nest-delay-boundaries.md` for supported array shapes and the release-scoped amplitude counterexample.
 
 Open `references/nest-compatible/synapse-and-connectivity.md` when selecting a static, special, STP, STDP, or voltage-based synapse; choosing a rule; or inspecting realized edges. Open `references/nest-compatible/devices.md` when selecting a generator, recorder, detector, or result-readback method.
+
+Open `references/spatial-connectivity.md` before constructing spatial neighborhoods, importing geometric edge lists, or replacing them with a host neighbor-search library; it covers native masks, distance units and topology parity.
 
 ### Simulate and read results
 

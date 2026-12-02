@@ -36,5 +36,18 @@ class PointNeuronRoutingTests(unittest.TestCase):
                 self.assertNotRegex(skill, LEGACY)
 
 
+class MigrationMaintenanceTests(unittest.TestCase):
+    def test_shared_authoring_example_uses_current_point_neuron_api(self):
+        text = (ROOT / "braintools-references/braintools-input-current.md").read_text(encoding="utf-8")
+        self.assertIn("brainspike.iaf_psc_alpha", text)
+        self.assertNotRegex(text, r"(?m)^import brainpy\b|brainpy\.state\.LIFRef")
+        self.assertIn(".in_unit(u.pA)", text)
+
+    def test_planning_routes_do_not_reintroduce_retired_skill(self):
+        text = (ROOT / "brainx-closed-loop-plan.md").read_text(encoding="utf-8")
+        self.assertNotRegex(text, LEGACY)
+        self.assertIn("brainspike", text)
+
+
 if __name__ == "__main__":
     unittest.main()

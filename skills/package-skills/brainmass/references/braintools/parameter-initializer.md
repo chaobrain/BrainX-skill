@@ -6,8 +6,8 @@ variance scaling, orthogonal methods, composition, and distance-based weight
 modulation.
 
 For BrainMass, use these initializers for model State, fitted starting values,
-HORN weights, or distance-modulated network parameters when the consuming API
-accepts a Braintools initialization specification.
+HORN weights, or distance-modulated network parameters. Resolve the initializer
+explicitly when the consuming API accepts only concrete arrays.
 
 ## Choose an initializer
 
@@ -36,11 +36,11 @@ accept an initializer, scalar, array, or quantity through one boundary.
 ```python
 import brainunit as u
 import numpy as np
-from braintools.init import Normal, param
+import braintools
 
 rng = np.random.default_rng(0)
-initializer = Normal(mean=0.5 * u.nS, std=0.1 * u.nS)
-weights = param(initializer, sizes=100, rng=rng)
+initializer = braintools.init.Normal(mean=0.5 * u.nS, std=0.1 * u.nS)
+weights = braintools.init.param(initializer, sizes=100, rng=rng)
 
 assert weights.shape == (100,)
 assert weights.unit == u.nS
@@ -48,6 +48,33 @@ assert weights.unit == u.nS
 
 **Invariant:** pass an explicit RNG when reproducibility matters. Do not strip a
 quantity's unit to make an initializer accept it.
+
+## Resolve bounded initial arrays
+
+Use an initializer for newly sampled initial conditions even when the model
+accepts only concrete arrays. Preserve supplied or frozen arrays rather than
+resampling them. A NumPy Generator passed as `rng=` is the documented backend;
+let the BrainTools distribution own the draw.
+
+| API | Description |
+|---|---|
+| `braintools.init.Uniform(low, high)(shape, rng=...)` | Sample bounded physical or dimensionless initial values with explicit axes and RNG before constructing State. |
+
+```python
+import braintools
+import numpy as np
+
+initial_activity = braintools.init.Uniform(0.05, 0.15)(
+    (3, 2), rng=np.random.default_rng(2001),
+)
+assert initial_activity.shape == (3, 2)  # observer, population
+```
+
+Store and reuse the sampled array for a matched initial condition. For a legacy
+per-observer RNG schedule, call the initializer once with each original stream
+and shape; one combined draw is not necessarily the same experiment. Compare
+saved values, axes, dtype and units before claiming exact replay. BrainState's
+operational seed does not seed these host-side Generators.
 
 ## Basic distributions
 
@@ -157,7 +184,9 @@ initializer = DistanceModulated(
     distance_profile=profile,
 ).clip(min_val=0.01 * u.nS)
 
-distances = np.random.default_rng(1).uniform(0, 500, 1000) * u.um
+distances = braintools.init.Uniform(0 * u.um, 500 * u.um)(
+    1000, rng=np.random.default_rng(1),
+)
 weights = initializer(1000, distances=distances, rng=rng)
 ```
 
@@ -184,4 +213,5 @@ composition; `DistanceModulated` does not accept a `min_weight` argument.
 
 ## Official source
 
-- `https://brainx.chaobrain.com/braintools/apis/init.html`
+- [Initializer API](https://brainx.chaobrain.com/braintools/apis/init.html)
+- [Uniform and explicit RNG example](https://brainx.chaobrain.com/braintools/apis/generated/braintools.init.Uniform.html)

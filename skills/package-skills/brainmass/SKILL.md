@@ -110,6 +110,8 @@ assert trials["x"].shape == (1000, 8, 1)
 
 Seed again before a repeated run when exact replay matters.
 
+Open `references/braintools/parameter-initializer.md` before sampling initial activity or parameters, including dimensionless initial arrays; it covers distribution choice, explicit RNG ownership and frozen-array replay before State initialization.
+
 Do not flatten experimental conditions and stochastic trials into `in_size` unless a required external layout or numerical baseline demands it.
 
 Open `references/noiseprocesses.md` when choosing white, OU, Brownian, or colored noise, using a noise process directly, or checking units and State behavior. Open `references/simulator-input-monitor-api.md` when batching stochastic trials or driving multiple conditions. Open `references/batch-transform-acceleration.md` when batching parameters, writing a custom transformed loop that `Simulator` cannot express, or checkpointing a long differentiated rollout.
@@ -267,7 +269,7 @@ Choose the workflow category first, then open only the smallest reference that o
 | `references/datasets-api.md` | Loading, inspecting, generating, or registering BrainMass data containers. |
 | `references/coupling-network-api.md` | Selecting or configuring coupling, delays, connectivity conventions, direct coupling objects, or trainable network parameters. |
 | `references/forward-observation-api.md` | Selecting BOLD, HRF kernels, temporal averaging, EEG/MEG lead fields, or trainable readouts. |
-| `references/visualization-analysis-api.md` | Plotting or computing sample-by-signal Pearson similarity, time-series, FC, FCD, and spectral summaries. |
+| `references/visualization-analysis-api.md` | Plotting or computing Pearson diagnostics, including lag-aligned signal pairs, time-series, FC, FCD, and spectral summaries. |
 
 ### Fitting and regime exploration
 
