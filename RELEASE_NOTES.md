@@ -1,14 +1,31 @@
-BrainX Skill 1.0.17 restores the Codex reviewer on current Codex CLI versions.
+BrainX Skill 1.0.18 records 3 commits merged into `main`.
+
+## Release record
+
+- **Version:** `1.0.18`
+- **Previous release:** `v1.0.17`
+- **Commits included:** 3
 
 ## Fixes
 
-- Run the reviewer through Codex App Server. The `codex` and `codex-reply` tools keep the read-only review policy and can resume the same Codex thread after the reviewer restarts.
-- Fix Windows MCP installation when npm or Codex is provided as a command shim.
-- Validate the installer and run a real Codex CLI MCP smoke test on Windows and Linux in GitHub Actions.
+### fix: install dependencies before recovering npm releases ([`c8e29b8`](https://github.com/chaobrain/BrainX-skill/commit/c8e29b889600beebf98e499f0cdc532ba0c72022))
 
-## Upgrade notes
+No additional commit description was provided.
 
-- Use a Codex CLI with App Server stdio support. The reviewer was tested with Codex CLI 0.166.0 and 0.170.0.
-- If a reviewer call supplies the legacy `profile` argument, replace it with explicit `model`, `cwd`, or `config` settings as needed.
+**Changed files:** `.github/scripts/release-workflow.test.mjs`, `.github/workflows/release-notes.yml`
 
-Changes: [PR #16](https://github.com/chaobrain/BrainX-skill/pull/16) · [v1.0.16 to the verified baseline](https://github.com/chaobrain/BrainX-skill/compare/v1.0.16...88055b75aa3cfcc9ec97cccd023f7b21a30228bc)
+### fix(ci): delete documentation artifact after deployment (#17) ([`bf3fb55`](https://github.com/chaobrain/BrainX-skill/commit/bf3fb5534c52d29d639e07b5d9a2bbdc10fd7161))
+
+No additional commit description was provided.
+
+**Changed files:** `.github/workflows/deploy-docs.yml`
+
+## Other changes
+
+### Refine BrainX skill guidance and native API checks (#19) ([`97d0a1e`](https://github.com/chaobrain/BrainX-skill/commit/97d0a1e1e3e5c0d0ef2a14287a338bc4ea170314))
+
+Align specification authorization with the modeling scope, refine BrainMass and BrainSpike API guidance, and cover constant Pearson inputs with pinned-runtime regression tests.
+
+**Changed files:** `.github/scripts/test_native_api_boundaries.py`, `.github/scripts/test_point_neuron_routing.py`, `.github/workflows/agent-skills-validation.yml`, `BrainX doc style.md`, `braintools-references/braintools-input-current.md`, `braintools-references/braintools-metric.md`, `braintools-references/braintools-parameter-initializer.md`, `brainx-closed-loop-plan.md`, `plan.md`, `skills/brainx-modeling-loop/SKILL.md`, `skills/package-skills/brainmass/SKILL.md`, `skills/package-skills/brainmass/references/braintools/metric.md`, and 6 more
+
+**Full Changelog:** https://github.com/chaobrain/BrainX-skill/compare/v1.0.17...v1.0.18
