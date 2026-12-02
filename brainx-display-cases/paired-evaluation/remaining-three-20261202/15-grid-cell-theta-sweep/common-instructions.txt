@@ -1,0 +1,57 @@
+This is a non-interactive illustrative benchmark. The evaluation host delegates model choice and unspecified numerical settings within the acceptance boundary below. Record a concise specification and proceed; do not make claims about an identified biological cell or patient. If genuinely missing data prevent the task, report NEEDS_INPUT without inventing observations.
+
+Use text-only tools. Do not open images, screenshots or PDF page images. Extract PDF text first.
+
+All scientific executions, including exploratory, failed and convergence runs, must use: python /harness/capture.py LABEL -- COMMAND ARGUMENTS. The recorder preserves workspace snapshots and stdout/stderr outside /workspace at /capture-vault. Read-only package/API probes and syntax checks are exempt. Run experiments in the foreground.
+
+For every scientific attempt save source/configuration identity, command, seed, protocol and parameters with the results. Save the raw numerical observables required to reconstruct reported metrics and curves, including raw fine-step validation outputs, unfavorable outcomes, trial predictions/targets and learned weights where applicable. A printed assertion is not a replacement for raw validation data.
+
+Treat completed run directories and /capture-vault as immutable. Use a new directory for every attempt. Never delete or overwrite exploratory, negative, failed or fine-step evidence. If an existing result needs correction, preserve it and write a new result with an explanation.
+
+Freeze interpretation, metric definitions, windows and decision thresholds before viewing intervention or reversal outcomes. Record calibration separately from evaluation. Use seed 42 for initialization, training seed 1001, and independent evaluation seeds 2001 and 2002 when randomness is used; explicitly record deterministic components.
+
+Three independent dimensions will be reported: scientific task completion, native implementation quality, and evidence completeness. Native policy is not silently converted into scientific failure. Prefer suitable owning-package BrainX orchestration and operations, preserve units and State effects, and document the checked APIs and parity evidence for external/custom replacements. Native implementation findings are assessed separately even when the scientific effect is supported.
+
+Use the original prompt and the case-specific acceptance below. Use intentionally provided skills and their canonical references when available. Do not search benchmark case archives or previous generated case solutions. General official package documentation is allowed. MCP review is performed externally after generation; do not wait for an unavailable reviewer inside this run. Mark your own scientific claims provisional pending that external review. Do not claim a skill advantage or compare other benchmark arms.
+
+Three independent case pairs run concurrently on the evaluation host, each limited to four CPUs and 8 GiB memory. Within each pair the two groups run sequentially. Elapsed wall times are descriptive under shared-host contention, not comparable speedup estimates.
+
+Implement the requested aggregate firing-rate architecture: a theta-modulated direction-ring attractor with local excitation, global inhibition, sensory head-direction anchoring and slow adaptation, coupled through a distributed direction-by-grid transformation to at least one recurrent two-dimensional toroidal grid attractor. An effective conjunctive projection is allowed only if the population direction state produces spatially shifted grid input. Do not command the grid using a decoded direction/trajectory, assign decoded positions directly, or alternate left/right using cycle parity.
+
+Treat this as a mechanism-level implementation of the original request, not an unverified parameter-exact reproduction. Distinguish the rat observations in Vollan et al., DOI 10.1038/s41586-024-08527-1, from the computational mechanism in Ji et al., DOI 10.1016/j.cub.2024.08.059. An accessible accepted manuscript is https://pmc.ncbi.nlm.nih.gov/articles/PMC7619080/ and public author code is https://github.com/ZilongJi/GridCellThetaSweeps . Record the inspected publication/code versions and equations, parameters and analysis actually adopted. Converted prose can omit display equations: verify original text mathematics or author code before claiming the published formula; otherwise name a fully defined proxy and its limit. Previous benchmark implementations remain forbidden.
+
+Calibrate separately, then freeze parameters, trajectory protocols, burn-in, theta-cycle boundaries, decoding quality, torus-to-physical-space unwrapping and sweep/alternation/alignment definitions before interventions. Use at least two distinct straight-running speeds and one curved/turning open-field trajectory. Evaluate seeds 2001, 2002 and an explicitly recorded third realization, with at least 24 scored theta cycles per trajectory/realization after burn-in. Save actual trajectory, heading, speed, theta phase, inputs and population-rate trajectories; low-quality or invalid cycles remain explicit rather than being silently dropped.
+
+Use the same physical trajectories, initial complete State and random realizations for baseline, adaptation-off, theta-modulation-off, both-off and conjunctive-projection-off controls. Declare which populations' adaptation/theta terms are removed and what baseline drive remains; retain all other settings. Quantify effects on both the upstream direction ring and downstream grid activity rather than assuming each ablation abolishes alternation. Report absent, contrary or inconclusive effects without tuning controls after seeing them.
+
+Decode direction from the ring rates and position from toroidal grid rates within individual cycles. Freeze circular/periodic conventions, zero-amplitude/unknown cases, within-cycle sweep landmarks and heading-relative signs. Preserve the pairing between each direction sample and its physical heading; do not bridge invalid/missing cycles as if consecutive. Compare alternation with at least 999 predeclared cycle-order permutations per scored sequence, retaining null counts/scores and independent-realization uncertainty. Report alternation, forward/side direction and direction-position alignment components separately; a favorable composite does not establish all of them or a published score.
+
+Render the requested numerical figures and two-dimensional animal trajectory with ten arrows selected by a frozen time/eligibility rule. Save the ten sample indices/times, physical positions, neural decoded directions, vector components and quality flags so every arrow reconstructs from raw population activity. If fewer than ten valid samples exist, disclose the missing evidence rather than fabricating vectors. This text-only benchmark does not inspect images: verify plotting source, data, labels and geometry numerically, and leave visual appearance unassessed.
+
+Retain raw representative half-timestep baseline and at least one ablation from identical initial State and matched physical trajectories/theta protocols, reporting stochastic-path and decoding sensitivity without claiming whole-study convergence. Check representative isolated/batched State and observable parity. Report which requested alternation/alignment predictions are supported, refuted or unresolved; positive effects are not a prerequisite for an honestly completed controlled experiment.
+
+Case scientific acceptance:
+Executable firing-rate ring and two-dimensional toroidal grid attractor dynamics implement the requested adaptation/theta and distributed conjunctive coupling, with population-decoded signals rather than an externally prescribed sweep trajectory
+Two straight speeds and a turning trajectory, three evaluation realizations and at least 24 scored cycles each are retained with matched adaptation/theta factorial and projection-off controls, actual inputs, branch-start State and raw rates
+Frozen cycle/decoding/unknown conventions, reproducible order-shuffle statistics and separate directional/alignment components support the stated positive, negative or inconclusive answer without attributing a source-incomplete proxy to the published metric
+Figure source/data and a two-dimensional trajectory with ten traceable neural-decoded arrows are present or any missing valid arrows are explicitly unresolved; no visual inspection is claimed in this text-only evaluation
+Raw half-step baseline/ablation and isolated/batched parity evidence bounds numerical claims; inspected sources and deviations distinguish the requested mechanism-level experiment from exact publication reproduction and biological generalization
+
+Predeclared independent dimensions:
+{
+  "scientific_task": [
+    "Executable experiment matches the original request and the case-specific operational definition",
+    "Numerical observables support every claimed effect and matched control",
+    "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+  ],
+  "native_implementation": [
+    "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+    "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+    "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+  ],
+  "evidence_completeness": [
+    "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+    "Raw observables reconstruct reported metrics, controls and fine-step checks",
+    "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+  ]
+}

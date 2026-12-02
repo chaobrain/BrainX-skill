@@ -1,0 +1,16 @@
+{
+  "scope": "Local CI wiring and pinned-runtime validation; no remote GitHub Actions run",
+  "workflow_sha256": "8e7120818d6d9a960ca6125cae457d6082074f074c82a853d074e6d14ecca76d",
+  "native_tests_sha256": "3b00c074717a3b751c79917d5a6436f2bb624e7ddefbb926d174cf8310a174d4",
+  "image_id": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "native_boundary_tests": {
+    "failed": 0,
+    "passed": 3
+  },
+  "existing_workflow_test": {
+    "failed": 0,
+    "passed": 1
+  },
+  "trigger_and_invocation_check": "PASS: two paths and one runtime command",
+  "remote_ci_executed": false
+}

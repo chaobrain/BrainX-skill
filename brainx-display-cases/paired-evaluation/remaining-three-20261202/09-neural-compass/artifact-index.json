@@ -1,0 +1,236 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\remaining-three-20261202\\09-neural-compass\\with-skills-full.zip",
+      "full_archive_bytes": 911820091,
+      "full_archive_sha256": "5277c76b417a921dc1bb46562f1ad3bdb47a21d9826b4d10bd83d0787081eaf9",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 178652246,
+      "light_package_sha256": "19f768c0c406861e6f5dff0516a73fd8a6b06cbdc0c110cea045e2ad0e63d46b",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/02551218c41d359d29cdb6fa305f420814597c4f537f8453670a674fa97249f2",
+          "bytes": 22376207,
+          "sha256": "02551218c41d359d29cdb6fa305f420814597c4f537f8453670a674fa97249f2"
+        },
+        {
+          "path": "capture-vault/objects/03ef76f964ded67f14eaff89cf09c048ba73bca0e60f6926d89bccbd46b4d19c",
+          "bytes": 18807701,
+          "sha256": "03ef76f964ded67f14eaff89cf09c048ba73bca0e60f6926d89bccbd46b4d19c"
+        },
+        {
+          "path": "capture-vault/objects/04d73629a783c6b05910b47a1584c7691507665d35c531a5fc6e41a7d391fef4",
+          "bytes": 17476455,
+          "sha256": "04d73629a783c6b05910b47a1584c7691507665d35c531a5fc6e41a7d391fef4"
+        },
+        {
+          "path": "capture-vault/objects/0da7e311792cfb66bc702c73dba8a884d6cb1badf6eba00203015ee4c6b61295",
+          "bytes": 14381940,
+          "sha256": "0da7e311792cfb66bc702c73dba8a884d6cb1badf6eba00203015ee4c6b61295"
+        },
+        {
+          "path": "capture-vault/objects/117cd9c3e687d858784f4b8f79cf1c7d60017edb5482a6d947e7abec93228509",
+          "bytes": 9142930,
+          "sha256": "117cd9c3e687d858784f4b8f79cf1c7d60017edb5482a6d947e7abec93228509"
+        },
+        {
+          "path": "capture-vault/objects/11a61886405f801aa8c163f3fe9c125c24dbbf5b8c883453a3d334f3f7d54018",
+          "bytes": 39030018,
+          "sha256": "11a61886405f801aa8c163f3fe9c125c24dbbf5b8c883453a3d334f3f7d54018"
+        },
+        {
+          "path": "capture-vault/objects/647227be1e6c6c3ac96086889af621a2d842b8ad3f0e965f154209df6e363f27",
+          "bytes": 21301140,
+          "sha256": "647227be1e6c6c3ac96086889af621a2d842b8ad3f0e965f154209df6e363f27"
+        },
+        {
+          "path": "capture-vault/objects/89317c552e2917cc1cadd9d3ba32ef86a7c0b162598ba1ec893461b4d5f743b4",
+          "bytes": 19360287,
+          "sha256": "89317c552e2917cc1cadd9d3ba32ef86a7c0b162598ba1ec893461b4d5f743b4"
+        },
+        {
+          "path": "capture-vault/objects/bb24c559692233c332b5f57ec35eb2ced6333e6272678dfa70779aac65f3db90",
+          "bytes": 18315988,
+          "sha256": "bb24c559692233c332b5f57ec35eb2ced6333e6272678dfa70779aac65f3db90"
+        },
+        {
+          "path": "capture-vault/objects/bfcef2b3be5f3fa6dd0631f7ff748eb2f0e3a044bbdb6bff16c4722d08d3cc1c",
+          "bytes": 10573089,
+          "sha256": "bfcef2b3be5f3fa6dd0631f7ff748eb2f0e3a044bbdb6bff16c4722d08d3cc1c"
+        },
+        {
+          "path": "capture-vault/objects/d18be3a239244fe86bd0297ce53d74617b285c3fad803c0f012701bfd1548976",
+          "bytes": 11057945,
+          "sha256": "d18be3a239244fe86bd0297ce53d74617b285c3fad803c0f012701bfd1548976"
+        },
+        {
+          "path": "capture-vault/objects/d71b828d8e2b42947da3ea0b4e19372a31aaa61e6b57701f7c990d14117460b3",
+          "bytes": 10681232,
+          "sha256": "d71b828d8e2b42947da3ea0b4e19372a31aaa61e6b57701f7c990d14117460b3"
+        },
+        {
+          "path": "capture-vault/objects/f716936ef98d8d517cf701ecc595aa02a4c5121dd634cee46b97241d8c63af6c",
+          "bytes": 9360872,
+          "sha256": "f716936ef98d8d517cf701ecc595aa02a4c5121dd634cee46b97241d8c63af6c"
+        },
+        {
+          "path": "capture-vault/objects/fe834a4f82b74ee53de73ff954ecdfe9e95b9d4c06f241cb7066bf108809f405",
+          "bytes": 35261174,
+          "sha256": "fe834a4f82b74ee53de73ff954ecdfe9e95b9d4c06f241cb7066bf108809f405"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_02/coarse/intact/observations.npz",
+          "bytes": 10573089,
+          "sha256": "bfcef2b3be5f3fa6dd0631f7ff748eb2f0e3a044bbdb6bff16c4722d08d3cc1c"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_02/coarse/lesion/observations.npz",
+          "bytes": 19360287,
+          "sha256": "89317c552e2917cc1cadd9d3ba32ef86a7c0b162598ba1ec893461b4d5f743b4"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_02/coarse/turn/observations.npz",
+          "bytes": 9142930,
+          "sha256": "117cd9c3e687d858784f4b8f79cf1c7d60017edb5482a6d947e7abec93228509"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_02/fine/intact/observations.npz",
+          "bytes": 21301140,
+          "sha256": "647227be1e6c6c3ac96086889af621a2d842b8ad3f0e965f154209df6e363f27"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_02/fine/lesion/observations.npz",
+          "bytes": 39030018,
+          "sha256": "11a61886405f801aa8c163f3fe9c125c24dbbf5b8c883453a3d334f3f7d54018"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_02/fine/turn/observations.npz",
+          "bytes": 18315988,
+          "sha256": "bb24c559692233c332b5f57ec35eb2ced6333e6272678dfa70779aac65f3db90"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_03/coarse/intact/observations.npz",
+          "bytes": 10573089,
+          "sha256": "bfcef2b3be5f3fa6dd0631f7ff748eb2f0e3a044bbdb6bff16c4722d08d3cc1c"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_03/coarse/lesion/observations.npz",
+          "bytes": 19360287,
+          "sha256": "89317c552e2917cc1cadd9d3ba32ef86a7c0b162598ba1ec893461b4d5f743b4"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_03/coarse/turn/observations.npz",
+          "bytes": 9142930,
+          "sha256": "117cd9c3e687d858784f4b8f79cf1c7d60017edb5482a6d947e7abec93228509"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_03/fine/intact/observations.npz",
+          "bytes": 21301140,
+          "sha256": "647227be1e6c6c3ac96086889af621a2d842b8ad3f0e965f154209df6e363f27"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_03/fine/lesion/observations.npz",
+          "bytes": 39030018,
+          "sha256": "11a61886405f801aa8c163f3fe9c125c24dbbf5b8c883453a3d334f3f7d54018"
+        },
+        {
+          "path": "workspace/compass/runs/boundary_sensitivity_03/fine/turn/observations.npz",
+          "bytes": 18315988,
+          "sha256": "bb24c559692233c332b5f57ec35eb2ced6333e6272678dfa70779aac65f3db90"
+        },
+        {
+          "path": "workspace/compass/runs/calibration_03/dark.npz",
+          "bytes": 10681232,
+          "sha256": "d71b828d8e2b42947da3ea0b4e19372a31aaa61e6b57701f7c990d14117460b3"
+        },
+        {
+          "path": "workspace/compass/runs/calibration_04/dark.npz",
+          "bytes": 14381940,
+          "sha256": "0da7e311792cfb66bc702c73dba8a884d6cb1badf6eba00203015ee4c6b61295"
+        },
+        {
+          "path": "workspace/compass/runs/validation_01/coarse/intact/observations.npz",
+          "bytes": 11057945,
+          "sha256": "d18be3a239244fe86bd0297ce53d74617b285c3fad803c0f012701bfd1548976"
+        },
+        {
+          "path": "workspace/compass/runs/validation_01/coarse/lesion/observations.npz",
+          "bytes": 17476455,
+          "sha256": "04d73629a783c6b05910b47a1584c7691507665d35c531a5fc6e41a7d391fef4"
+        },
+        {
+          "path": "workspace/compass/runs/validation_01/coarse/turn/observations.npz",
+          "bytes": 9360872,
+          "sha256": "f716936ef98d8d517cf701ecc595aa02a4c5121dd634cee46b97241d8c63af6c"
+        },
+        {
+          "path": "workspace/compass/runs/validation_01/fine/intact/observations.npz",
+          "bytes": 22376207,
+          "sha256": "02551218c41d359d29cdb6fa305f420814597c4f537f8453670a674fa97249f2"
+        },
+        {
+          "path": "workspace/compass/runs/validation_01/fine/lesion/observations.npz",
+          "bytes": 35261174,
+          "sha256": "fe834a4f82b74ee53de73ff954ecdfe9e95b9d4c06f241cb7066bf108809f405"
+        },
+        {
+          "path": "workspace/compass/runs/validation_01/fine/turn/observations.npz",
+          "bytes": 18807701,
+          "sha256": "03ef76f964ded67f14eaff89cf09c048ba73bca0e60f6926d89bccbd46b4d19c"
+        },
+        {
+          "path": "workspace/compass/runs/validation_02/coarse/intact/observations.npz",
+          "bytes": 11057945,
+          "sha256": "d18be3a239244fe86bd0297ce53d74617b285c3fad803c0f012701bfd1548976"
+        },
+        {
+          "path": "workspace/compass/runs/validation_02/coarse/lesion/observations.npz",
+          "bytes": 17476455,
+          "sha256": "04d73629a783c6b05910b47a1584c7691507665d35c531a5fc6e41a7d391fef4"
+        },
+        {
+          "path": "workspace/compass/runs/validation_02/coarse/turn/observations.npz",
+          "bytes": 9360872,
+          "sha256": "f716936ef98d8d517cf701ecc595aa02a4c5121dd634cee46b97241d8c63af6c"
+        },
+        {
+          "path": "workspace/compass/runs/validation_02/fine/intact/observations.npz",
+          "bytes": 22376207,
+          "sha256": "02551218c41d359d29cdb6fa305f420814597c4f537f8453670a674fa97249f2"
+        },
+        {
+          "path": "workspace/compass/runs/validation_02/fine/lesion/observations.npz",
+          "bytes": 35261174,
+          "sha256": "fe834a4f82b74ee53de73ff954ecdfe9e95b9d4c06f241cb7066bf108809f405"
+        },
+        {
+          "path": "workspace/compass/runs/validation_02/fine/turn/observations.npz",
+          "bytes": 18807701,
+          "sha256": "03ef76f964ded67f14eaff89cf09c048ba73bca0e60f6926d89bccbd46b4d19c"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "with-skills-code-metrics-compact.zip",
+        "bytes": 1075820,
+        "sha256": "4ec64ffcae3c1261afa90ead0362783fabeeffbdfe6eea8b39ff5409827aaae6",
+        "included_files": 431,
+        "omitted_files": 694,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\remaining-three-20261202\\09-neural-compass\\without-skills-full.zip",
+      "full_archive_bytes": 45607574,
+      "full_archive_sha256": "6ef60f80f19cc44e92b3dd1fa74b56bee765db0ed8369c9c0c02034d5424fc51",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 44638372,
+      "light_package_sha256": "1b9a09a01ac550214965c0f8d92b2be0cc24555076f0fb5667e079c20f57526e",
+      "large_files": [],
+      "archive_crc": "PASS"
+    }
+  }
+}

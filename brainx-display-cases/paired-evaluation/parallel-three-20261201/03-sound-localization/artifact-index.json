@@ -1,0 +1,47 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\parallel-three-20261201\\03-sound-localization\\with-skills-full.zip",
+      "full_archive_bytes": 5130520,
+      "full_archive_sha256": "f77a88f4c37cfaf6c7b9660e241881d672ff0fafc121db6c57dfb0b38956960f",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 4929081,
+      "light_package_sha256": "40a7b98daed7112985dacf4da235ffa63089367b5da8cc4d70311eb119268adf",
+      "large_files": [],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\parallel-three-20261201\\03-sound-localization\\without-skills-full.zip",
+      "full_archive_bytes": 66121909,
+      "full_archive_sha256": "018666a4fc1698cec40d808736662bea777545ea8a8a91a85ac83c0fec7cf50a",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 2082857,
+      "light_package_sha256": "37f1d37460bbcca50acfd2334b658f8e2c1afb8f7633433655af7bac0be96fa6",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/3061e8f89d7a870492e2d582020234b487a603a0f1d521a37c73130e61a6037b",
+          "bytes": 23034280,
+          "sha256": "3061e8f89d7a870492e2d582020234b487a603a0f1d521a37c73130e61a6037b"
+        },
+        {
+          "path": "capture-vault/objects/dceb24ab8c1c0b4d9a2d80bb5d26f1e6be0ec98aed19e7f329b1806797d84e3e",
+          "bytes": 10384145,
+          "sha256": "dceb24ab8c1c0b4d9a2d80bb5d26f1e6be0ec98aed19e7f329b1806797d84e3e"
+        },
+        {
+          "path": "workspace/runs/evaluation_v1/evaluation_raw.npz",
+          "bytes": 10384145,
+          "sha256": "dceb24ab8c1c0b4d9a2d80bb5d26f1e6be0ec98aed19e7f329b1806797d84e3e"
+        },
+        {
+          "path": "workspace/runs/fine_v1/fine_raw.npz",
+          "bytes": 23034280,
+          "sha256": "3061e8f89d7a870492e2d582020234b487a603a0f1d521a37c73130e61a6037b"
+        }
+      ],
+      "archive_crc": "PASS"
+    }
+  }
+}

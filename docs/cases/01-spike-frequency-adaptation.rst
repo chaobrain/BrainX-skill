@@ -39,10 +39,20 @@ Result
 
    Calcium provides the slow signal. Nonzero AHP conductance converts it into an outward current that progressively lengthens the firing interval.
 
-With-BrainX skill/Without skill comparison
-------------------------------------------
+Skill/no-skill comparison
+--------------------------
 
-A matched comparison belongs here after the same prompt, environment, hardware, seed policy, and verification criteria have been run with and without the BrainX skill.
+The 1 December 2026 single-pair pilot used two fresh agent sessions with
+``codex/gpt-6.1-sol``, ``xhigh`` reasoning, Codex CLI 0.166.0, the same frozen
+BrainX image, four CPUs, 8 GiB memory and a 30-minute limit per group. Both
+received the full original prompt, including its expected-package notes.
+Only the with-skills session received the frozen BrainX skill tree.
+
+Both groups produced numerical support for the illustrative adaptation/removal
+task. Their new HH+M-current experiments are separate from the historical
+calcium/AHP showcase above. An independent reviewer recalculated measurements
+from saved traces and verified archive hashes; it did not rerun generated code
+or visually inspect figures.
 
 .. grid:: 1 2 2 2
    :gutter: 2
@@ -54,9 +64,22 @@ A matched comparison belongs here after the same prompt, environment, hardware, 
 
       .. container:: pending-label
 
-         Source captured · benchmark pending
+         Reviewed pilot · one generation
 
-      The generated BrainX experiment and scientific result are available above. Add measured generation time, runtime, memory, verification outcome, and code-quality criteria here.
+      **Original task:** supported by saved numerical evidence.
+
+      **Native-policy review:** PASS.
+
+      **Agent wall time:** 1,118.576 seconds (18 min 38.576 s), excluding
+      preflight and archival. This includes generation, exploration and checks.
+
+      The selected condition shows ISIs increasing from 14.400 ms to a
+      final-three mean of 17.093 ms. Zero adaptation conductance gives
+      13.400 ms to 13.007 ms. Unfavorable regimes and fine-step traces are
+      retained; seed 42 is recorded for a deterministic simulation.
+
+      :download:`Download code, raw outputs and logs (ZIP)
+      <../../brainx-display-cases/paired-evaluation/pilot-20261201/downloads/with-skills.zip>`.
 
    .. grid-item::
 
@@ -64,6 +87,46 @@ A matched comparison belongs here after the same prompt, environment, hardware, 
 
       .. container:: pending-label
 
-         Matched run not collected
+         Reviewed pilot · one generation
 
-      Add the baseline code and evidence only after running the identical prompt and protocol. Do not infer missing speed or accuracy values.
+      **Original task:** supported, with evidence-retention caveats.
+
+      **Native-policy review:** REFUSE for manual pulse construction where
+      the reviewer's policy requires a BrainTools input API. This is a separate
+      implementation-policy finding, not failure of the adaptation result.
+
+      **Agent wall time:** 792.502 seconds (13 min 12.502 s), excluding
+      preflight and archival.
+
+      Intact first/last ISIs are 12.912/15.941 ms; removal gives
+      12.063/11.565 ms. Acute blockade also restores faster firing.
+      Exploratory failures remain in logs, but some exploratory source/raw
+      files and fine-step traces were discarded. No seed is recorded;
+      initialization and drive are deterministic.
+
+      :download:`Download code, raw outputs and logs (ZIP)
+      <../../brainx-display-cases/paired-evaluation/pilot-20261201/downloads/without-skills.zip>`.
+
+The native-input API requirement was not explicit in the frozen common
+acceptance criteria. Keep that policy verdict separate from the shared
+scientific-task assessment, as the reviewer's criterion-scope addendum confirms.
+The groups selected different kinetics, drives, solvers, precision and analysis
+windows. Their simulation runtimes and adaptation percentages are therefore
+not interchangeable benchmarks. Peak memory was not measured.
+
+This is one generation per group, in fixed with-skills-first order, on a case
+previously used for skill refinement. It establishes neither a held-out result
+nor a general comparative advantage. Repeated, counterbalanced generations
+and explicit common implementation criteria are needed for that claim.
+
+Evidence:
+:download:`Frozen protocol
+<../../brainx-display-cases/paired-evaluation/pilot-20261201/protocol.json>`,
+:download:`independent review
+<../../brainx-display-cases/paired-evaluation/pilot-20261201/review/review.md>`,
+:download:`criterion-scope addendum
+<../../brainx-display-cases/paired-evaluation/pilot-20261201/review/addendum/review.md>`,
+:download:`receipts and provider-reported usage
+<../../brainx-display-cases/paired-evaluation/pilot-20261201/measurements.json>`,
+:download:`ZIP checksums
+<../../brainx-display-cases/paired-evaluation/pilot-20261201/downloads/checksums.json>`.

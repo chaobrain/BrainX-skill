@@ -1,0 +1,44 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "before-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\controlled-snapshot-comparison-20261202\\evaluation-http-ready\\07-cortical-wave-obstacle\\before-skills-full.zip",
+      "full_archive_bytes": 50602182,
+      "full_archive_sha256": "8d0b408c97ed7193a676d78396bb9446b5ece55bbea95d752ae7a74d0cf3ea0b",
+      "light_package": "before-skills-code-metrics.zip",
+      "light_package_bytes": 50256039,
+      "light_package_sha256": "43ed3be7d3a520f7c72052fa24ceb198632103e9565b5561b214075846d007b4",
+      "large_files": [],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "before-skills-code-metrics-compact.zip",
+        "bytes": 1051319,
+        "sha256": "67511781356c550b25c5ffce211673f83ae0e8c427d982d00ac174c699fa5cca",
+        "included_files": 337,
+        "omitted_files": 704,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    },
+    "after-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\controlled-snapshot-comparison-20261202\\evaluation-http-ready\\07-cortical-wave-obstacle\\after-skills-full.zip",
+      "full_archive_bytes": 38087215,
+      "full_archive_sha256": "30a7412ff0b91a5e358e4c8fa0756ac72b31418c3ca45565066a85485b0c5c1b",
+      "light_package": "after-skills-code-metrics.zip",
+      "light_package_bytes": 37622299,
+      "light_package_sha256": "4c39972102ecdc62f65567f109abb9cfa20c7349f45239bcee9434c3deb8b03f",
+      "large_files": [],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "after-skills-code-metrics-compact.zip",
+        "bytes": 1205178,
+        "sha256": "6d604daf291f4598869b75d43fac5b43a3f28d12e7247a5b6ff847c881fa3755",
+        "included_files": 445,
+        "omitted_files": 463,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "control_integrity": "PASS",
+  "runs": [
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "before-skills",
+      "generation_exit_code": 0,
+      "timed_out": false,
+      "archive_exit_code": 0,
+      "audit_status": "finished"
+    },
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "after-skills",
+      "generation_exit_code": 0,
+      "timed_out": false,
+      "archive_exit_code": 0,
+      "audit_status": "finished"
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "after-skills",
+      "generation_exit_code": 0,
+      "timed_out": false,
+      "archive_exit_code": 0,
+      "audit_status": "finished"
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "before-skills",
+      "generation_exit_code": 0,
+      "timed_out": false,
+      "archive_exit_code": 0,
+      "audit_status": "finished"
+    }
+  ],
+  "scope": "Frozen protocol and observed container controls only; scientific/native outcomes require review",
+  "statistical_scope": "One generation per snapshot per case; no general causal-effect estimate"
+}

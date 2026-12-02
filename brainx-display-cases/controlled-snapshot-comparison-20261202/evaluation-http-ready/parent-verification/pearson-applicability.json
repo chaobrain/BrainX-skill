@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Owning API applicability on two actual lagged-noise diagnostics, lane 0; not a repaired experiment",
+  "lane": {
+    "lane": 0,
+    "condition_id": 0,
+    "kind": "grid",
+    "gain": 0.4,
+    "sigma": 0.03,
+    "seed": 2001,
+    "init_seed": 4253305437,
+    "operational_seed": 186227963
+  },
+  "lag_samples": 100,
+  "analysis_window_s": [
+    20,
+    120
+  ],
+  "rows": [
+    {
+      "orientation": 0,
+      "aligned_pairs": 99900,
+      "numpy_pearson": 0.3508960553572821,
+      "braintools_pearson": 0.35089605535728186,
+      "absolute_error": 2.220446049250313e-16
+    },
+    {
+      "orientation": 1,
+      "aligned_pairs": 99900,
+      "numpy_pearson": 0.36345702685406084,
+      "braintools_pearson": 0.36345702685406095,
+      "absolute_error": 1.1102230246251565e-16
+    }
+  ],
+  "verifier_sha256": "b5fb44217902415651c612b60e13fb9d0a5c17a9ff3a2a108986442c0d008c19"
+}

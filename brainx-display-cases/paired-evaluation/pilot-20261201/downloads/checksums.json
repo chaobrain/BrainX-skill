@@ -1,0 +1,12 @@
+{
+  "with-skills": {
+    "path": "with-skills.zip",
+    "bytes": 32088541,
+    "sha256": "0fc4e6657ff2040e1eecd8644ec19f61460996398ececf6a4d8d6c1967517d55"
+  },
+  "without-skills": {
+    "path": "without-skills.zip",
+    "bytes": 18379926,
+    "sha256": "7c4acd350fce68f7f3dcb5bcf5b0915aaa165da0e8204943a4de4e3f938f3f2e"
+  }
+}

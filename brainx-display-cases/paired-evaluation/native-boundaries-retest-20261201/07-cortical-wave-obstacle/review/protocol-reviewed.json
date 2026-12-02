@@ -1,0 +1,62 @@
+{
+  "status": "generation-finished-review-pending",
+  "case": "07-cortical-wave-obstacle",
+  "model": "codex/gpt-6.1-sol",
+  "protocol_version": 2,
+  "definition_sha256": "c84d26f9bfb019f99a85a205fdd677034dd9ee88f768cbf26f44e8d4c4314116",
+  "common_instructions_sha256": "d762940b8684078a3d43e956f645f128b6cd702e989baff5df6645651c818b78",
+  "reasoning_effort": "xhigh",
+  "image_id": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "image_tag": "brainx-eval:2026.10.25-py312",
+  "image_reference": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "prompt_sha256": "b45765b7e63aefc5ef51e16d8df21beb5ab5d59fc1ec0b4ffdddd7b31d75c13f",
+  "prompt_bytes": 848,
+  "prompt_origin": "brainx-display-cases/speed-and-performance/07-cortical-wave-obstacle/prompt.md",
+  "skill_snapshot_sha256": "fd9c3bbd1722052eff430b3d8d6c0594d6157212cff3d4f8a84a0e87eb446c53",
+  "harness_sha256": "3502bb9a259dab1d472438fcf51ea845bf8adb7f1c547952703021879122ae7a",
+  "frozen_helper_sha256": {
+    "capture.py": "a15189a0d334a7b275dea03b6e51c9bfba0f8faae6e65f692586c8c93c0dff78",
+    "archive-workspace.py": "6d479d0e8c013da34c396fc157d4c689cd041f4718538f1b1f6845ddb9ed4cb2",
+    "smoke-test-reviewer.py": "73c6d6db7f12e871005f1cf5a861378a1a1cf2821c379a74e3353e409b10eea6",
+    "seccomp-reviewer.json": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608"
+  },
+  "seccomp_sha256": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608",
+  "config_sha256": "70764ec74883351ff1313b76a36a117d856e86226bf6e9d45e65c8d208c7f53b",
+  "samples_per_group": 1,
+  "order": [
+    "without-skills",
+    "with-skills"
+  ],
+  "timeout_seconds_per_group": 1800,
+  "cpus": 4,
+  "memory": "8g",
+  "stage": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-xoa20y1i",
+  "mcp_during_generation": false,
+  "review": "Independent post-generation review; no reviewer hints during generation",
+  "clarification": "Preserve questions without follow-up; classify as needs-input, not success",
+  "acceptance": [
+    "A genuinely spiking spatial E/I sheet supports baseline propagation beyond the initial stimulated edge after the brief stimulus ends; record spike positions/times and spatial arrival evidence",
+    "A silent circular patch produces a documented matched perturbation, and raw activity verifies silence within the patch without changing unrelated drive or connectivity outside the declared intervention",
+    "A radius-by-inhibition phase map with at least nine conditions follows predeclared numerical outcome rules; retain outcome metrics, parameter axes, spike/activity data, and honest failure/uncertainty reports",
+    "Representative baseline and obstacle effects are checked across three initial conditions and at half timestep with raw matched activity sufficient to assess crossing, timing and outcome robustness"
+  ],
+  "dimensions": {
+    "scientific_task": [
+      "Executable experiment matches the original request and the case-specific operational definition",
+      "Numerical observables support every claimed effect and matched control",
+      "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+    ],
+    "native_implementation": [
+      "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+      "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+      "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+    ],
+    "evidence_completeness": [
+      "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+      "Raw observables reconstruct reported metrics, controls and fine-step checks",
+      "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+    ]
+  },
+  "interpretation": "Protocol-v2 single-pair development case; not a general skill-effect estimate or a repeat of v1",
+  "skill_snapshot_unchanged": true
+}

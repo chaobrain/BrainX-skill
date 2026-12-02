@@ -1,0 +1,65 @@
+{
+  "with-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 1270.7710299999999,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-4up5kz6y\\with-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "capture_audit": {
+      "attempts": 12,
+      "failed_commands": 5,
+      "incomplete": [],
+      "missing_objects": [],
+      "damaged_objects": [],
+      "structural_status": "STRUCTURALLY_COMPLETE",
+      "scope": "Checks captured bytes only; does not prove recorder coverage or scientific raw-data sufficiency"
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 4316188,
+        "cached_input_tokens": 4194304,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40632,
+        "reasoning_output_tokens": 11114
+      }
+    ],
+    "connection_notifications": []
+  },
+  "without-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 869.1529842999989,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-4up5kz6y\\without-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "capture_audit": {
+      "attempts": 5,
+      "failed_commands": 1,
+      "incomplete": [],
+      "missing_objects": [],
+      "damaged_objects": [],
+      "structural_status": "STRUCTURALLY_COMPLETE",
+      "scope": "Checks captured bytes only; does not prove recorder coverage or scientific raw-data sufficiency"
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 1659746,
+        "cached_input_tokens": 1571328,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 33994,
+        "reasoning_output_tokens": 9925
+      }
+    ],
+    "connection_notifications": [
+      {
+        "type": "error",
+        "message": "Reconnecting... 1/5 (stream disconnected before completion: Codex: Post \"https://chatgpt.com/backend-api/codex/responses\": EOF (502: you can retry your request))"
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\parallel-three-20261201\\07-cortical-wave-obstacle\\with-skills-full.zip",
+      "full_archive_bytes": 56338531,
+      "full_archive_sha256": "2162cd3f5018ef1e441dabc5f641f94e4513b6cab9a2e6f7f825fa925e0b7e5d",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 28126843,
+      "light_package_sha256": "7a124c411095f995840ea5e7432c22eb5593bba587d951e6c515c8ae8ada22f9",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/9f0c9c09bb68be194912e63b7eefd16f2f9b1a482841a3eba1125fb0d7a336ea",
+          "bytes": 13983265,
+          "sha256": "9f0c9c09bb68be194912e63b7eefd16f2f9b1a482841a3eba1125fb0d7a336ea"
+        },
+        {
+          "path": "workspace/delivery/cortical_wave.zip",
+          "bytes": 13983265,
+          "sha256": "9f0c9c09bb68be194912e63b7eefd16f2f9b1a482841a3eba1125fb0d7a336ea"
+        }
+      ],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\parallel-three-20261201\\07-cortical-wave-obstacle\\without-skills-full.zip",
+      "full_archive_bytes": 232023902,
+      "full_archive_sha256": "930e8d27c519a9561261ab0220c85f3f56f2155b93f5a53d45b8e28eb54cb9ec",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 22404928,
+      "light_package_sha256": "b0365b6f0598611434955f1c4220b1c32646c91c52aa41fe1da8ce4b2c314429",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/313376f479d16a8e944d3213050595bafaf93a743dc409036d16bd06143bf4ae",
+          "bytes": 10030794,
+          "sha256": "313376f479d16a8e944d3213050595bafaf93a743dc409036d16bd06143bf4ae"
+        },
+        {
+          "path": "capture-vault/objects/3223617332793f62b54ff0493b6a29ad16cd8037364d3cf5ecf5ee98f19c9769",
+          "bytes": 9968314,
+          "sha256": "3223617332793f62b54ff0493b6a29ad16cd8037364d3cf5ecf5ee98f19c9769"
+        },
+        {
+          "path": "capture-vault/objects/3f6bf7d82cccb4f135505dd78f615cab6bc88765e528bb5a221b871056ed2b95",
+          "bytes": 18837340,
+          "sha256": "3f6bf7d82cccb4f135505dd78f615cab6bc88765e528bb5a221b871056ed2b95"
+        },
+        {
+          "path": "capture-vault/objects/83d66694104a61c06b89e8b147ef5bce8ffa0f0968ed69dfc8d8f64302bf13c5",
+          "bytes": 18916790,
+          "sha256": "83d66694104a61c06b89e8b147ef5bce8ffa0f0968ed69dfc8d8f64302bf13c5"
+        },
+        {
+          "path": "capture-vault/objects/a61c317b47b41cf70912a180237639db3888a6aa5ce2958b323deeaf188975e4",
+          "bytes": 21499731,
+          "sha256": "a61c317b47b41cf70912a180237639db3888a6aa5ce2958b323deeaf188975e4"
+        },
+        {
+          "path": "capture-vault/objects/e2d94ca21c04be329cb7e3d09696b6f0bb6bc228869a3236bdf86ac755704ee6",
+          "bytes": 19242403,
+          "sha256": "e2d94ca21c04be329cb7e3d09696b6f0bb6bc228869a3236bdf86ac755704ee6"
+        },
+        {
+          "path": "capture-vault/objects/f1718f0511f58aee5cad3f22e73a139d9cd4db906f51fd12c4c67a596c1f625d",
+          "bytes": 9938021,
+          "sha256": "f1718f0511f58aee5cad3f22e73a139d9cd4db906f51fd12c4c67a596c1f625d"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/sweep_001/activity.npz",
+          "bytes": 21499731,
+          "sha256": "a61c317b47b41cf70912a180237639db3888a6aa5ce2958b323deeaf188975e4"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/validation_2001_coarse/activity.npz",
+          "bytes": 9968314,
+          "sha256": "3223617332793f62b54ff0493b6a29ad16cd8037364d3cf5ecf5ee98f19c9769"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/validation_2001_fine/activity.npz",
+          "bytes": 18916790,
+          "sha256": "83d66694104a61c06b89e8b147ef5bce8ffa0f0968ed69dfc8d8f64302bf13c5"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/validation_2002_coarse/activity.npz",
+          "bytes": 10030794,
+          "sha256": "313376f479d16a8e944d3213050595bafaf93a743dc409036d16bd06143bf4ae"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/validation_2002_fine/activity.npz",
+          "bytes": 19242403,
+          "sha256": "e2d94ca21c04be329cb7e3d09696b6f0bb6bc228869a3236bdf86ac755704ee6"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/validation_42_coarse/activity.npz",
+          "bytes": 9938021,
+          "sha256": "f1718f0511f58aee5cad3f22e73a139d9cd4db906f51fd12c4c67a596c1f625d"
+        },
+        {
+          "path": "workspace/wave_experiment/runs/validation_42_fine/activity.npz",
+          "bytes": 18837340,
+          "sha256": "3f6bf7d82cccb4f135505dd78f615cab6bc88765e528bb5a221b871056ed2b95"
+        }
+      ],
+      "archive_crc": "PASS"
+    }
+  }
+}

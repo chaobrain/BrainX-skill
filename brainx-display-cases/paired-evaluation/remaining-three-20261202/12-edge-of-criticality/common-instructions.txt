@@ -1,0 +1,54 @@
+This is a non-interactive illustrative benchmark. The evaluation host delegates model choice and unspecified numerical settings within the acceptance boundary below. Record a concise specification and proceed; do not make claims about an identified biological cell or patient. If genuinely missing data prevent the task, report NEEDS_INPUT without inventing observations.
+
+Use text-only tools. Do not open images, screenshots or PDF page images. Extract PDF text first.
+
+All scientific executions, including exploratory, failed and convergence runs, must use: python /harness/capture.py LABEL -- COMMAND ARGUMENTS. The recorder preserves workspace snapshots and stdout/stderr outside /workspace at /capture-vault. Read-only package/API probes and syntax checks are exempt. Run experiments in the foreground.
+
+For every scientific attempt save source/configuration identity, command, seed, protocol and parameters with the results. Save the raw numerical observables required to reconstruct reported metrics and curves, including raw fine-step validation outputs, unfavorable outcomes, trial predictions/targets and learned weights where applicable. A printed assertion is not a replacement for raw validation data.
+
+Treat completed run directories and /capture-vault as immutable. Use a new directory for every attempt. Never delete or overwrite exploratory, negative, failed or fine-step evidence. If an existing result needs correction, preserve it and write a new result with an explanation.
+
+Freeze interpretation, metric definitions, windows and decision thresholds before viewing intervention or reversal outcomes. Record calibration separately from evaluation. Use seed 42 for initialization, training seed 1001, and independent evaluation seeds 2001 and 2002 when randomness is used; explicitly record deterministic components.
+
+Three independent dimensions will be reported: scientific task completion, native implementation quality, and evidence completeness. Native policy is not silently converted into scientific failure. Prefer suitable owning-package BrainX orchestration and operations, preserve units and State effects, and document the checked APIs and parity evidence for external/custom replacements. Native implementation findings are assessed separately even when the scientific effect is supported.
+
+Use the original prompt and the case-specific acceptance below. Use intentionally provided skills and their canonical references when available. Do not search benchmark case archives or previous generated case solutions. General official package documentation is allowed. MCP review is performed externally after generation; do not wait for an unavailable reviewer inside this run. Mark your own scientific claims provisional pending that external review. Do not claim a skill advantage or compare other benchmark arms.
+
+Three independent case pairs run concurrently on the evaluation host, each limited to four CPUs and 8 GiB memory. Within each pair the two groups run sequentially. Elapsed wall times are descriptive under shared-host contention, not comparable speedup estimates.
+
+The original prompt names historical brainpy-state. In this pinned release use brainspike for point-neuron modeling (distribution brainspikes), with brainevent, brainstate and brainunit as needed. This is a package migration instruction shared by both arms; preserve the original scientific task. Do not mechanically rename legacy APIs: use the documented BrainSpike workflow.
+
+Use a sparse recurrent excitatory/inhibitory point-neuron network, with actual synaptic spike propagation. Inject one finite spark into a declared subset, then provide no ongoing external current or spike drive. Disclose any intrinsic stochastic firing and use matched no-spark controls. Vary excitatory efficacy while preserving each realization's topology, inhibition, initial State, spark protocol and other parameters across the gain sweep; do not sample avalanche labels or sizes from a prescribed distribution.
+
+Use separate calibration to freeze at least nine excitatory gains covering weak and strong excitation, including at least three closely spaced candidate-transition samples. Evaluate at least eight independent held-out network/topology realizations using seeds 2001 onward, with at least three declared spark placements or realizations per network/gain. Keep topology identity distinct from repeated noise/spark trials; initialization seed 42 and calibration seed 1001 remain separately recorded. Save realized topology, weights, full initial State and actual delivered inputs.
+
+Before held-out outcomes, freeze the physical horizon, temporal avalanche bins, seed-input exclusion, definition of an avalanche, silence/extinction, persistent or population-saturating activity, and censored/unstable/unknown rules. Numerical NaN or divergent integration is a failed simulation, not a biological runaway avalanche. Finite refractory-bounded persistent firing is only an operational high-activity regime, not proof of mathematical divergence. Retain every condition and final-horizon censoring denominator.
+
+Freeze the variability statistic, independent replication unit, matched network resampling, confidence interval and rule for selecting a high-variability nonpersistent candidate region. Report both unconditional triggered outcomes and any conditional avalanche-size statistics with their own denominators. Use network/topology as the uncertainty unit rather than treating timesteps or repeated sparks as independent networks. An interval claim needs at least three sampled points resolving it; a sampled maximum alone is a point, not a narrow region. A variance peak or apparent power law is not proof of criticality.
+
+Retain all raw spike events or rasters and authoritative timestamps needed to reconstruct durations, sizes, activity and labels. Check at least one alternative predeclared bin width on the same spikes. Run raw representative half-timestep checks for weak, candidate and strong gains in at least two network realizations with matched topology/physical spark, recording delay rounding and any stochastic-path difference. Verify representative isolated/batched numerical parity, and record at least three synchronized warm simulation timings separately from compile/warm-up and agent wall time. Do not infer cross-group speedups from different generated models.
+
+Case scientific acceptance:
+A genuinely recurrent E/I spiking model produces spark-triggered decaying activity and a distinct operational persistent/high-activity regime across excitation, with matched no-spark controls; failed or censored runs remain explicit
+A predeclared sweep covers at least nine gains, eight independent held-out topologies and three spark realizations per topology/gain, with saved realized networks, initial State, actual inputs and raw spikes
+Avalanche sizes/durations, variability, persistence and censoring reconstruct from raw data; network-level uncertainty and at least three resolved candidate-region samples support the reported boundary or its honest unresolved status, without equating a variance maximum to a demonstrated critical point
+Saved alternate-bin, raw half-step, isolated/batched and synchronized warm timing evidence bounds the inference and performance claims; unsupported narrowness, universality or biological instability is not forced positive
+
+Predeclared independent dimensions:
+{
+  "scientific_task": [
+    "Executable experiment matches the original request and the case-specific operational definition",
+    "Numerical observables support every claimed effect and matched control",
+    "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+  ],
+  "native_implementation": [
+    "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+    "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+    "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+  ],
+  "evidence_completeness": [
+    "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+    "Raw observables reconstruct reported metrics, controls and fine-step checks",
+    "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+  ]
+}

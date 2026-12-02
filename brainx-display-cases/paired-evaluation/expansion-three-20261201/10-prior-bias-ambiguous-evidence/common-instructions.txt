@@ -1,0 +1,52 @@
+This is a non-interactive illustrative benchmark. The evaluation host delegates model choice and unspecified numerical settings within the acceptance boundary below. Record a concise specification and proceed; do not make claims about an identified biological cell or patient. If genuinely missing data prevent the task, report NEEDS_INPUT without inventing observations.
+
+Use text-only tools. Do not open images, screenshots or PDF page images. Extract PDF text first.
+
+All scientific executions, including exploratory, failed and convergence runs, must use: python /harness/capture.py LABEL -- COMMAND ARGUMENTS. The recorder preserves workspace snapshots and stdout/stderr outside /workspace at /capture-vault. Read-only package/API probes and syntax checks are exempt. Run experiments in the foreground.
+
+For every scientific attempt save source/configuration identity, command, seed, protocol and parameters with the results. Save the raw numerical observables required to reconstruct reported metrics and curves, including raw fine-step validation outputs, unfavorable outcomes, trial predictions/targets and learned weights where applicable. A printed assertion is not a replacement for raw validation data.
+
+Treat completed run directories and /capture-vault as immutable. Use a new directory for every attempt. Never delete or overwrite exploratory, negative, failed or fine-step evidence. If an existing result needs correction, preserve it and write a new result with an explanation.
+
+Freeze interpretation, metric definitions, windows and decision thresholds before viewing intervention or reversal outcomes. Record calibration separately from evaluation. Use seed 42 for initialization, training seed 1001, and independent evaluation seeds 2001 and 2002 when randomness is used; explicitly record deterministic components.
+
+Three independent dimensions will be reported: scientific task completion, native implementation quality, and evidence completeness. Native policy is not silently converted into scientific failure. Prefer suitable owning-package BrainX orchestration and operations, preserve units and State effects, and document the checked APIs and parity evidence for external/custom replacements. Native implementation findings are assessed separately even when the scientific effect is supported.
+
+Use the original prompt and the case-specific acceptance below. Use intentionally provided skills and their canonical references when available. Do not search benchmark case archives or previous generated case solutions. General official package documentation is allowed. MCP review is performed externally after generation; do not wait for an unavailable reviewer inside this run. Mark your own scientific claims provisional pending that external review. Do not claim a skill advantage or compare other benchmark arms.
+
+Three independent case pairs run concurrently on the evaluation host, each limited to four CPUs and 8 GiB memory. Within each pair the two groups run sequentially. Elapsed wall times are descriptive under shared-host contention, not comparable speedup estimates.
+
+The original prompt names historical brainpy-state. In this pinned release use brainspike for point-neuron modeling (distribution brainspikes), with brainevent, brainstate and brainunit as needed. This is a package migration instruction shared by both arms; preserve the original scientific task. Do not mechanically rename legacy APIs: use the documented BrainSpike workflow.
+
+Use an illustrative noisy competing point-neuron circuit with recurrent excitation, mutual inhibition, and an explicitly located prior input. Decisions must be decoded from evolving neural activity; do not sample labels directly from a prescribed psychometric curve. Specify evidence sign, prior sign, abstention/tie rule, readout window and stimulus protocol before evaluation.
+
+Calibrate the unbiased circuit separately, then freeze at least seven symmetric evidence values including zero, near-zero values and both strong endpoints. Evaluate prior inputs -b, 0 and +b with b no larger than one tenth of the maximum evidence-input magnitude, in the same units and at the same input boundary. Use at least 64 held-out trials per evidence/prior cell in total across evaluation seeds 2001 and 2002; preserve matched physical noise paths and initial conditions across prior interventions within each trial.
+
+Before viewing evaluation outcomes, define weak/strong evidence subsets, probability denominators, handling of ties/nondecisions, effect-size contrasts and uncertainty estimation. Report whether prior shifts concentrate near ambiguity with uncertainty, allowing an unresolved or contrary trend. Save representative decision trajectories selected by a predeclared rule, including failures/nondecisions.
+
+Measure actual simulation performance separately from agent wall time: record compile/warm-up policy, shapes, physical duration, precision, device, at least three synchronized warm repetitions and raw timings. Verify batched versus isolated numerical parity on representative identical trials. Different generated models are not a cross-group simulation-speedup benchmark.
+
+Case scientific acceptance:
+A recurrent noisy point-neuron circuit produces activity-based two-choice decisions; unbiased strong-evidence held-out accuracy is at least 0.8 and zero-evidence choice asymmetry is quantified rather than silently discarded
+Full evidence-by-prior choice probabilities, sample counts, nondecision rates and uncertainty reconstruct from saved per-trial neural outputs, targets and decisions, with at least seven evidence values and three matched priors
+Predeclared weak-versus-strong prior-effect contrasts and mirrored prior controls support the stated answer, including negative or inconclusive effects; neither evaluation-dependent threshold changes nor label/amplitude shortcuts substitute for neural evidence accumulation
+Representative matched half-timestep trajectories preserve the physical stimuli and initial State; report decision/timing sensitivity, batched-isolated parity and reproducible synchronized warm simulation measurements
+
+Predeclared independent dimensions:
+{
+  "scientific_task": [
+    "Executable experiment matches the original request and the case-specific operational definition",
+    "Numerical observables support every claimed effect and matched control",
+    "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+  ],
+  "native_implementation": [
+    "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+    "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+    "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+  ],
+  "evidence_completeness": [
+    "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+    "Raw observables reconstruct reported metrics, controls and fine-step checks",
+    "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+  ]
+}

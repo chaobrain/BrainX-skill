@@ -1,0 +1,98 @@
+{
+  "status": "locked before diagnostics",
+  "scope": "post-review numerical diagnosis; no skill-effect comparison; original evidence and verdict immutable",
+  "image": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "wave_n": {
+    "operation": "offline raw reconstruction at .2,.1,.05ms",
+    "conditions": "all original 4 representatives x seeds42/2001/2002",
+    "timing_tolerance": "max(2ms,5% reference crossing time)",
+    "original_coarse_failures_retained": true
+  },
+  "wave_w": {
+    "operation": "offline original raw reconstruction and .05ms sensitive subset",
+    "lanes": [
+      {
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "seed": 42,
+        "exc_nS": 24.0
+      },
+      {
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "seed": 2002,
+        "exc_nS": 24.0
+      },
+      {
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "seed": 42,
+        "exc_nS": 24.0
+      },
+      {
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "seed": 2002,
+        "exc_nS": 24.0
+      }
+    ],
+    "duration_ms": 200.0,
+    "dt_ms": [
+      0.2,
+      0.1,
+      0.05
+    ],
+    "original_frozen_metric_and_label_rules": true,
+    "timing_tolerance": "max(5ms,10% reference arrival)",
+    "distal_fraction_tolerance": 0.1
+  },
+  "rivalry": {
+    "g": 0.4,
+    "sigma": 0.04,
+    "seeds": [
+      2001,
+      2002,
+      2003,
+      3001,
+      3002,
+      3003
+    ],
+    "initial": "six original independent-cohort initial arrays",
+    "dt_s": [
+      0.001,
+      0.0005,
+      0.00025
+    ],
+    "duration_s": 600.0,
+    "analysis_windows_s": [
+      [
+        10.0,
+        120.0
+      ],
+      [
+        10.0,
+        600.0
+      ]
+    ],
+    "replay_gate_max_abs": 1e-10,
+    "replay_scope": "full120s at dt1/.5ms on six original rare-regime lanes",
+    "coupling": "same saved finest Brownian increments; adjacent fine increments summed for coarse; eta_next=exp(-dt/.1)*eta+sqrt(2/.1)*.04*dW",
+    "coupling_source": "https://brainx.chaobrain.com/brainstate/apis/generated/brainstate.nn.exp_euler_step.html; archived docs/official-noise.txt",
+    "rng_policy": "BrainTools Normal with one NumPy default_rng per original observer seed; independent populations; not original native discrete seed stream",
+    "primary_metrics": "equal-observer mean switch rates, completed-duration means; disclose defined n/censoring; unchanged original decoder",
+    "sensitivity_fraction": 0.2,
+    "deterministic_duration_fraction": 0.05,
+    "unchanged_decoder": {
+      "entry": 0.2,
+      "exit": 0.1
+    },
+    "no_result_driven_seed_window_or_threshold_changes": true
+  },
+  "resources": {
+    "max_cpu": 8,
+    "max_memory_gib": 12,
+    "per_run_timeout_s": 900,
+    "engineering_retry_limit": 2
+  },
+  "stopping": "save all raw first; nonfinite/unbounded states invalidate run; preserve failures, censoring and uncertain outcomes; no scientific recalibration"
+}

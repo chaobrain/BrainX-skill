@@ -356,7 +356,8 @@ Style rules:
 - use bold for a small number of conceptual anchors or interface labels;
 - use italics sparingly for scientific emphasis;
 - spell package names exactly as published: `BrainX`, `brainstate`, `braincell`,
-  `BrainTrace`, `brainpy.state`, and `brainmass`;
+  `BrainTrace`, `brainspike`, and `brainmass`; retain historical names only
+  when identifying historical sources;
 - state units whenever a numerical value is physically meaningful;
 - avoid promotional superlatives that are not supported by a measurement or comparison;
 - do not narrate obvious UI instructions such as "click the blue button."

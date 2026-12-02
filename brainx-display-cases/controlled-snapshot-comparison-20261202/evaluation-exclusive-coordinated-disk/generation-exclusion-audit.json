@@ -1,0 +1,68 @@
+{
+  "observed_generation_docker_exclusion": "PASS",
+  "actual_generator_intervals": [
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "before-skills",
+      "samples": 1289,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 2.3302476000008028,
+      "started_monotonic": 14724.7831023,
+      "ended_monotonic": 16076.6541369
+    },
+    {
+      "case": "07-cortical-wave-obstacle",
+      "arm": "after-skills",
+      "samples": 1717,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 3.6486604000019724,
+      "started_monotonic": 16120.3241696,
+      "ended_monotonic": 17921.1251709
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "after-skills",
+      "samples": 1408,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 3.7882290999987163,
+      "started_monotonic": 17988.2171553,
+      "ended_monotonic": 19486.0400415
+    },
+    {
+      "case": "08-binocular-rivalry",
+      "arm": "before-skills",
+      "samples": 1630,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 4.221232500000042,
+      "started_monotonic": 19540.4404219,
+      "ended_monotonic": 21272.1437476
+    }
+  ],
+  "whole_driver_phases": {
+    "generating-07-cortical-wave-obstacle": {
+      "samples": 3074,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 3.6486604000019724,
+      "lifecycle_events": 37
+    },
+    "generating-08-binocular-rivalry": {
+      "samples": 3172,
+      "external_containers": [],
+      "maximum_sampling_gap_seconds": 6.266292600001179,
+      "lifecycle_events": 35
+    }
+  },
+  "post_exit_driver_gaps_over_five_seconds": [
+    {
+      "phase": "generating-08-binocular-rivalry",
+      "seconds": 6.266292600001179,
+      "start_monotonic": 21273.925215,
+      "end_monotonic": 21280.1915076,
+      "overlaps_any_generator": false,
+      "active_before": [],
+      "active_after": []
+    }
+  ],
+  "audit_correction": "The five-second coverage threshold applies to actual generator intervals; the original whole-driver check falsely included post-exit archival time. Foreign containers remain rejected throughout each whole driver phase. The false-positive boundary case and actual in-generation gaps have regression tests.",
+  "scope": "Visible Docker activity only; non-container host and remote-provider load unmeasured. Science/native verdicts remain independent."
+}

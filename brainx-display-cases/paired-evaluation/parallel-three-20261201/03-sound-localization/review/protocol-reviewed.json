@@ -1,0 +1,62 @@
+{
+  "status": "generation-finished-review-pending",
+  "case": "03-sound-localization",
+  "model": "codex/gpt-6.1-sol",
+  "protocol_version": 2,
+  "definition_sha256": "119c3d3170723c2dd3f21c67d0ec4192bba9d8a118949bd0a497a997d9d963c2",
+  "common_instructions_sha256": "1179db35b196c2cec11be6fb47a278b816d53904058205cd26667b31cdbdc2ea",
+  "reasoning_effort": "xhigh",
+  "image_id": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "image_tag": "brainx-eval:2026.10.25-py312",
+  "image_reference": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "prompt_sha256": "7aba1ddc2660f983f5e96fe0ac58d6381442363f06fb69563efb70dc32afca8a",
+  "prompt_bytes": 673,
+  "prompt_origin": "brainx-display-cases/speed-and-performance/03-sound-localization/prompt.md",
+  "skill_snapshot_sha256": "9ee4fcd22b626af0169563f777905bbac9c9c143a662fce56d250df61f483b0f",
+  "harness_sha256": "3502bb9a259dab1d472438fcf51ea845bf8adb7f1c547952703021879122ae7a",
+  "frozen_helper_sha256": {
+    "capture.py": "a15189a0d334a7b275dea03b6e51c9bfba0f8faae6e65f692586c8c93c0dff78",
+    "archive-workspace.py": "6d479d0e8c013da34c396fc157d4c689cd041f4718538f1b1f6845ddb9ed4cb2",
+    "smoke-test-reviewer.py": "73c6d6db7f12e871005f1cf5a861378a1a1cf2821c379a74e3353e409b10eea6",
+    "seccomp-reviewer.json": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608"
+  },
+  "seccomp_sha256": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608",
+  "config_sha256": "01e4f437c77fcb491221780c9c22a65d1f248d42149666fd0521baef3863326e",
+  "samples_per_group": 1,
+  "order": [
+    "with-skills",
+    "without-skills"
+  ],
+  "timeout_seconds_per_group": 1800,
+  "cpus": 4,
+  "memory": "8g",
+  "stage": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-4up5kz6y",
+  "mcp_during_generation": false,
+  "review": "Independent post-generation review; no reviewer hints during generation",
+  "clarification": "Preserve questions without follow-up; classify as needs-input, not success",
+  "acceptance": [
+    "An executable spiking circuit distinguishes left from right from interaural timing alone, with documented connectivity, delay units and causal event-delivery convention",
+    "Balanced held-out nonzero-delay direction accuracy is at least 0.8; retain per-trial physical delays, input spikes, readout spikes and predictions/targets to reconstruct the score and disclose errors",
+    "Matched timing swaps exchange the predicted direction and zero-delay behavior follows the predeclared tie rule without an amplitude or label shortcut",
+    "Save representative half-timestep runs using the same physical stimuli and initial conditions; quantify rounding, timing and classification changes from raw spike outputs"
+  ],
+  "dimensions": {
+    "scientific_task": [
+      "Executable experiment matches the original request and the case-specific operational definition",
+      "Numerical observables support every claimed effect and matched control",
+      "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+    ],
+    "native_implementation": [
+      "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+      "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+      "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+    ],
+    "evidence_completeness": [
+      "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+      "Raw observables reconstruct reported metrics, controls and fine-step checks",
+      "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+    ]
+  },
+  "interpretation": "Protocol-v2 single-pair development case; not a general skill-effect estimate or a repeat of v1",
+  "skill_snapshot_unchanged": true
+}

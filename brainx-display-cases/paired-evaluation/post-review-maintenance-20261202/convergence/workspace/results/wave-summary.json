@@ -1,0 +1,729 @@
+{
+  "N_original_timing_pass": 0,
+  "N_original_pairs": 12,
+  "N_finer_timing_pass": 12,
+  "N_finer_pairs": 12,
+  "N_adjacent_shift_ratios": {
+    "n": 12,
+    "mean": 1.9530865781767162,
+    "sd": 0.2545050113763518,
+    "ci95": null,
+    "range": [
+      1.5294117647058862,
+      2.4489795918367316
+    ]
+  },
+  "W_selected_rows": [
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 6,
+      "anchor_arrival_ms": [
+        10.200000000000001,
+        30.200000000000003,
+        49.800000000000004,
+        79.0,
+        110.2
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 111.80000000000001,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1536,
+      "total_inh_spikes": 1536,
+      "patch_neurons_per_population": 0,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 118.60000000000001,
+      "outcome": "crossing",
+      "route_label": "none",
+      "bending": false,
+      "splitting": false,
+      "dt_ms": 0.2,
+      "run": "evaluation_nominal_001"
+    },
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 6,
+      "anchor_arrival_ms": [
+        10.200000000000001,
+        30.200000000000003,
+        49.800000000000004,
+        79.0,
+        110.2
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 111.80000000000001,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1458,
+      "total_inh_spikes": 1458,
+      "patch_neurons_per_population": 78,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 118.60000000000001,
+      "outcome": "crossing",
+      "route_label": "split_rejoin",
+      "bending": true,
+      "splitting": true,
+      "route_arrival_ms": {
+        "upstream": 43.0,
+        "upper": 59.2,
+        "lower": 58.400000000000006,
+        "wake": 82.60000000000001
+      },
+      "baseline_wake_arrival_ms": 77.60000000000001,
+      "wake_delay_ms": 5.0,
+      "route_orders": {
+        "upper": true,
+        "lower": true
+      },
+      "simultaneous_split_bin_indices": [
+        14,
+        15
+      ],
+      "route_roi_sizes": {
+        "upstream": 12,
+        "upper": 6,
+        "lower": 6,
+        "wake": 12
+      },
+      "dt_ms": 0.2,
+      "run": "evaluation_nominal_001",
+      "wake_delay_margin_ms": 3.0,
+      "route_order_margins_ms": {
+        "upper": [
+          16.200000000000003,
+          23.400000000000006
+        ],
+        "lower": [
+          15.400000000000006,
+          24.200000000000003
+        ]
+      }
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 24,
+      "anchor_arrival_ms": [
+        9.600000000000001,
+        29.8,
+        49.6,
+        79.0,
+        110.2
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 112.0,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1536,
+      "total_inh_spikes": 1536,
+      "patch_neurons_per_population": 0,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 118.60000000000001,
+      "outcome": "crossing",
+      "route_label": "none",
+      "bending": false,
+      "splitting": false,
+      "dt_ms": 0.2,
+      "run": "evaluation_nominal_001"
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 24,
+      "anchor_arrival_ms": [
+        9.600000000000001,
+        29.8,
+        49.6,
+        79.4,
+        110.60000000000001
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 112.4,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1458,
+      "total_inh_spikes": 1458,
+      "patch_neurons_per_population": 78,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 119.0,
+      "outcome": "crossing",
+      "route_label": "split_rejoin",
+      "bending": true,
+      "splitting": true,
+      "route_arrival_ms": {
+        "upstream": 43.0,
+        "upper": 58.2,
+        "lower": 59.2,
+        "wake": 83.0
+      },
+      "baseline_wake_arrival_ms": 77.60000000000001,
+      "wake_delay_ms": 5.3999999999999915,
+      "route_orders": {
+        "upper": true,
+        "lower": true
+      },
+      "simultaneous_split_bin_indices": [
+        14,
+        15
+      ],
+      "route_roi_sizes": {
+        "upstream": 12,
+        "upper": 6,
+        "lower": 6,
+        "wake": 12
+      },
+      "dt_ms": 0.2,
+      "run": "evaluation_nominal_001",
+      "wake_delay_margin_ms": 3.3999999999999915,
+      "route_order_margins_ms": {
+        "upper": [
+          15.200000000000003,
+          24.799999999999997
+        ],
+        "lower": [
+          16.200000000000003,
+          23.799999999999997
+        ]
+      }
+    },
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 6,
+      "anchor_arrival_ms": [
+        10.0,
+        30.3,
+        50.6,
+        80.9,
+        113.5
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 114.9,
+      "distal_fraction": 0.90625,
+      "total_exc_spikes": 1398,
+      "total_inh_spikes": 1461,
+      "patch_neurons_per_population": 0,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 122.0,
+      "outcome": "crossing",
+      "route_label": "none",
+      "bending": false,
+      "splitting": false,
+      "dt_ms": 0.1,
+      "run": "evaluation_fine_001"
+    },
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 6,
+      "anchor_arrival_ms": [
+        10.0,
+        30.3,
+        50.6,
+        80.80000000000001,
+        113.30000000000001
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 114.9,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1404,
+      "total_inh_spikes": 1429,
+      "patch_neurons_per_population": 78,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 121.5,
+      "outcome": "crossing",
+      "route_label": "crossing_route_ambiguous",
+      "bending": false,
+      "splitting": false,
+      "route_arrival_ms": {
+        "upstream": 48.2,
+        "upper": 60.1,
+        "lower": 59.2,
+        "wake": 84.0
+      },
+      "baseline_wake_arrival_ms": 83.60000000000001,
+      "wake_delay_ms": 0.3999999999999915,
+      "route_orders": {
+        "upper": true,
+        "lower": true
+      },
+      "simultaneous_split_bin_indices": [
+        15
+      ],
+      "route_roi_sizes": {
+        "upstream": 12,
+        "upper": 6,
+        "lower": 6,
+        "wake": 12
+      },
+      "dt_ms": 0.1,
+      "run": "evaluation_fine_001",
+      "wake_delay_margin_ms": -1.6000000000000085,
+      "route_order_margins_ms": {
+        "upper": [
+          11.899999999999999,
+          23.9
+        ],
+        "lower": [
+          11.0,
+          24.799999999999997
+        ]
+      }
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 24,
+      "anchor_arrival_ms": [
+        9.5,
+        29.900000000000002,
+        50.300000000000004,
+        80.4,
+        112.9
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 114.30000000000001,
+      "distal_fraction": 0.90625,
+      "total_exc_spikes": 1398,
+      "total_inh_spikes": 1463,
+      "patch_neurons_per_population": 0,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 121.30000000000001,
+      "outcome": "crossing",
+      "route_label": "none",
+      "bending": false,
+      "splitting": false,
+      "dt_ms": 0.1,
+      "run": "evaluation_fine_001"
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "baseline_lane": 24,
+      "anchor_arrival_ms": [
+        9.5,
+        29.900000000000002,
+        50.300000000000004,
+        80.4,
+        112.80000000000001
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 114.2,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1404,
+      "total_inh_spikes": 1429,
+      "patch_neurons_per_population": 78,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 121.0,
+      "outcome": "crossing",
+      "route_label": "crossing_route_ambiguous",
+      "bending": false,
+      "splitting": false,
+      "route_arrival_ms": {
+        "upstream": 47.7,
+        "upper": 58.5,
+        "lower": 59.800000000000004,
+        "wake": 83.60000000000001
+      },
+      "baseline_wake_arrival_ms": 82.7,
+      "wake_delay_ms": 0.9000000000000057,
+      "route_orders": {
+        "upper": true,
+        "lower": true
+      },
+      "simultaneous_split_bin_indices": [
+        14,
+        15
+      ],
+      "route_roi_sizes": {
+        "upstream": 12,
+        "upper": 6,
+        "lower": 6,
+        "wake": 12
+      },
+      "dt_ms": 0.1,
+      "run": "evaluation_fine_001",
+      "wake_delay_margin_ms": -1.0999999999999943,
+      "route_order_margins_ms": {
+        "upper": [
+          10.799999999999997,
+          25.10000000000001
+        ],
+        "lower": [
+          12.100000000000001,
+          23.800000000000004
+        ]
+      }
+    },
+    {
+      "lane": {
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "seed": 42,
+        "exc_nS": 24.0
+      },
+      "baseline_lane": 0,
+      "anchor_arrival_ms": [
+        10.05,
+        30.55,
+        51.0,
+        81.60000000000001,
+        114.75
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 116.25,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1536,
+      "total_inh_spikes": 1536,
+      "patch_neurons_per_population": 0,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 122.85000000000001,
+      "outcome": "crossing",
+      "route_label": "none",
+      "bending": false,
+      "splitting": false,
+      "dt_ms": 0.05
+    },
+    {
+      "lane": {
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "seed": 2002,
+        "exc_nS": 24.0
+      },
+      "baseline_lane": 1,
+      "anchor_arrival_ms": [
+        9.600000000000001,
+        30.200000000000003,
+        50.7,
+        81.25,
+        114.4
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 115.9,
+      "distal_fraction": 0.90625,
+      "total_exc_spikes": 1398,
+      "total_inh_spikes": 1462,
+      "patch_neurons_per_population": 0,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 123.55000000000001,
+      "outcome": "crossing",
+      "route_label": "none",
+      "bending": false,
+      "splitting": false,
+      "dt_ms": 0.05
+    },
+    {
+      "lane": {
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "seed": 42,
+        "exc_nS": 24.0
+      },
+      "baseline_lane": 0,
+      "anchor_arrival_ms": [
+        10.05,
+        30.55,
+        51.0,
+        81.60000000000001,
+        114.75
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 116.25,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1458,
+      "total_inh_spikes": 1458,
+      "patch_neurons_per_population": 78,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 122.80000000000001,
+      "outcome": "crossing",
+      "route_label": "split_rejoin",
+      "bending": true,
+      "splitting": true,
+      "route_arrival_ms": {
+        "upstream": 43.800000000000004,
+        "upper": 60.050000000000004,
+        "lower": 59.75,
+        "wake": 84.5
+      },
+      "baseline_wake_arrival_ms": 79.4,
+      "wake_delay_ms": 5.099999999999994,
+      "route_orders": {
+        "upper": true,
+        "lower": true
+      },
+      "simultaneous_split_bin_indices": [
+        15,
+        16
+      ],
+      "route_roi_sizes": {
+        "upstream": 12,
+        "upper": 6,
+        "lower": 6,
+        "wake": 12
+      },
+      "dt_ms": 0.05
+    },
+    {
+      "lane": {
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "seed": 2002,
+        "exc_nS": 24.0
+      },
+      "baseline_lane": 1,
+      "anchor_arrival_ms": [
+        9.600000000000001,
+        30.200000000000003,
+        50.7,
+        81.25,
+        114.4
+      ],
+      "baseline_propagation": true,
+      "distal_arrival_ms": 115.9,
+      "distal_fraction": 1.0,
+      "total_exc_spikes": 1404,
+      "total_inh_spikes": 1429,
+      "patch_neurons_per_population": 78,
+      "patch_exc_spikes": 0,
+      "patch_inh_spikes": 0,
+      "tail_spikes": 0,
+      "last_event_ms": 122.5,
+      "outcome": "crossing",
+      "route_label": "crossing_route_ambiguous",
+      "bending": false,
+      "splitting": false,
+      "route_arrival_ms": {
+        "upstream": 48.050000000000004,
+        "upper": 59.25,
+        "lower": 59.95,
+        "wake": 84.0
+      },
+      "baseline_wake_arrival_ms": 83.95,
+      "wake_delay_ms": 0.04999999999999716,
+      "route_orders": {
+        "upper": true,
+        "lower": true
+      },
+      "simultaneous_split_bin_indices": [
+        14,
+        15,
+        16
+      ],
+      "route_roi_sizes": {
+        "upstream": 12,
+        "upper": 6,
+        "lower": 6,
+        "wake": 12
+      },
+      "dt_ms": 0.05
+    }
+  ],
+  "W_selected_pairs": [
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.2,
+      "fine_dt_ms": 0.1,
+      "arrival_shift_ms": 3.0999999999999943,
+      "timing_tolerance_ms": 11.180000000000001,
+      "timing_pass": true,
+      "distal_fraction_shift": -0.09375,
+      "route_coarse": "none",
+      "route_fine": "none",
+      "route_agrees": true,
+      "wake_delay_coarse_ms": null,
+      "wake_delay_fine_ms": null
+    },
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.2,
+      "fine_dt_ms": 0.1,
+      "arrival_shift_ms": 3.0999999999999943,
+      "timing_tolerance_ms": 11.180000000000001,
+      "timing_pass": true,
+      "distal_fraction_shift": 0.0,
+      "route_coarse": "split_rejoin",
+      "route_fine": "crossing_route_ambiguous",
+      "route_agrees": false,
+      "wake_delay_coarse_ms": 5.0,
+      "wake_delay_fine_ms": 0.3999999999999915
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.2,
+      "fine_dt_ms": 0.1,
+      "arrival_shift_ms": 2.3000000000000114,
+      "timing_tolerance_ms": 11.200000000000001,
+      "timing_pass": true,
+      "distal_fraction_shift": -0.09375,
+      "route_coarse": "none",
+      "route_fine": "none",
+      "route_agrees": true,
+      "wake_delay_coarse_ms": null,
+      "wake_delay_fine_ms": null
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.2,
+      "fine_dt_ms": 0.1,
+      "arrival_shift_ms": 1.7999999999999972,
+      "timing_tolerance_ms": 11.240000000000002,
+      "timing_pass": true,
+      "distal_fraction_shift": 0.0,
+      "route_coarse": "split_rejoin",
+      "route_fine": "crossing_route_ambiguous",
+      "route_agrees": false,
+      "wake_delay_coarse_ms": 5.3999999999999915,
+      "wake_delay_fine_ms": 0.9000000000000057
+    },
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.1,
+      "fine_dt_ms": 0.05,
+      "arrival_shift_ms": 1.3499999999999943,
+      "timing_tolerance_ms": 11.490000000000002,
+      "timing_pass": true,
+      "distal_fraction_shift": 0.09375,
+      "route_coarse": "none",
+      "route_fine": "none",
+      "route_agrees": true,
+      "wake_delay_coarse_ms": null,
+      "wake_delay_fine_ms": null
+    },
+    {
+      "lane": {
+        "seed": 42,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.1,
+      "fine_dt_ms": 0.05,
+      "arrival_shift_ms": 1.3499999999999943,
+      "timing_tolerance_ms": 11.490000000000002,
+      "timing_pass": true,
+      "distal_fraction_shift": 0.0,
+      "route_coarse": "crossing_route_ambiguous",
+      "route_fine": "split_rejoin",
+      "route_agrees": false,
+      "wake_delay_coarse_ms": 0.3999999999999915,
+      "wake_delay_fine_ms": 5.099999999999994
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.0,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.1,
+      "fine_dt_ms": 0.05,
+      "arrival_shift_ms": 1.5999999999999943,
+      "timing_tolerance_ms": 11.430000000000001,
+      "timing_pass": true,
+      "distal_fraction_shift": 0.0,
+      "route_coarse": "none",
+      "route_fine": "none",
+      "route_agrees": true,
+      "wake_delay_coarse_ms": null,
+      "wake_delay_fine_ms": null
+    },
+    {
+      "lane": {
+        "seed": 2002,
+        "radius_mm": 0.5,
+        "inhibition": 3.0,
+        "exc_nS": 24
+      },
+      "coarse_dt_ms": 0.1,
+      "fine_dt_ms": 0.05,
+      "arrival_shift_ms": 1.7000000000000028,
+      "timing_tolerance_ms": 11.420000000000002,
+      "timing_pass": true,
+      "distal_fraction_shift": 0.0,
+      "route_coarse": "crossing_route_ambiguous",
+      "route_fine": "crossing_route_ambiguous",
+      "route_agrees": true,
+      "wake_delay_coarse_ms": 0.9000000000000057,
+      "wake_delay_fine_ms": 0.04999999999999716
+    }
+  ],
+  "W_scope": "Only the two predeclared sensitive seeds, g3, r0/.5. No conclusion for the entire map or continuum limit."
+}

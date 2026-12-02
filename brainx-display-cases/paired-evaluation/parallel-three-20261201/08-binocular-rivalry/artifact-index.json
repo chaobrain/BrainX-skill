@@ -1,0 +1,76 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\parallel-three-20261201\\08-binocular-rivalry\\with-skills-full.zip",
+      "full_archive_bytes": 1001868879,
+      "full_archive_sha256": "3c05e7a1e9c55b77577b19b576d02c2cc28088a8209c58412fdcb8ef9c9e5189",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 23730647,
+      "light_package_sha256": "1da61f8e339961b5832f568ef86f0d225f1e24eff8ad78d73b944e293b88a020",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/014e25ba871a38892a75e29c90a18b5c72c44e861bbcfaf4dde743ef166f033e",
+          "bytes": 162829570,
+          "sha256": "014e25ba871a38892a75e29c90a18b5c72c44e861bbcfaf4dde743ef166f033e"
+        },
+        {
+          "path": "capture-vault/objects/0bae0b7955923f1b42b6c0950e990844e27992c573ab3f6a41920236a2fc3c85",
+          "bytes": 162870102,
+          "sha256": "0bae0b7955923f1b42b6c0950e990844e27992c573ab3f6a41920236a2fc3c85"
+        },
+        {
+          "path": "capture-vault/objects/69f41cc099909c9cf66c8043f326b0375c28e7100413ed19726a27be55117118",
+          "bytes": 82100776,
+          "sha256": "69f41cc099909c9cf66c8043f326b0375c28e7100413ed19726a27be55117118"
+        },
+        {
+          "path": "capture-vault/objects/804d17f3dcffc210ca14b5f2cd098d2ea7a361724f8ab049ce80bea12543c2c4",
+          "bytes": 82097811,
+          "sha256": "804d17f3dcffc210ca14b5f2cd098d2ea7a361724f8ab049ce80bea12543c2c4"
+        },
+        {
+          "path": "workspace/rivalry/runs/eval_2001_dt05/raw.npz",
+          "bytes": 162829570,
+          "sha256": "014e25ba871a38892a75e29c90a18b5c72c44e861bbcfaf4dde743ef166f033e"
+        },
+        {
+          "path": "workspace/rivalry/runs/eval_2001_dt1/raw.npz",
+          "bytes": 82097811,
+          "sha256": "804d17f3dcffc210ca14b5f2cd098d2ea7a361724f8ab049ce80bea12543c2c4"
+        },
+        {
+          "path": "workspace/rivalry/runs/eval_2002_dt05/raw.npz",
+          "bytes": 162870102,
+          "sha256": "0bae0b7955923f1b42b6c0950e990844e27992c573ab3f6a41920236a2fc3c85"
+        },
+        {
+          "path": "workspace/rivalry/runs/eval_2002_dt1/raw.npz",
+          "bytes": 82100776,
+          "sha256": "69f41cc099909c9cf66c8043f326b0375c28e7100413ed19726a27be55117118"
+        }
+      ],
+      "archive_crc": "PASS"
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\parallel-three-20261201\\08-binocular-rivalry\\without-skills-full.zip",
+      "full_archive_bytes": 819042573,
+      "full_archive_sha256": "9bc3fea7ab627ff47df9748b723c9ef951cef1e2676a3cf464d92405d2acf8ca",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 815490846,
+      "light_package_sha256": "a83cdf4f82908b023adad95db092bb6c055fb6e69846210e7aec6476ff0224f4",
+      "large_files": [],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "without-skills-code-metrics-compact.zip",
+        "bytes": 1907407,
+        "sha256": "cb98b25b6aa0d9827fa535ceeab213c3c06cd7b5a58e819096638323eac048c6",
+        "included_files": 456,
+        "omitted_files": 831,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    }
+  }
+}

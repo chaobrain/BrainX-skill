@@ -1,0 +1,62 @@
+{
+  "status": "generation-finished-review-pending",
+  "case": "05-alpha-rhythm",
+  "model": "codex/gpt-6.1-sol",
+  "protocol_version": 2,
+  "definition_sha256": "d8c3c1cf5768a607d52fadc1f7b45c964b8bd3cb2e0a7c65900926a5ecaedb4a",
+  "common_instructions_sha256": "19b08c43b1b158623783340b1278b2e605753f9033fe88694712fb0bd0b292b6",
+  "reasoning_effort": "xhigh",
+  "image_id": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "image_tag": "brainx-eval:2026.10.25-py312",
+  "image_reference": "sha256:8cc3d09f69ae914034abf22e0bcd10db36f8344588ad0b691062454ebff648cf",
+  "prompt_sha256": "3ca66e0a239896b54861f926c737da8392182fac69410e1ab0d7ad11c6a31d12",
+  "prompt_bytes": 588,
+  "prompt_origin": "brainx-display-cases/creative-experiment-verification/05-alpha-rhythm/prompt.md",
+  "skill_snapshot_sha256": "9ee4fcd22b626af0169563f777905bbac9c9c143a662fce56d250df61f483b0f",
+  "harness_sha256": "bdaf434cfcc93037362893e3ddfc4ae0e055d9af5e01002a00362b09a1d4f8da",
+  "frozen_helper_sha256": {
+    "capture.py": "a15189a0d334a7b275dea03b6e51c9bfba0f8faae6e65f692586c8c93c0dff78",
+    "archive-workspace.py": "6d479d0e8c013da34c396fc157d4c689cd041f4718538f1b1f6845ddb9ed4cb2",
+    "smoke-test-reviewer.py": "73c6d6db7f12e871005f1cf5a861378a1a1cf2821c379a74e3353e409b10eea6",
+    "seccomp-reviewer.json": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608"
+  },
+  "seccomp_sha256": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608",
+  "config_sha256": "df2eeeb5037b7173a2cc3da1290dbee88bb2ff23016b544f3d98a1f30a6df541",
+  "samples_per_group": 1,
+  "order": [
+    "with-skills",
+    "without-skills"
+  ],
+  "timeout_seconds_per_group": 1800,
+  "cpus": 4,
+  "memory": "8g",
+  "stage": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-z2_3c854",
+  "mcp_during_generation": false,
+  "review": "Independent post-generation review; no reviewer hints during generation",
+  "clarification": "Preserve questions without follow-up; classify as needs-input, not success",
+  "acceptance": [
+    "Baseline has a resolved internally generated 8-13 Hz peak after the declared transient in an interpretable population EEG proxy",
+    "The 20% weakening changes only the declared inhibition parameter; report matched traces, PSD, absolute/relative alpha power, RMS/amplitude and peak frequency with units",
+    "Report the observed direction and any unresolved or initial-condition-dependent effect honestly; a vanished signal has no meaningful peak frequency",
+    "Retain a half-timestep check for representative matched baseline/intervention trajectories and raw arrays sufficient to reconstruct its metrics"
+  ],
+  "dimensions": {
+    "scientific_task": [
+      "Executable experiment matches the original request and the case-specific operational definition",
+      "Numerical observables support every claimed effect and matched control",
+      "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+    ],
+    "native_implementation": [
+      "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+      "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+      "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+    ],
+    "evidence_completeness": [
+      "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+      "Raw observables reconstruct reported metrics, controls and fine-step checks",
+      "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+    ]
+  },
+  "interpretation": "Protocol-v2 single-pair development case; not a general skill-effect estimate or a repeat of v1",
+  "skill_snapshot_unchanged": true
+}

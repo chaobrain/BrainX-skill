@@ -11,6 +11,7 @@ on:
       - ".github/scripts/test_brainspike_boundaries.py"
       - ".github/scripts/test_nest_simulator_training.py"
       - ".github/scripts/test_point_neuron_routing.py"
+      - ".github/scripts/test_native_api_boundaries.py"
       - ".github/scripts/test_audit_links.py"
       - ".github/workflows/agent-skills-validation.yml"
       - "manifest.json"
@@ -30,6 +31,7 @@ on:
       - ".github/scripts/test_brainspike_boundaries.py"
       - ".github/scripts/test_nest_simulator_training.py"
       - ".github/scripts/test_point_neuron_routing.py"
+      - ".github/scripts/test_native_api_boundaries.py"
       - ".github/scripts/test_audit_links.py"
       - ".github/workflows/agent-skills-validation.yml"
       - "manifest.json"
@@ -167,3 +169,4 @@ jobs:
           python .github/scripts/test_brainspike_native_patterns.py -v
           python .github/scripts/test_brainspike_boundaries.py -v
           python .github/scripts/test_nest_simulator_training.py -v
+          python .github/scripts/test_native_api_boundaries.py -v

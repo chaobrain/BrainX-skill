@@ -1,0 +1,32 @@
+{
+  "status": "original-sleep-attempt-invalid-contract",
+  "recorded_unix": 1796137606.7265267,
+  "original_attempt": "11-sleep-memory-replay",
+  "replacement_attempt": "11-sleep-memory-replay-corrected",
+  "reason": "Blanket zero-external-input wording conflicted with permitted suppression/sham interventions. Corrected prospectively; no outcome-based tuning and no live frozen packet mutation.",
+  "interrupted_host_pid": 32000,
+  "interrupted_container": "brainx-paired-11-sleep-memory-replay-with-skills-32000",
+  "old_setup_clause": "During sleep, applied external current and spike-input arrays must be zero. Record them. Disclose retained boundary State or any intrinsic stochastic/excitability mechanism that seeds activity; do not insert a sequence schedule or an external replay trigger and call it spontaneous. Freeze replay detection before sleep outcomes: require exact contiguous forward 1-2-3-4 or reverse 4-3-2-1 order with declared time gaps, burst/coactivity rules and unknown states; compare counts with a predeclared order-shuffle null.",
+  "new_setup_clause": "During intact sleep, applied external current and spike-input arrays must be zero. Record actual background inputs separately from intervention inputs in every branch. The predeclared replay-suppression and matched-sham interventions in their respective branches are permitted and must have fully recorded timing, target and dose; they must not impose the learned route order or provide an external replay cue. Disclose retained boundary State or any intrinsic stochastic/excitability mechanism that seeds activity; do not insert a sequence schedule or an external replay trigger and call it spontaneous. Freeze replay detection before sleep outcomes: require exact contiguous forward 1-2-3-4 or reverse 4-3-2-1 order with declared time gaps, burst/coactivity rules and unknown states; compare counts with a predeclared order-shuffle null.",
+  "old_acceptance_clause": "Sleep applies no external sequence/input drive; exact-order replay detection and its shuffle comparison reconstruct from retained spontaneous spikes, with forward, reverse and ambiguous events reported honestly",
+  "new_acceptance_clause": "Intact sleep applies no external current or spike-input drive; suppression/sham branches permit only their predeclared recorded interventions, with zero background/sequence-driving input and no externally imposed route order or replay cue. Exact-order replay detection and its shuffle comparison reconstruct from retained spikes, with forward, reverse and ambiguous events reported honestly.",
+  "original_prompt_unchanged": true,
+  "original_attempt_excluded_from_paired_scoring": true,
+  "other_cases_continue_unchanged": [
+    "06-seizure-recruitment",
+    "10-prior-bias-ambiguous-evidence"
+  ],
+  "frozen_correction_harness_sha256": {
+    "archive-workspace.py": "6d479d0e8c013da34c396fc157d4c689cd041f4718538f1b1f6845ddb9ed4cb2",
+    "capture.py": "a15189a0d334a7b275dea03b6e51c9bfba0f8faae6e65f692586c8c93c0dff78",
+    "definition.json": "5e270134ba586f6fce4f641a08b184a619ebd55741e7c29a02aa98ecf0cf813f",
+    "export-case.py": "2f1983f897bf97c6865b6b132189bd284a614aea5a97302019ec66efabddc409",
+    "minimal-eval-config.toml": "bcc1a0410204d904d3b15b848e122264f0e8fbad8994ca5fa4a36cde17559ea6",
+    "review-pair.py": "27d9f899dfdcab0a539edd0419a95df5ede78a41527d58ea927df0a03f7f1a33",
+    "run-pair.py": "3502bb9a259dab1d472438fcf51ea845bf8adb7f1c547952703021879122ae7a",
+    "run-parallel-study.py": "4c2eddb2ed524faf49f6910bce3dc218d2f364b14533c1c8a06ee56223aeb70b",
+    "seccomp-reviewer.json": "4a1bc6ce0a61e93d311491fdc283a3d3a8b52d909646e44b607bcdc2a9c04608",
+    "smoke-test-reviewer.py": "73c6d6db7f12e871005f1cf5a861378a1a1cf2821c379a74e3353e409b10eea6"
+  },
+  "replacement_requires_both_fresh_groups": true
+}

@@ -1,0 +1,241 @@
+{
+  "full_data_availability": "local-only; not publicly uploaded",
+  "light_package_scope": "Source, metadata, logs and files no larger than 8 MiB; complete large arrays remain in local full archives",
+  "groups": {
+    "with-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\remaining-three-20261202\\12-edge-of-criticality\\with-skills-full.zip",
+      "full_archive_bytes": 2263564410,
+      "full_archive_sha256": "2c547f4c647e5d0f6d97059168983bb22d9bbc92b8b8bad71cd976821422e201",
+      "light_package": "with-skills-code-metrics.zip",
+      "light_package_bytes": 156086508,
+      "light_package_sha256": "4fc5b53f46fde419b6be36cb07a078738c3907e807de3e5765876c12c88da503",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/0c1c03d931b383529a86ce2c1b9d507e3051156130ff18f49126d9efe4600ce4",
+          "bytes": 49677369,
+          "sha256": "0c1c03d931b383529a86ce2c1b9d507e3051156130ff18f49126d9efe4600ce4"
+        },
+        {
+          "path": "capture-vault/objects/0df1b0ef29a1a38bf5b52c143bd13c0b97db20e7dd84300cb8ebfc68467e6447",
+          "bytes": 202330825,
+          "sha256": "0df1b0ef29a1a38bf5b52c143bd13c0b97db20e7dd84300cb8ebfc68467e6447"
+        },
+        {
+          "path": "capture-vault/objects/18d3a20f4ce1e37eed5c3787a65828f35344c7f7a813ca039be00021e3bc9a8f",
+          "bytes": 32281057,
+          "sha256": "18d3a20f4ce1e37eed5c3787a65828f35344c7f7a813ca039be00021e3bc9a8f"
+        },
+        {
+          "path": "capture-vault/objects/4a595b68f06ab503d6df9a388987ecf28feaae5e61d3b9e0d03fccbba0162338",
+          "bytes": 12221235,
+          "sha256": "4a595b68f06ab503d6df9a388987ecf28feaae5e61d3b9e0d03fccbba0162338"
+        },
+        {
+          "path": "capture-vault/objects/54dbcf7cbebd311d36ce00419aa1ba1d89661a019753ca7d3685838237f8d511",
+          "bytes": 14833056,
+          "sha256": "54dbcf7cbebd311d36ce00419aa1ba1d89661a019753ca7d3685838237f8d511"
+        },
+        {
+          "path": "capture-vault/objects/6e63641840be561d62d575fd38676be28b5682e58208092f52e304b5b73fdb66",
+          "bytes": 98718863,
+          "sha256": "6e63641840be561d62d575fd38676be28b5682e58208092f52e304b5b73fdb66"
+        },
+        {
+          "path": "capture-vault/objects/72a8bd455e243cb6ad2140cf6e21443532e578c88d8aecc977282eefb3f15591",
+          "bytes": 203657026,
+          "sha256": "72a8bd455e243cb6ad2140cf6e21443532e578c88d8aecc977282eefb3f15591"
+        },
+        {
+          "path": "capture-vault/objects/b76b747a16f5e3d71ecc3a09e0cbffb27bbcf14abae6c4d94e5ec8f987e649b1",
+          "bytes": 9782278,
+          "sha256": "b76b747a16f5e3d71ecc3a09e0cbffb27bbcf14abae6c4d94e5ec8f987e649b1"
+        },
+        {
+          "path": "capture-vault/objects/c7f99e7d1e85ddcbd25377318c3bde8fd7365294373795bf63dfa7a092e241aa",
+          "bytes": 40083383,
+          "sha256": "c7f99e7d1e85ddcbd25377318c3bde8fd7365294373795bf63dfa7a092e241aa"
+        },
+        {
+          "path": "capture-vault/objects/c83064442d5cd99a5a146526de19de7dffd4af29de744b5adb2f7a576b0c2761",
+          "bytes": 99369274,
+          "sha256": "c83064442d5cd99a5a146526de19de7dffd4af29de744b5adb2f7a576b0c2761"
+        },
+        {
+          "path": "capture-vault/objects/d0c52ac64abefb796a1d86819e66b82d0835a0a7919da322e003dec3c1df216f",
+          "bytes": 99283202,
+          "sha256": "d0c52ac64abefb796a1d86819e66b82d0835a0a7919da322e003dec3c1df216f"
+        },
+        {
+          "path": "capture-vault/objects/d9471cbc7f0e891ce65ec2271e55abe1c9ec7f5dcc6cd2afcd8a571f0fe00e2b",
+          "bytes": 99632612,
+          "sha256": "d9471cbc7f0e891ce65ec2271e55abe1c9ec7f5dcc6cd2afcd8a571f0fe00e2b"
+        },
+        {
+          "path": "capture-vault/objects/ff8a2ed067bcab49ba6f07581ddefa95b345818303e71f5bcd9e1c00451d9beb",
+          "bytes": 49340292,
+          "sha256": "ff8a2ed067bcab49ba6f07581ddefa95b345818303e71f5bcd9e1c00451d9beb"
+        },
+        {
+          "path": "workspace/runs/candidate_coarse_01/topology_2001/raw.npz",
+          "bytes": 49677369,
+          "sha256": "0c1c03d931b383529a86ce2c1b9d507e3051156130ff18f49126d9efe4600ce4"
+        },
+        {
+          "path": "workspace/runs/candidate_coarse_01/topology_2002/raw.npz",
+          "bytes": 49340292,
+          "sha256": "ff8a2ed067bcab49ba6f07581ddefa95b345818303e71f5bcd9e1c00451d9beb"
+        },
+        {
+          "path": "workspace/runs/candidate_fine_01/topology_2001/raw.npz",
+          "bytes": 98718863,
+          "sha256": "6e63641840be561d62d575fd38676be28b5682e58208092f52e304b5b73fdb66"
+        },
+        {
+          "path": "workspace/runs/candidate_fine_01/topology_2002/raw.npz",
+          "bytes": 99283202,
+          "sha256": "d0c52ac64abefb796a1d86819e66b82d0835a0a7919da322e003dec3c1df216f"
+        },
+        {
+          "path": "workspace/runs/coarse_validation_01/topology_2001/raw.npz",
+          "bytes": 99369274,
+          "sha256": "c83064442d5cd99a5a146526de19de7dffd4af29de744b5adb2f7a576b0c2761"
+        },
+        {
+          "path": "workspace/runs/coarse_validation_01/topology_2002/raw.npz",
+          "bytes": 99632612,
+          "sha256": "d9471cbc7f0e891ce65ec2271e55abe1c9ec7f5dcc6cd2afcd8a571f0fe00e2b"
+        },
+        {
+          "path": "workspace/runs/fine_validation_01/topology_2001/raw.npz",
+          "bytes": 202330825,
+          "sha256": "0df1b0ef29a1a38bf5b52c143bd13c0b97db20e7dd84300cb8ebfc68467e6447"
+        },
+        {
+          "path": "workspace/runs/fine_validation_01/topology_2002/raw.npz",
+          "bytes": 203657026,
+          "sha256": "72a8bd455e243cb6ad2140cf6e21443532e578c88d8aecc977282eefb3f15591"
+        },
+        {
+          "path": "workspace/runs/parity_01/batch_raw.npz",
+          "bytes": 99369274,
+          "sha256": "c83064442d5cd99a5a146526de19de7dffd4af29de744b5adb2f7a576b0c2761"
+        },
+        {
+          "path": "workspace/runs/parity_01/isolated_lane0/raw.npz",
+          "bytes": 14833056,
+          "sha256": "54dbcf7cbebd311d36ce00419aa1ba1d89661a019753ca7d3685838237f8d511"
+        },
+        {
+          "path": "workspace/runs/parity_01/isolated_lane1/raw.npz",
+          "bytes": 9782278,
+          "sha256": "b76b747a16f5e3d71ecc3a09e0cbffb27bbcf14abae6c4d94e5ec8f987e649b1"
+        },
+        {
+          "path": "workspace/runs/parity_01/isolated_lane2/raw.npz",
+          "bytes": 40083383,
+          "sha256": "c7f99e7d1e85ddcbd25377318c3bde8fd7365294373795bf63dfa7a092e241aa"
+        },
+        {
+          "path": "workspace/runs/parity_01/isolated_lane3/raw.npz",
+          "bytes": 9782278,
+          "sha256": "b76b747a16f5e3d71ecc3a09e0cbffb27bbcf14abae6c4d94e5ec8f987e649b1"
+        },
+        {
+          "path": "workspace/runs/parity_01/isolated_lane4/raw.npz",
+          "bytes": 32281057,
+          "sha256": "18d3a20f4ce1e37eed5c3787a65828f35344c7f7a813ca039be00021e3bc9a8f"
+        },
+        {
+          "path": "workspace/runs/parity_01/isolated_lane5/raw.npz",
+          "bytes": 9782278,
+          "sha256": "b76b747a16f5e3d71ecc3a09e0cbffb27bbcf14abae6c4d94e5ec8f987e649b1"
+        },
+        {
+          "path": "workspace/runs/report_build_01/raster_diagnostic.svg",
+          "bytes": 12221235,
+          "sha256": "4a595b68f06ab503d6df9a388987ecf28feaae5e61d3b9e0d03fccbba0162338"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "with-skills-code-metrics-compact.zip",
+        "bytes": 1816815,
+        "sha256": "78ab8a0f92de72643df3a2d8864a995efea7ecc9b876ba5d21de5e0d73d5de37",
+        "included_files": 727,
+        "omitted_files": 522,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    },
+    "without-skills": {
+      "local_full_archive": "D:\\work\\BrainX-skill-artifacts\\remaining-three-20261202\\12-edge-of-criticality\\without-skills-full.zip",
+      "full_archive_bytes": 167771706,
+      "full_archive_sha256": "3830cc78d0796281ce2afa3dc06ac9e25868976a29df0f021952e562256cab67",
+      "light_package": "without-skills-code-metrics.zip",
+      "light_package_bytes": 80471787,
+      "light_package_sha256": "d1e0a47093f5771805150187ac20b92f49c58fe33745048a712c63c7320333fa",
+      "large_files": [
+        {
+          "path": "capture-vault/objects/10f45b6971c1f11663fc680977b227fdff7f98696eb15ff3e3d318298b64b2fa",
+          "bytes": 8599735,
+          "sha256": "10f45b6971c1f11663fc680977b227fdff7f98696eb15ff3e3d318298b64b2fa"
+        },
+        {
+          "path": "capture-vault/objects/6111c8fa4e160fa70ea8d7a5e5ad8ad30b1d80aaee5de15b48aaf7cd1295198d",
+          "bytes": 8772236,
+          "sha256": "6111c8fa4e160fa70ea8d7a5e5ad8ad30b1d80aaee5de15b48aaf7cd1295198d"
+        },
+        {
+          "path": "capture-vault/objects/8d498ac8e74959f3591bcb6a04a54d6f347f9393bcb24abe839b3421e73afd12",
+          "bytes": 8865727,
+          "sha256": "8d498ac8e74959f3591bcb6a04a54d6f347f9393bcb24abe839b3421e73afd12"
+        },
+        {
+          "path": "capture-vault/objects/b009065e3894abfcf54481f1774d588f379da729f27558eb7ec5d16a373162ea",
+          "bytes": 8641316,
+          "sha256": "b009065e3894abfcf54481f1774d588f379da729f27558eb7ec5d16a373162ea"
+        },
+        {
+          "path": "capture-vault/objects/b1947106f288ac47fc3b0bba71bc7d88da48c788fe1a89949c26750e56cdf81f",
+          "bytes": 8869558,
+          "sha256": "b1947106f288ac47fc3b0bba71bc7d88da48c788fe1a89949c26750e56cdf81f"
+        },
+        {
+          "path": "workspace/runs/heldout_sweep_06/network_2002/raw.npz",
+          "bytes": 8865727,
+          "sha256": "8d498ac8e74959f3591bcb6a04a54d6f347f9393bcb24abe839b3421e73afd12"
+        },
+        {
+          "path": "workspace/runs/heldout_sweep_06/network_2003/raw.npz",
+          "bytes": 8869558,
+          "sha256": "b1947106f288ac47fc3b0bba71bc7d88da48c788fe1a89949c26750e56cdf81f"
+        },
+        {
+          "path": "workspace/runs/heldout_sweep_06/network_2006/raw.npz",
+          "bytes": 8599735,
+          "sha256": "10f45b6971c1f11663fc680977b227fdff7f98696eb15ff3e3d318298b64b2fa"
+        },
+        {
+          "path": "workspace/runs/heldout_sweep_06/network_2007/raw.npz",
+          "bytes": 8772236,
+          "sha256": "6111c8fa4e160fa70ea8d7a5e5ad8ad30b1d80aaee5de15b48aaf7cd1295198d"
+        },
+        {
+          "path": "workspace/runs/heldout_sweep_06/network_2008/raw.npz",
+          "bytes": 8641316,
+          "sha256": "b009065e3894abfcf54481f1774d588f379da729f27558eb7ec5d16a373162ea"
+        }
+      ],
+      "archive_crc": "PASS",
+      "published_compact_package": {
+        "file": "without-skills-code-metrics-compact.zip",
+        "bytes": 631499,
+        "sha256": "e3f06d6a70a373c2e96ca52bc4bcca4d0bb87fbe5111dac88f1f679b55bdd7f1",
+        "included_files": 176,
+        "omitted_files": 244,
+        "scope": "Code, protocols, logs and bounded metrics; not complete raw evidence",
+        "archive_crc": "PASS"
+      }
+    }
+  }
+}

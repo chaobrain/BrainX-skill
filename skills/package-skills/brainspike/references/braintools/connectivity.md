@@ -1,6 +1,6 @@
 # Construct BrainSpike connectivity with Braintools
 
-Use a Braintools connector when geometry or topology selects neuron pairs beyond the native Simulator rules. Keep pair selection, edge ordering, physical weights/delays, and event representation as separate decisions.
+Use a Braintools connector when geometry or topology selects neuron pairs beyond the native Simulator rules. For distance kernels and geometric masks, first open `references/spatial-connectivity.md` to check the BrainSpike spatial rule or explicit-distance path. Keep pair selection, edge ordering, physical weights/delays, and event representation as separate decisions.
 
 ## Choose the connection owner
 

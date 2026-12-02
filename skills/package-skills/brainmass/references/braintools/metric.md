@@ -99,6 +99,16 @@ reduce them.
 | `population.functional_connectivity(activities)` | Return the pairwise Pearson correlation matrix for `(num_time, num_signals)` data; NaNs are replaced with zero. |
 | `population.functional_connectivity_dynamics(activities, window_size, step_size)` | Correlate the strict upper triangles of windowed FC matrices. Specify window size and step in samples. |
 
+For an unweighted Pearson diagnostic on two aligned signals, stack them as
+columns and read `[0, 1]` from
+`braintools.analysis.population.functional_connectivity(observations)`.
+For lag correlation, align the lagged slices before stacking. Validate finite
+inputs, at least two observations and nonzero column variance first: the API's
+NaN-to-zero policy must not turn an undefined diagnostic into evidence of no
+association. Keep weighted and matrix-triangle correlation on their dedicated
+APIs. This contract targets BrainTools 0.4.0; see the
+[official Pearson API](https://brainx.chaobrain.com/braintools/apis/generated/braintools.analysis.population.functional_connectivity.html).
+
 ## Spike-train metrics
 
 Pass physical time quantities on BrainTools 0.4. Bare `dt` values are in

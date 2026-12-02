@@ -1,0 +1,27 @@
+{
+  "observed_lifecycle_exclusion": "PASS",
+  "phases": [
+    {
+      "phase": "generating-07-cortical-wave-obstacle",
+      "lifecycle_events": 37,
+      "foreign_events": []
+    },
+    {
+      "phase": "generating-08-binocular-rivalry",
+      "lifecycle_events": 35,
+      "foreign_events": []
+    },
+    {
+      "phase": "reviewing-07-cortical-wave-obstacle",
+      "lifecycle_events": 3,
+      "foreign_events": []
+    },
+    {
+      "phase": "reviewing-08-binocular-rivalry",
+      "lifecycle_events": 3,
+      "foreign_events": []
+    }
+  ],
+  "history_scope": "Docker retained event history is bounded; recorded events alone do not prove an unbroken historical stream",
+  "limits": "Lifecycle event witness supplements polling; not non-container host or remote-provider load"
+}

@@ -1,5 +1,8 @@
 # BrainX closed-loop brain modeling workflow plan
 
+This earlier design plan is retained for context. Use `plan.md` and
+`skills/brainx-modeling-loop/SKILL.md` for the current workflow.
+
 ## Get started
 
 Read `brainmodeling-memory.md` first when it exists. Choose exactly one entry
@@ -84,7 +87,7 @@ step 1.
 Study the relevant BrainX skills and APIs before implementing.
 
 1. Open `brainx-general-guard` and identify every represented biological scale.
-2. Read the complete owning modeling skills: `braincell`, `brainpy-state`, and/or
+2. Read the complete owning modeling skills: `braincell`, `brainspike`, and/or
    `brainmass` according to the selected scales.
 3. Open `brainunit`, `brainstate`, `brainevent`, and `braintrace` only when their
    capabilities participate in the model.
@@ -213,7 +216,7 @@ the owning skills and references.
 | `braincell` | Own ions, channels, compartments, morphology, and cellular dynamics. |
 | `brainevent` | Own event representations, sparse communication, connectivity, and event plasticity. |
 | `brainmass` | Own aggregate population, regional, network, and whole-brain dynamics. |
-| `brainpy-state` | Own point-neuron and spiking-network dynamics, projections, and training APIs. |
+| `brainspike` | Own point-neuron and spiking-network dynamics, projections, and training APIs. |
 | `braintrace` | Activate only for long temporal training where BPTT memory is the bottleneck. |
 | `brainx-acceleration` | Own the representative baseline, profiling, performance changes, and parity proof. |
 
@@ -221,7 +224,7 @@ Record a route such as:
 
 ```yaml
 represented_scales: [point-neuron, network]
-required_skills: [brainx-general-guard, brainunit, brainstate, brainpy-state]
+required_skills: [brainx-general-guard, brainunit, brainstate, brainspike]
 conditional_skills: [brainevent]
 excluded_skills:
   braincell: no channel or compartment mechanism represented
@@ -699,7 +702,7 @@ skills/
 |-- braincell/                       # existing
 |-- brainevent/                      # existing
 |-- brainmass/                       # existing
-|-- brainpy-state/                   # existing
+|-- brainspike/                      # existing
 |-- braintrace/                      # existing
 `-- brainx-acceleration/       # planned in plan.md; implement or restore
 ```

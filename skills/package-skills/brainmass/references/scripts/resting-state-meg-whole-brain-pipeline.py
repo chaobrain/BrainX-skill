@@ -3,7 +3,8 @@ https://brainx.chaobrain.com/brainmass/gallery/case_studies/resting_state_meg.ht
 
 Converted from the official notebook at upstream commit
 293eaeb8948474c645208b68c531b7cb5482d4fb. Notebook outputs are omitted and
-``%matplotlib inline`` remains commented; code and Markdown cells are preserved.
+``%matplotlib inline`` remains commented. Local adaptations use BrainTools
+initializers and Pearson diagnostics; this is not an exact upstream copy.
 
 Requires BrainTools 0.4.0 or newer for functional-connectivity analysis.
 """
@@ -13,7 +14,7 @@ Requires BrainTools 0.4.0 or newer for functional-connectivity analysis.
 # %matplotlib inline
 import brainmass
 import brainstate
-from braintools.analysis.population import functional_connectivity
+import braintools
 import brainunit as u
 import jax
 import jax.numpy as jnp
@@ -152,7 +153,7 @@ M = 16  # number of MEG sensors
 # Synthetic geometric lead field: each region projects to sensors with a smooth,
 # distance-like falloff. A real lead field comes from a head model.
 rng = np.random.default_rng(1)
-L_raw = np.abs(rng.standard_normal((N, M))) + 0.1
+L_raw = u.math.abs(braintools.init.Normal(0.0, 1.0)((N, M), rng=rng)) + 0.1
 L_raw = L_raw / L_raw.sum(axis=0, keepdims=True)   # column-normalize
 L = jnp.asarray(L_raw) * (u.tesla / (u.nA * u.meter))
 
@@ -211,12 +212,19 @@ target_res = brainmass.Simulator(target_net, dt=0.1 * u.ms).run(
 target_activity = target_res['output']
 
 # --- Functional connectivity: simulated vs target ---
-fc_sim = functional_connectivity(u.get_magnitude(activity))
-fc_tar = functional_connectivity(u.get_magnitude(target_activity))
+fc_sim = braintools.analysis.population.functional_connectivity(u.get_magnitude(activity))
+fc_tar = braintools.analysis.population.functional_connectivity(u.get_magnitude(target_activity))
 
 # (1) Structure-function coupling: does the simulated FC reflect the connectome?
 triu = np.triu_indices(N, k=1)
-sc_fc_corr = float(np.corrcoef(fc_sim[triu], np.asarray(W)[triu])[0, 1])
+edge_pairs = u.math.stack([fc_sim[triu], u.math.asarray(W)[triu]], axis=1)
+valid_pairs = bool(u.math.all(u.math.isfinite(edge_pairs))) and bool(
+    u.math.all(u.math.var(edge_pairs, axis=0) > 0)
+)
+sc_fc_corr = (
+    float(braintools.analysis.population.functional_connectivity(edge_pairs)[0, 1])
+    if valid_pairs else float("nan")
+)
 # (2) Simulated vs target FC.
 fc_match = float(brainmass.objectives.fc_corr()(activity, target_activity))
 print(f"structure-function coupling  corr(FC, SC): {sc_fc_corr:.3f}")

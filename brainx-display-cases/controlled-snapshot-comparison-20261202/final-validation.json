@@ -1,0 +1,48 @@
+{
+  "current_checks": [
+    {
+      "name": "control-tests",
+      "command": [
+        "D:\\software\\miniconda3\\envs\\test\\python.exe",
+        "brainx-display-cases\\controlled-snapshot-comparison-20261202\\test-controls.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ownership-tests",
+      "command": [
+        "D:\\software\\miniconda3\\envs\\test\\python.exe",
+        "brainx-display-cases\\controlled-snapshot-comparison-20261202\\test-exclusive.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-audit-tests",
+      "command": [
+        "D:\\software\\miniconda3\\envs\\test\\python.exe",
+        "brainx-display-cases\\controlled-snapshot-comparison-20261202\\test-host-audit.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "workflow-test",
+      "command": [
+        "node",
+        "--test",
+        ".github/scripts/agent-skills-workflow.test.mjs"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "unchanged_native_boundary_validation": {
+    "passed": 3,
+    "source_hash_unchanged": true,
+    "runtime_image_unchanged": true,
+    "reference": "ci-validation.json",
+    "note": "Reused prior successful local runtime check; source and image are identical. No remote CI run."
+  },
+  "scope": "Local validation and actual archived evaluation evidence, not general skill efficacy"
+}

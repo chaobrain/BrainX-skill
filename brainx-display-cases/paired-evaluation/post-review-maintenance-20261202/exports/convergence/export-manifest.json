@@ -1,0 +1,31 @@
+{
+  "status": "verified",
+  "source_root": "D:\\work\\BrainX-skill\\brainx-display-cases\\paired-evaluation\\post-review-maintenance-20261202\\convergence",
+  "source_files": 329,
+  "source_bytes": 3998409585,
+  "frozen_component_manifest_files": 327,
+  "frozen_component_mismatches": [],
+  "source_changed_during_export": [],
+  "full_archive": {
+    "path": "D:\\work\\BrainX-skill-artifacts\\post-review-maintenance-20261202\\convergence-full.zip",
+    "bytes": 3831545761,
+    "sha256": "c251083f49fb10a03b1aadd2ebdd0617c8abdb1e588d2d2abf266036930b67ac",
+    "members": 329,
+    "zip64_enabled": true,
+    "per_entry_forced_zip64": true,
+    "crc_verified_all": true,
+    "sha256_verified_all": true
+  },
+  "public_archive": {
+    "path": "D:\\work\\BrainX-skill\\brainx-display-cases\\paired-evaluation\\post-review-maintenance-20261202\\exports\\convergence\\convergence-code-summary.zip",
+    "bytes": 294342,
+    "sha256": "c966454de63ef7a822b118cc9dbd7d55c5fe12cedc9bbc7e4cb9978f486dd9e6",
+    "source_members": 155,
+    "generated_scope_members": 1,
+    "omitted_files": 174,
+    "limit_bytes": 8388608,
+    "crc_verified_all": true,
+    "sha256_verified_all": true
+  },
+  "elapsed_seconds": 104.31068086624146
+}

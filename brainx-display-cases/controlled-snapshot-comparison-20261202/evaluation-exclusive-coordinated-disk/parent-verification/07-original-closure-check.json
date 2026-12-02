@@ -1,0 +1,13 @@
+{
+  "attempt": "1796191528889092281-report_handoff",
+  "original_stage_still_exists": true,
+  "original_records": {
+    "terminal.json": false,
+    "after.json": false
+  },
+  "archived_records": {
+    "terminal.json": false,
+    "after.json": false
+  },
+  "action": "No reconstruction or generated-artifact modification; retain PARTIAL when original closure records are absent"
+}

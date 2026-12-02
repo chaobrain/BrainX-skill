@@ -1,0 +1,42 @@
+{
+  "with-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 1118.5759925999992,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-p7chzezm\\with-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 3814750,
+        "cached_input_tokens": 3674880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 35661,
+        "reasoning_output_tokens": 6548
+      }
+    ],
+    "completed_turns": 1
+  },
+  "without-skills": {
+    "receipt": {
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 792.5018751999996,
+      "scientific_status": "unreviewed",
+      "stage_workspace": "C:\\Users\\lsw\\AppData\\Local\\Temp\\brainx-paired-p7chzezm\\without-skills\\workspace",
+      "archive_exit_code": 0
+    },
+    "provider_reported_usage": [
+      {
+        "input_tokens": 1426419,
+        "cached_input_tokens": 1368448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27201,
+        "reasoning_output_tokens": 6518
+      }
+    ],
+    "completed_turns": 1
+  }
+}
