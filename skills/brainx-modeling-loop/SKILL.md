@@ -103,13 +103,15 @@ Turn the researcher's request and inspected data into a short `NeuroSpecificatio
 
 ### Clarification gate
 
-Inspect the request, repository, supplied data, and referenced specifications first. Then build the decision frontier: every unanswered choice that can change the model equations or represented scale, parameter values or units, initial or boundary conditions, connectivity, input or intervention protocol, observation mapping, data interpretation, reproducibility, validation, or acceptance boundary.
+Inspect the request, repository, supplied data, and referenced specifications first. Build the decision frontier from unresolved scientific intent or data and experimental facts that cannot reasonably be inferred and require the researcher's decision. Include conflicts in the requested goal or represented scale, unknown data units or semantics, missing experimental conditions, an unclear explicit reproduction target, or a proposed change to fixed design or acceptance criteria.
 
-Apply this gate before opening step-1 package skills. **Hard stop:** if the frontier contains a consequential choice and the researcher has not explicitly fixed it or delegated it, ask the researcher and wait for the answer in the current conversation. Do not invoke step 1, write model or experiment code, run experiments, or silently lock the specification while an answer is pending. The initial request is not approval of choices it leaves open.
+Apply this gate before opening step-1 package skills. **Hard stop:** if such a consequential choice remains unresolved and has not been delegated, ask the researcher and wait for the answer in the current conversation. Do not invoke step 1, write model or experiment code, run experiments, or silently lock the specification while that answer is pending. Do not treat a development request as permission to change user-fixed goals, scales, mechanisms, data meaning, or acceptance criteria.
+
+For open model development, choose reasonable unspecified implementation details, parameters, solvers, sample sizes, controls, and analysis definitions within the supplied scientific scope; record them as agent choices, validate their consequences, and bound the claims. Their effect on numerical results alone does not make them researcher decisions. Use the development request as authorization to proceed within that scope, without a second specification-approval gate. A reference list supplies context, not an instruction to reproduce a paper quantitatively; ask about reproduction scope only when reproduction is explicitly requested or the supplied requirements conflict.
 
 Ask one question at a time, ordered by dependency: settle a parent choice before asking decisions that depend on it. Each question must use the researcher's terminology and state why the answer changes the model or the interpretation. Give a recommended answer when a defensible default exists, show the relevant alternatives, and allow the researcher to say `choose for me`, `use the recommended default`, or `I don't know`. Treat the first two replies as explicit delegation or confirmation and record the resulting choice. Treat `I don't know` as unresolved: do not guess or advance; offer a small exploratory branch only when the researcher authorizes it. If a question can be answered by reading the repository or data, inspect them instead of asking.
 
-Draft `NeuroSpecification.md` even when no consequential choice is open. Record each pending decision, question, and proposed default under `Open decisions and handling`, with `Researcher approval: pending`. Lock only after every consequential choice is resolved or explicitly delegated and the researcher authorizes proceeding with the specification. Use existing authorization when it covers the specification. Otherwise show the draft, ask for approval, and preserve the pending state until the researcher responds. Once authorized, set `Status: locked`, record the approval evidence, update `report.md` with `Report status: draft`, and evaluate the literature gate.
+Draft `NeuroSpecification.md` even when no consequential choice is open. Record each pending decision, question, and proposed default under `Open decisions and handling`, with `Researcher approval: pending`. Once required researcher decisions are resolved or delegated, lock the specification under the existing authorization if it covers the proposed scope. Ask for authorization if proceeding would exceed that scope. When locking, set `Status: locked`, record the authorization, update `report.md` with `Report status: draft`, and evaluate the literature gate.
 
 Use a compact prompt shape:
 
@@ -127,13 +129,13 @@ While an answer or authorization is pending, append a step-0 checkpoint and set 
 
 | Open decision type | Clarification and design response |
 |---|---|
-| Consequential computational setting missing from a specified model or method | Engage in technical clarification. Ask about omitted parameter values or units, initial conditions, connectivity, or input protocols when they materially change the requested model, interpretation, or reproducibility. Use the supplied terminology and explain why each missing setting matters. |
+| Computational setting missing from a specified model or method | Choose, document, and validate settings that preserve the supplied scientific scope. Ask only when choosing would resolve a researcher-owned scientific uncertainty, reinterpret data, change fixed design, or invent a required reproduction contract. |
 | Experimental fact missing from a phenomena-only request | Ask only about observations and experimental conditions that affect model choice or interpretation: measured readouts, compared samples, intervention strength or timing, and relevant controls. Choose and justify the abstraction, parameters, solver, and checks without asking the researcher to supply computational settings. Experimental measurements with numbers alone do not imply a request for technical design discussion. |
-| Computational and experimental decisions both remain open | Apply both approaches to the relevant parts of the request: clarify consequential experimental facts and omitted computational settings while preserving the supplied design. |
+| Computational and experimental decisions both remain open | Choose implementation settings within the supplied design; clarify unresolved scientific intent and experimental facts before implementation. |
 
-Honor explicit collaboration directions: if the user says to choose the remaining parameters, do so; if they ask to discuss the design, collaborate. Inspect supplied files and referenced specifications before asking for missing settings. Ask only for missing decisions that would change the model, data interpretation, or acceptance boundary. A proposed default does not close a consequential question until the researcher confirms it or explicitly delegates the choice. Distinguish a proposed default from a user-confirmed value or a delegated choice.
+Honor explicit collaboration directions to choose the remaining settings or discuss the design. For decisions that require the researcher's input under the clarification gate, keep a proposed default pending until they confirm it or delegate the choice.
 
-Distinguish experimental measurements, user-specified modeling assumptions, literature context, and agent choices. A supplied parameter is not automatically an experimental estimate. Keep unanswered experimental facts as conditional interpretations and unanswered computational questions as pending, with any proposed defaults marked provisional. While waiting, perform only read-only inspection that helps resolve the pending question; do not present assumed settings as the user's specified design or an exact reproduction. Do not wait on technical choices the user has explicitly delegated.
+Distinguish experimental measurements, user-specified modeling assumptions, literature context, and agent choices. Mark proposed defaults for pending researcher decisions as provisional. While waiting, perform only read-only inspection that helps resolve the pending question. Label selected implementation settings as agent choices and state what evidence would be needed to claim an exact reproduction.
 
 When explaining an experimental phenomenon, comparing mechanisms, or deciding whether modeling can distinguish them, open `references/mechanism-comparison.md` before selecting the implementation. It defines causal chains, measurement mapping, distinguishable predictions, and which unmeasured assumptions to test first.
 
@@ -154,7 +156,7 @@ Use only this core structure:
 - Execution mode: forward-simulation | task-training | parameter-fitting | hybrid
 - Required outputs:
 - Constraints:
-- Open decisions and handling: <pending clarification, delegated, or proposed default>
+- Open decisions and handling: <pending researcher decision, delegated choice, or agent-selected setting>
 
 ## Inspected data contract
 - Data sources and inspected contents:
@@ -172,7 +174,7 @@ Use only this core structure:
 - Model/comparison rationale and decisive assumption checks: <brief rationale or artifact path>
 ```
 
-Inspect supplied data before completing its contract. Keep raw data read-only, preserve units and axis meaning, and prevent preprocessing leakage. Obtain explicit researcher approval or delegation for every consequential open choice, lock the initial specification, then evaluate the literature gate before proceeding to step 1.
+Inspect supplied data before completing its contract. Keep raw data read-only, preserve units and axis meaning, and prevent preprocessing leakage. Once the clarification gate is complete, evaluate the literature gate using the locked specification before proceeding to step 1.
 
 ### Optional literature gate after the NeuroSpecification
 
@@ -195,8 +197,8 @@ When the gate triggers:
 2. Invoke `bio-neuro-lit` and require it to distinguish full-text from abstract-only evidence, publication versions, consensus, disagreement, and non-claims.
 3. Have `bio-neuro-lit` append its essential modeling consequences to `brainmodeling-memory.md` as `## Literature evidence`, without changing the current checkpoint.
 4. Reconcile the evidence with `NeuroSpecification.md`. Preserve supported choices, encode unresolved alternatives and discriminating controls, and narrow claims that the evidence does not justify.
-5. Do not silently change an approved specification. If the evidence changes a model, experiment, acceptance boundary, or allowed claim, mark the revision `draft`, obtain researcher approval, relock it, and append a corrected step-0 checkpoint that names the earlier checkpoint it supersedes.
-6. If the evidence remains inconclusive and the alternatives would produce materially different studies, ask the researcher to choose or approve a comparison design before step 1. Otherwise preserve the uncertainty as an explicit limitation and required test.
+5. When evidence changes the locked specification, mark the revision `draft`, record the reason, and apply the same clarification gate. Ask when a researcher decision remains unresolved or the revision exceeds the existing authorization. Relock once the gate is satisfied and append a corrected step-0 checkpoint that names the earlier checkpoint it supersedes.
+6. If the evidence remains inconclusive, retain the uncertainty as a limitation and specify a discriminating test when the authorized scope supports one. Ask the researcher to choose a direction when the alternatives leave a researcher-owned decision unresolved.
 
 When the gate does not trigger, record the skip and its reason as a step-0 milestone. Do not perform a broad background review merely to make the study record look comprehensive.
 

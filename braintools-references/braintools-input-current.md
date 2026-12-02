@@ -60,57 +60,48 @@ with brainstate.environ.context(dt=0.1 * u.ms):
 **Invariant:** set or scope `brainstate.environ.dt` before constructing and
 generating the protocol. A different `dt` changes the number of samples.
 
-Normalize generated current to the consuming model's declared buffered-State unit before a transformed native rollout. Physical compatibility alone does not preserve a State PyTree whose unit metadata is fixed; the BrainSpike `iaf_psc_alpha` integration uses `pA`. Keep model-specific buffering order in the consuming skill.
+Normalize generated current to the consuming model's declared buffered-State unit before a transformed native rollout. Physical compatibility alone does not preserve a State PyTree whose unit metadata is fixed. Keep model-specific buffering order in the consuming skill.
 
-## Feed a protocol into a BrainPy-State rollout
+## Feed a protocol into a BrainSpike rollout
 
 A generated protocol is time-major data: construct it under the rollout `dt`,
 then give it to `for_loop` so one current sample reaches each model step.
+For `iaf_psc_alpha`, normalize current to `pA` before the transformed loop;
+`update(x=...)` buffers it for the next step, rather than injecting it immediately.
 
 | API | Description |
 |---|---|
-| `Constant([(value, duration), ...])` | Use for a baseline-pulse-baseline protocol; calling it under the active `dt` returns one unit-aware sample per step. |
-| `brainstate.transform.for_loop(step, times, current)` | Slice `times` and `current` together along their leading axes and stack the step outputs. |
+| `braintools.input.Constant([(value, duration), ...])` | Generate one unit-aware sample per step for a baseline-pulse-baseline protocol. |
+| `brainspike.iaf_psc_alpha(size)` | Construct the public point neuron; initialize its States before advancing it. |
+| `brainstate.transform.for_loop(step, times, current)` | Slice time and current together and stack the recorded voltages. |
 
 ```python
-import brainpy
+import brainspike
 import brainstate
 import braintools
 import brainunit as u
-from braintools.input import Constant
 
-with brainstate.environ.context(dt=0.1 * u.ms):
-    neuron = brainpy.state.LIFRef(
-        3,
-        R=100.0 * u.Mohm,
-        tau=20.0 * u.ms,
-        V_rest=-65.0 * u.mV,
-        V_th=-50.0 * u.mV,
-        V_reset=-60.0 * u.mV,
-        tau_ref=2.0 * u.ms,
-        V_initializer=braintools.init.Constant(-65.0 * u.mV),
+with brainstate.environ.context(dt=0.1*u.ms):
+    protocol = braintools.input.Constant([
+        (0.0*u.nA, 2.0*u.ms),
+        (0.8*u.nA, 4.0*u.ms),
+        (0.0*u.nA, 2.0*u.ms),
+    ])
+    current = protocol().in_unit(u.pA)
+    neuron = brainspike.iaf_psc_alpha(
+        1, V_initializer=braintools.init.Constant(-65.0*u.mV),
     )
     brainstate.nn.init_all_states(neuron)
-    protocol = Constant([
-        (0.0 * u.nA, 15.0 * u.ms),
-        (0.65 * u.nA, 4.0 * u.ms),
-        (0.0 * u.nA, 81.0 * u.ms),
-    ])
-    spark = protocol()
-    times = u.math.arange(
-        0.0 * u.ms,
-        protocol.duration,
-        brainstate.environ.get_dt(),
-    )
-    edge_mask = u.math.asarray([True, False, False])
+    times = u.math.arange(current.shape[0])*brainstate.environ.get_dt()
 
-    def step(t, spark_current):
+    def step(t, drive):
         with brainstate.environ.context(t=t):
-            return neuron(0.13 * u.nA + edge_mask * spark_current)
+            neuron.update(x=drive)
+            return neuron.V.value
 
-    spikes = brainstate.transform.for_loop(step, times, spark)
+    voltage = brainstate.transform.for_loop(step, times, current)
 
-assert spikes.shape == (1000, 3)
+assert voltage.shape == (80, 1)
 ```
 
 Do not reconstruct the same sections with comparisons against `t` inside
