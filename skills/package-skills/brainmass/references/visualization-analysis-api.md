@@ -41,7 +41,7 @@ actual statistic rather than implying anatomical or causal connectivity.
 
 | API | Description |
 |---|---|
-| `braintools.analysis.population.functional_connectivity(observations)[0, 1]` | Use for two unweighted aligned signals; stack them as `(observations, 2)` and validate finite data and positive variance before interpreting the coefficient. |
+| `braintools.analysis.population.functional_connectivity(observations)[0, 1]` | Use for two unweighted aligned signals. Stack them as `(observations, 2)` and check that all values are finite and each column contains at least two distinct values. |
 
 ```python
 import braintools
@@ -52,7 +52,7 @@ observations = u.math.stack([noise[:-1], noise[1:]], axis=1)
 valid = (
     observations.shape[0] >= 2
     and bool(u.math.all(u.math.isfinite(observations)))
-    and bool(u.math.all(u.math.var(observations, axis=0) > 0))
+    and bool(u.math.all(u.math.any(observations != observations[0], axis=0)))
 )
 lag1_correlation = (
     float(braintools.analysis.population.functional_connectivity(observations)[0, 1])
@@ -60,9 +60,10 @@ lag1_correlation = (
 )
 ```
 
-Preserve the validity flag: BrainTools 0.4.0 replaces undefined Pearson values
-with zero and sets the diagonal to one, so a constant signal must not become
-evidence of no association. Check centering, precision and the observation axis
+Check for constant columns by comparing values directly, since rounding in a
+variance reduction can yield a positive result for identical values. Preserve
+the validity flag because BrainTools 0.4.0 replaces NaNs with zero and sets
+the diagonal to one. Check centering, precision and the observation axis
 on a small witness before replacing a source-defined statistic. For weighted
 or matrix-triangle correlation, open `references/braintools/metric.md` for the
 dedicated APIs. See the [official Pearson contract](https://brainx.chaobrain.com/braintools/apis/generated/braintools.analysis.population.functional_connectivity.html).

@@ -218,8 +218,10 @@ fc_tar = braintools.analysis.population.functional_connectivity(u.get_magnitude(
 # (1) Structure-function coupling: does the simulated FC reflect the connectome?
 triu = np.triu_indices(N, k=1)
 edge_pairs = u.math.stack([fc_sim[triu], u.math.asarray(W)[triu]], axis=1)
-valid_pairs = bool(u.math.all(u.math.isfinite(edge_pairs))) and bool(
-    u.math.all(u.math.var(edge_pairs, axis=0) > 0)
+valid_pairs = (
+    edge_pairs.shape[0] >= 2
+    and bool(u.math.all(u.math.isfinite(edge_pairs)))
+    and bool(u.math.all(u.math.any(edge_pairs != edge_pairs[0], axis=0)))
 )
 sc_fc_corr = (
     float(braintools.analysis.population.functional_connectivity(edge_pairs)[0, 1])

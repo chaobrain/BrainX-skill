@@ -57,12 +57,15 @@ class NativeBoundaryTests(unittest.TestCase):
         # Replace only the example data fixture; run its published guard and metric unchanged.
         code.body = [node for node in code.body if not (
             isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "noise" for t in node.targets))]
-        for values in ([1., 1., 1., 1.], [0., np.nan, 2.], [1.], []):
-            with self.subTest(values=values):
-                scope = {"noise": u.math.asarray(values)}
-                exec(compile(code, str(path), "exec"), scope)
-                self.assertFalse(scope["valid"])
-                self.assertTrue(np.isnan(scope["lag1_correlation"]))
+        example = compile(code, str(path), "exec")
+        invalid_inputs = ([1.] * 4, [0.1] * 7, [0.1] * 6 + [0.2], [0., np.nan, 2.], [1.], [])
+        for dtype in (np.float32, np.float64):
+            for values in invalid_inputs:
+                with self.subTest(dtype=dtype, values=values):
+                    scope = {"noise": u.math.asarray(np.asarray(values, dtype=dtype))}
+                    exec(example, scope)
+                    self.assertFalse(scope["valid"])
+                    self.assertTrue(np.isnan(scope["lag1_correlation"]))
         undefined = braintools.analysis.population.functional_connectivity(u.math.ones((4, 2)))
         self.assertEqual(float(undefined[0, 1]), 0.)  # Must not be interpreted as valid Pearson.
 
