@@ -265,7 +265,7 @@ Highlight mode and value mode are mutually exclusive. Fix selectors in `filter-f
 ## Sources
 
 - [Cell topology API](https://brainx.chaobrain.com/braincell/apis/vis.html#cell-topology-plots)
-- [BrainCell 0.2.0 migration](https://github.com/chaobrain/braincell/releases/tag/v0.2.0)
+- [BrainCell 0.2.0 topology migration](https://brainx.chaobrain.com/braincell/apis/changelog.html#breaking-changes)
 - [Point tree visualization](https://brainx.chaobrain.com/braincell/tutorials/vis.html)
 - [Region and locset filters](https://brainx.chaobrain.com/braincell/tutorials/filter.html)
 - [Morphology](https://brainx.chaobrain.com/braincell/concepts/morphology.html)

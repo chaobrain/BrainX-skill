@@ -1,9 +1,10 @@
-"""Inventory maintained BrainX Markdown links and optionally probe their status."""
+"""Inventory BrainX documentation links and optionally probe their status."""
 
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from html import escape
 from html.parser import HTMLParser
 from http.client import HTTPException
 import json
@@ -19,6 +20,8 @@ DOC_DIRS = ('skills', 'source_html_references', 'braintools-references',
 DOC_FILES = ('README.md', 'plan.md', 'how-to-refine-skill.md')
 DEFAULT_HOSTS = {
     'brainx.chaobrain.com', 'github.com', 'raw.githubusercontent.com', 'pypi.org',
+    'brainmodeling.readthedocs.io', 'docs.jax.dev', 'matplotlib.org',
+    'pmc.ncbi.nlm.nih.gov', 'pmc-oa-opendata.s3.amazonaws.com',
     *(f'{name}.readthedocs.io' for name in (
         'brainpy', 'brainunit', 'brainstate', 'brainevent', 'braincell',
         'brainmass', 'braintrace', 'braintools',
@@ -114,11 +117,19 @@ def missing_local_targets(root, files):
     return missing
 
 
+def published_skill_roots(root, *, require_all=False):
+    names = set(json.loads((root / 'manifest.json').read_text(encoding='utf-8'))['skills'])
+    skills = {p.parent.name: p.parent for p in (root / 'skills').rglob('SKILL.md')
+              if p.is_file() and p.parent.name in names}
+    if require_all and (not names or names - skills.keys()):
+        missing = ', '.join(sorted(names - skills.keys()))
+        raise ValueError(f'manifest skill roots missing: {missing}' if missing else 'manifest has no skills')
+    return skills
+
+
 def missing_skill_routes(root, files):
     """Resolve backtick routes against the skill roots used by the installer."""
-    names = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))['skills']
-    skills = {p.parent.name: p.parent for p in (root / 'skills').rglob('SKILL.md')
-              if p.parent.name in names}
+    skills = published_skill_roots(root)
     missing = []
     for path in files:
         owner = next((parent for parent in path.parents if parent in skills.values()), None)
@@ -175,8 +186,10 @@ class AllowedRedirects(HTTPRedirectHandler):
         self.hosts = hosts
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if not safe_url(newurl) or urlsplit(newurl).hostname not in self.hosts:
+        if not safe_url(newurl):
             raise RedirectBlocked
+        if urlsplit(newurl).hostname not in self.hosts:
+            raise RedirectBlocked(newurl.split('#', 1)[0])
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -211,32 +224,112 @@ def probe(url, hosts, timeout, fragments=()):
         with error:
             return {'status': http_result(error.code), 'http_status': error.code,
                     'final_url': error.geturl()}
-    except RedirectBlocked:
-        return {'status': 'redirect_blocked', 'reason': 'destination_outside_safe_host_scope'}
+    except RedirectBlocked as error:
+        result = {'status': 'redirect_blocked', 'reason': 'destination_outside_safe_host_scope'}
+        if error.args:
+            result['redirect_url'] = error.args[0]
+        return result
     except (HTTPException, URLError, OSError, ValueError) as error:
         reason = error.reason if isinstance(error, URLError) else error
         return {'status': 'transport_error', 'reason': type(reason).__name__}
 
 
+def unexpected_redirect(entry):
+    if entry['status'] == 'redirect_blocked' or 300 <= entry.get('http_status', 0) < 400:
+        return True
+    if 'final_url' not in entry:
+        return False
+    source = urlsplit(entry['url'])
+    target = urlsplit(entry['final_url'])
+    return (source.hostname != target.hostname
+            or source.scheme == 'https' and target.scheme != 'https'
+            or source.path.removesuffix('/index.html').rstrip('/')
+            != target.path.removesuffix('/index.html').rstrip('/')
+            or bool(target.fragment) and any(
+                unquote(target.fragment) != unquote(ref['fragment']) for ref in entry['references']))
+
+
+def summarize(report):
+    missing = []
+    redirects = []
+    unverified = []
+    for entry in report['entries']:
+        status = entry['status']
+        locations = [f"{ref['file']}:{ref['line']}" for ref in entry['references']]
+        location_text = ', '.join(locations[:3])
+        if len(locations) > 3:
+            location_text += f' and {len(locations) - 3} more'
+        link = f"<code>{escape(entry['url'])}</code> at {escape(location_text)}"
+        if status == 'missing_candidate':
+            missing.append(f"{link} · HTTP {entry['http_status']}")
+        for fragment, anchor_status in entry.get('anchors', {}).items():
+            fragment_label = f'<code>#{escape(fragment)}</code>'
+            if anchor_status == 'missing_candidate':
+                missing.append(f'{link} · missing static anchor {fragment_label}')
+            elif anchor_status != 'found':
+                unverified.append(f'{link} · anchor {fragment_label} ({anchor_status})')
+        if entry.get('unexpected_redirect'):
+            target = entry.get('redirect_url', entry.get('final_url'))
+            detail = f'<code>{escape(target)}</code>' if target else 'destination outside the allowed URL scope'
+            if status == 'redirect_blocked':
+                detail += ' (blocked)'
+            elif 300 <= entry.get('http_status', 0) < 400:
+                detail += f" (HTTP {entry['http_status']})"
+            redirects.append(f'{link} → {detail}')
+        elif status not in {'reachable', 'missing_candidate', 'not_checked'}:
+            detail = entry.get('http_status', entry.get('reason', ''))
+            unverified.append(f'{link} · {status} ({escape(str(detail))})')
+
+    unchecked = report['urls_found'] - report['urls_probed']
+    lines = [
+        '## Official documentation links', '',
+        f"Probed {report['urls_probed']} of {report['urls_found']} URLs in "
+        f"{report['files_scanned']} source files. Unprobed URLs: {unchecked}.",
+        f"Skipped URL occurrences: {report['skipped_url_occurrences']}.", '',
+    ]
+    for heading, items in (('Broken links and anchors', missing),
+                           ('Unexpected redirects', redirects), ('Unverified checks', unverified)):
+        lines.extend([f'### {heading} ({len(items)})', ''])
+        lines.extend(f'- {item}' for item in items[:50])
+        if not items:
+            lines.append('None.')
+        if len(items) > 50:
+            lines.append(f'See the JSON report for all {len(items)} findings in this section.')
+        lines.append('')
+    return '\n'.join(lines), bool(missing or redirects)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path.cwd(), help='BrainX-skill checkout')
-    parser.add_argument('--scope', type=Path, action='append', help='maintained file or directory, relative to root')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--scope', type=Path, action='append', help='maintained file or directory, relative to root')
+    scope.add_argument('--published-skills', action='store_true', help='scan only skills declared in manifest.json')
     parser.add_argument('--check', action='store_true', help='probe allowlisted links via HTTP GET')
     parser.add_argument('--anchors', action='store_true', help='check static HTML fragments for probed links')
+    parser.add_argument('--summary', type=Path, help='write a Markdown summary of HTTP findings')
+    parser.add_argument('--fail-on-findings', action='store_true', help='exit 1 for broken links or unexpected redirects')
     parser.add_argument('--host', action='append', help='exact hostname; replaces the default allowlist')
     parser.add_argument('--limit', type=int, help='maximum initial URL probes')
     parser.add_argument('--jobs', type=int, default=6, help='concurrent probes (1–16)')
     parser.add_argument('--timeout', type=float, default=6, help='socket timeout in seconds (0–30)')
     args = parser.parse_args()
-    if args.anchors and not args.check:
-        parser.error('--anchors requires --check')
+    if (args.anchors or args.summary or args.fail_on_findings) and not args.check:
+        parser.error('--anchors, --summary, and --fail-on-findings require --check')
     if not (1 <= args.jobs <= 16 and 0 < args.timeout <= 30) or (args.limit is not None and args.limit < 1):
         parser.error('expected jobs 1–16, timeout >0 and <=30, and limit >=1')
     root = args.root.resolve()
     if not (root / 'manifest.json').is_file() or not (root / 'skills').is_dir():
         parser.error('--root must be a BrainX-skill checkout')
-    files = markdown_files(root)
+    if args.published_skills:
+        try:
+            skills = published_skill_roots(root, require_all=True).values()
+        except ValueError as error:
+            parser.error(str(error))
+        files = sorted(p for skill in skills for p in skill.rglob('*')
+                       if p.suffix in {'.md', '.py'} and p.is_file() and p.resolve().is_relative_to(skill))
+    else:
+        files = markdown_files(root)
     if args.scope:
         scopes = [(root / scope).resolve() for scope in args.scope]
         if any(not scope.is_relative_to(root) for scope in scopes):
@@ -245,6 +338,7 @@ def main():
             parser.error('each --scope must select maintained Markdown')
         files = [p for p in files if any(p.resolve().is_relative_to(scope) for scope in scopes)]
     refs, skipped = inventory(root, files)
+    markdown = [p for p in files if p.suffix == '.md']
     hosts = {host.lower() for host in args.host} if args.host else DEFAULT_HOSTS
     eligible = [url for url in sorted(refs) if urlsplit(url).hostname in hosts] if args.check else []
     selected = eligible[:args.limit]
@@ -260,15 +354,26 @@ def main():
         reason = ('inventory_only' if not args.check else
                   'host_not_allowlisted' if urlsplit(url).hostname not in hosts else 'probe_budget')
         result = results.get(url, {'status': 'not_checked', 'reason': reason})
-        entries.append({'url': url, 'references': refs[url], **result})
-    print(json.dumps({'checked_at': datetime.now(timezone.utc).isoformat(),
-                      'files_scanned': len(files), 'urls_found': len(entries),
-                      'urls_probed': len(selected), 'skipped_url_occurrences': len(skipped),
-                      'skipped_locations': skipped,
-                      'missing_local_targets': missing_local_targets(root, files),
-                      'missing_skill_routes': missing_skill_routes(root, files),
-                      'entries': entries}, indent=2, ensure_ascii=True))
+        entry = {'url': url, 'references': refs[url], **result}
+        if unexpected_redirect(entry):
+            entry['unexpected_redirect'] = True
+        entries.append(entry)
+    report = {'checked_at': datetime.now(timezone.utc).isoformat(),
+              'files_scanned': len(files), 'urls_found': len(entries),
+              'urls_probed': len(selected), 'skipped_url_occurrences': len(skipped),
+              'skipped_locations': skipped,
+              'missing_local_targets': missing_local_targets(root, markdown),
+              'missing_skill_routes': missing_skill_routes(root, markdown),
+              'entries': entries}
+    print(json.dumps(report, indent=2, ensure_ascii=True))
+    if args.summary or args.fail_on_findings:
+        summary, has_findings = summarize(report)
+        if args.summary:
+            args.summary.write_text(summary, encoding='utf-8')
+        if args.fail_on_findings and has_findings:
+            return 1
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

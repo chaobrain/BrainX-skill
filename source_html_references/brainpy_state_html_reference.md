@@ -1,6 +1,11 @@
-# BrainPy-State Central Documentation Sitemap
+# BrainPy-State historical migration index
 
-Purpose: choose the official BrainPy-State HTML page that directly supports a native or NEST-compatible model, tutorial, example, or API task.
+Use this historical index to trace older BrainPy-State examples and API names
+when migrating existing code. Some original URLs now redirect to BrainSpike or
+the BrainPy `brainpy.state` API index. For current point-neuron modeling, use the
+[BrainSpike skill](../skills/package-skills/brainspike/SKILL.md). Follow its
+[migration guidance](../skills/package-skills/brainspike/references/migration-boundary.md)
+when porting an older workflow.
 
 **Total sections:** 7
 **Total entries:** 153
@@ -49,7 +54,7 @@ Purpose: choose the official BrainPy-State HTML page that directly supports a na
 - [Tutorial 1 · Your first neuron](https://brainx.chaobrain.com/brainpy-state/brainpy-style/tutorials/01-first-neuron.html) — Builds and runs a first point-neuron model.
 - [Tutorial 2 · Synapses and projections](https://brainx.chaobrain.com/brainpy-state/brainpy-style/tutorials/02-synapse-and-projection.html) — Introduces synaptic dynamics and projection wiring.
 - [Tutorial 3 · An E/I balanced network](https://brainx.chaobrain.com/brainpy-state/brainpy-style/tutorials/03-ei-balanced-network.html) — Builds an excitatory/inhibitory balanced spiking network.
-- [Tutorial 4 · Train a spiking network](https://brainx.chaobrain.com/brainpy-state/brainpy-style/tutorials/04-train-an-snn.html) — Shows gradient-based training through an SNN.
+- [Tutorial 4 · Train a spiking network](https://brainpy.readthedocs.io/state/tutorials/04-train-an-snn.html) — Shows gradient-based training through an SNN.
 - [How-to guides](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/index.html) — Hub page for practical BrainPy-style recipes.
 - [How to choose a neuron model](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/sim-choose-neuron.html) — Decision guide for choosing IF/LIF/AdEx/HH/etc. based on simulation needs.
 - [How to choose between COBA and CUBA synapses](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/sim-coba-cuba-synapses.html) — Explains conductance-based versus current-based synaptic outputs.
@@ -58,7 +63,7 @@ Purpose: choose the official BrainPy-State HTML page that directly supports a na
 - [How to reproduce a paper: gamma oscillation](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/sim-reproduce-a-paper.html) — Paper-reproduction workflow centered on a gamma-oscillation model.
 - [How to use surrogate gradients](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/train-surrogate-gradients.html) — Training recipe for non-differentiable spike functions using surrogate gradients.
 - [How to add a trainable readout](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/train-readouts.html) — Adds readout layers for decoding spikes into trainable outputs.
-- [How to train through long rollouts without exhausting memory](https://brainx.chaobrain.com/brainpy-state/brainpy-style/howto/train-long-rollouts-checkpoint.html) — Memory-management strategy for long simulation/training rollouts.
+- [How to train through long rollouts without exhausting memory](https://brainpy.readthedocs.io/state/howto/train-long-rollouts-checkpoint.html) — Memory-management strategy for long simulation/training rollouts.
 
 ## NEST-Compatible Models
 

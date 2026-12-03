@@ -266,7 +266,7 @@ Fit observed data only after recovery passes the locked parameter-specific crite
 
 ## BrainX source patterns
 
-- BrainCell HH fitting: `parameter-fitting-workflow/scripts/fitting_hh_neuron.py`, mirrored from `https://github.com/chaobrain/braincell/blob/main/examples/single_compartment/SC01_fitting_a_hh_neuron.py`
-- Historical BrainPy-State source for the generic training lifecycle (not BrainSpike integration evidence): `https://brainx.chaobrain.com/brainpy-state/brainpy-style/tutorials/04-train-an-snn.html`
+- For BrainCell HH fitting, open the [bundled `fitting_hh_neuron.py`](parameter-fitting-workflow/scripts/fitting_hh_neuron.py), a mirror of the upstream `SC01_fitting_a_hh_neuron.py` listed in the [BrainCell release notes](https://brainx.chaobrain.com/braincell/apis/changelog.html#examples).
+- Historical BrainPy-State source for the generic training lifecycle (not BrainSpike integration evidence): `https://brainpy.readthedocs.io/state/tutorials/04-train-an-snn.html`
 - BrainMass gradient fitting: `https://brainx.chaobrain.com/brainmass/tutorials/06_fitting_with_gradients.html`
 - BrainMass gradient-free fitting: `https://brainx.chaobrain.com/brainmass/tutorials/07_gradient_free_fitting.html`

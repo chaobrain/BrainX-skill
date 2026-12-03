@@ -1,13 +1,17 @@
 from email.message import Message
 from io import BytesIO
+import json
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-AUDIT = runpy.run_path(str(ROOT / '.agents/skills/brainx-doc-sync/scripts/audit_links.py'))
+SCRIPT = ROOT / '.agents/skills/brainx-doc-sync/scripts/audit_links.py'
+AUDIT = runpy.run_path(str(SCRIPT))
 
 
 class AuditLinksTest(unittest.TestCase):
@@ -50,6 +54,67 @@ class AuditLinksTest(unittest.TestCase):
             'old': 'found',
             'absent': 'missing_candidate',
         })
+
+    def test_published_scope_uses_manifest(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'manifest.json').write_text('{"skills":["model"]}', encoding='utf-8')
+            for relative, suffix in [
+                ('skills/package-skills/model/SKILL.md', 'published'),
+                ('skills/package-skills/model/scripts/example.py', 'official-example'),
+                ('skills/unpublished/SKILL.md', 'unpublished'),
+                ('source_html_references/history.md', 'historical'),
+            ]:
+                path = root / relative
+                path.parent.mkdir(parents=True)
+                path.write_text(f'https://example.com/{suffix}\n', encoding='utf-8')
+
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), '--root', directory, '--published-skills'],
+                check=True, capture_output=True, text=True,
+            )
+            report = json.loads(result.stdout)
+            self.assertEqual(report['files_scanned'], 2)
+            self.assertEqual([entry['url'] for entry in report['entries']], [
+                'https://example.com/official-example', 'https://example.com/published',
+            ])
+
+    def test_redirects_flag_changed_destinations_and_ignore_aliases(self):
+        classify = AUDIT['unexpected_redirect']
+        entry = {'url': 'http://example.com/models', 'references': [{'fragment': 'neuron'}],
+                 'status': 'reachable', 'http_status': 200}
+        self.assertFalse(classify(dict(entry, final_url='https://example.com/models/index.html')))
+        self.assertFalse(classify(dict(entry, final_url='https://example.com/models/#neuron')))
+        for destination in ('https://example.com/', 'https://other.example/models',
+                            'https://example.com/models/#other'):
+            with self.subTest(destination=destination):
+                self.assertTrue(classify(dict(entry, final_url=destination)))
+        self.assertTrue(classify(dict(entry, url='https://example.com/models',
+                                      final_url='http://example.com/models')))
+        self.assertTrue(classify(dict(entry, status='redirect_blocked')))
+        self.assertTrue(classify(dict(entry, status='http_error', http_status=302)))
+
+    def test_summary_flags_findings_and_keeps_transient_errors_unverified(self):
+        refs = [{'file': 'skills/model/SKILL.md', 'line': 12, 'fragment': ''}]
+        missing = {'url': 'https://example.com/missing', 'status': 'missing_candidate',
+                   'http_status': 410, 'references': refs}
+        redirected = {'url': 'https://example.com/model', 'status': 'reachable',
+                      'final_url': 'https://example.com/', 'unexpected_redirect': True,
+                      'anchors': {'parameter': 'missing_candidate'}, 'references': refs}
+        limited = {'url': 'https://example.com/limited', 'status': 'rate_limited',
+                   'http_status': 429, 'references': refs}
+        report = {'entries': [missing, redirected, limited], 'urls_probed': 3, 'urls_found': 3,
+                  'files_scanned': 1, 'skipped_url_occurrences': 0}
+        summary, has_findings = AUDIT['summarize'](report)
+        self.assertTrue(has_findings)
+        self.assertIn('Broken links and anchors (2)', summary)
+        self.assertIn('skills/model/SKILL.md:12 · HTTP 410', summary)
+        self.assertIn('missing static anchor <code>#parameter</code>', summary)
+        self.assertIn('Unexpected redirects (1)', summary)
+        self.assertIn('→ <code>https://example.com/</code>', summary)
+        self.assertIn('Unverified checks (1)', summary)
+        self.assertIn('rate_limited (429)', summary)
+        self.assertFalse(AUDIT['summarize'](dict(report, entries=[limited]))[1])
 
     def test_skill_routes_follow_published_roots(self):
         with TemporaryDirectory() as directory:

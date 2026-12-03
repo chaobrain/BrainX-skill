@@ -100,5 +100,5 @@ Conversions are not limited to SI prefixes. The official tutorial demonstrates `
 
 ## Sources mirrored
 
-- https://brainunit.readthedocs.io/physical_units/conversion.html
-- https://brainunit.readthedocs.io/apis/generated/brainunit.Quantity.html
+- https://brainx.chaobrain.com/brainunit/physical_units/conversion.html
+- https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.Quantity.html

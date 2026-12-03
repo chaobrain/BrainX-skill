@@ -161,5 +161,6 @@ All `Quantity` backend methods retain the wrapper and attached unit:
 ## Sources mirrored
 
 - https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.Quantity.html
-- https://brainunit.readthedocs.io/apis/brainunit.math.html
-- https://brainunit.readthedocs.io/unit_operations/einstein_operations.html
+- https://brainx.chaobrain.com/brainunit/apis/brainunit.math.html
+- https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.math.as_numpy.html
+- https://brainx.chaobrain.com/brainunit/unit_operations/einstein_operations.html

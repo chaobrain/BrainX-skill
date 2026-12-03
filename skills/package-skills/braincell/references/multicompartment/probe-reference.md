@@ -36,5 +36,5 @@ Check the recording name and declaration phase, then inspect the selected cells 
 
 BrainCell 0.2.0 retains `StateProbe`, `MechanismProbe`, and `CurrentProbe` for existing declarations. Read their values by resolved key from `sample_probes()` after initialization or `RunResult.traces` after a run. For new recordings, give each view and observable an explicit name. Compare resolved sample locations, units, and time axes before treating a legacy point probe and a CV recording as equivalent.
 
-- [BrainCell 0.2.0 recording API](https://github.com/chaobrain/braincell/blob/v0.2.0/docs/design/network/current/recording.md)
-- [BrainCell 0.2.0 recording examples](https://github.com/chaobrain/braincell/blob/v0.2.0/examples/cell/recording.ipynb)
+- [Cell recording declarations](https://brainx.chaobrain.com/braincell/apis/generated/braincell.Cell.html#braincell.Cell.recordings)
+- [RunResult sample and legacy probe fields](https://brainx.chaobrain.com/braincell/apis/generated/braincell.RunResult.html#braincell.RunResult)
