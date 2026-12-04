@@ -1,6 +1,8 @@
 ---
 name: brainx-doc-sync
 description: Audit and maintain BrainX skill Markdown, official documentation links, version-specific API claims, and bundled examples. Use to repair stale links, reconcile references with a declared BrainX release, or prepare a verified documentation refresh before freezing a refinement snapshot.
+metadata:
+  internal: "true"
 ---
 
 # BrainX documentation sync
