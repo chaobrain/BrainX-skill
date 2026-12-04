@@ -1,12 +1,13 @@
 Installation
 ============
 
-Install BrainX Skill with the guided BrainX installer or add it directly to a supported coding agent. Both methods install the same portable skills; choose the guided installer when you want to select several agents at once.
+Use the guided BrainX installer to select coding agents and an installation scope. Use the Agent Skills CLI for direct installation when you already know the target agent and scope.
 
 Requirements
 ------------
 
-- Node.js 18 or newer
+- Node.js 18 or newer for ``npx brainx-skill``
+- Node.js 22.20.0 or newer for ``npx skills``
 - macOS, Linux, or Windows
 
 Guided installation
@@ -44,11 +45,21 @@ To install into a specific project, change to that project first. The selected a
 Update
 ------
 
-Update every BrainX-managed skill recorded by the guided installer.
+For installations made with ``npx brainx-skill install``, run the BrainX updater. It reads the guided installer's receipt.
 
 .. code-block:: bash
 
    npx brainx-skill update
+
+For installations made with the Agent Skills CLI, choose the matching scope. Run the project command from the project directory.
+
+.. code-block:: bash
+
+   # Current project
+   npx skills update --project --source chaobrain/BrainX-skill
+
+   # Global installation
+   npx skills update --global --source chaobrain/BrainX-skill
 
 Slower connections
 ------------------
