@@ -28,8 +28,22 @@ Reference-style links, local heading fragments, and embedded assets are
 outside this check. Add `--check --anchors` to test percent-decoded fragments
 against static HTML IDs and named anchors in the first 2 MiB of each selected
 page. A missing candidate can still require manual verification for a
-client-rendered page or a redirect that changes the fragment. Exit code zero
-means the scan completed.
+client-rendered page or a redirect that changes the fragment.
+
+## Review the weekly audit
+
+Open the GitHub Actions run summary for HTTP 404/410 responses, missing static
+anchors, and unexpected redirects. The audit flags changes to the destination
+host, page path, or explicit fragment, HTTPS downgrades, and failed or blocked
+redirects. It accepts HTTP upgrades, trailing slashes, and `index.html` aliases.
+Download `official-link-audit` for all source locations and unchecked URLs.
+
+Reproduce the run with `--published-skills --check --anchors --fail-on-findings`.
+The published scope follows `manifest.json` and includes links in Markdown and
+bundled Python scripts. With `--fail-on-findings`, broken link candidates and
+unexpected redirects return exit code 1 after the report is written. Access
+limits, rate limits, and connection failures remain unverified. Inspect the
+destination and confirm the intended section before changing a citation.
 
 Review `missing_skill_routes` for backtick paths in published skill Markdown.
 Use skill-root-relative `references/...` and `scripts/...` within a skill.

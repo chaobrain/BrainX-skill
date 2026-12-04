@@ -86,5 +86,5 @@ Examples use concise `Quantity(..., "unit")` results; the exact displayed repres
 
 ## Sources mirrored
 
-- https://brainunit.readthedocs.io/apis/brainunit.math.html
+- https://brainx.chaobrain.com/brainunit/apis/brainunit.math.html
 - Use the module index above to open the generated page for a specific function.

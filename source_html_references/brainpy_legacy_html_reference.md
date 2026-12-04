@@ -1,8 +1,9 @@
 # BrainPy Central Documentation Sitemap
 
 Use this inventory for BrainPy's classic `DynamicalSystem` and
-`BrainPyObject` workflows. For state-based models and the NEST-compatible
-path, open the [BrainPy state and BrainSpikes inventory](brainpy_state_html_reference.md).
+`BrainPyObject` workflows. For current point-neuron modeling and NEST compatibility,
+use the [BrainSpike skill](../skills/package-skills/brainspike/SKILL.md). To trace
+older state-based examples, open the [BrainPy-State historical migration index](brainpy_state_html_reference.md).
 
 ## Table of contents
 

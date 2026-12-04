@@ -22,6 +22,7 @@ reference for the exact signature, return unit, or backend requirement.
 - [Installation](https://brainx.chaobrain.com/brainunit/getting_started/installation.html) — Installs BrainUnit and configures its NumPy, JAX, and optional array backends.
 - [Quickstart Guide](https://brainx.chaobrain.com/brainunit/getting_started/quickstart.html) — Introduces quantities, arithmetic, conversions, unit-aware functions, JAX transformations, and unit validation.
 - [Backend overview](https://brainx.chaobrain.com/brainunit/backends/overview.html) — Check which operations dispatch across backends and which require JAX.
+- [Feature support matrix](https://brainx.chaobrain.com/brainunit/backends/feature_support_matrix.html) — Compare operation-level support across array backends.
 
 ## Physical units
 
@@ -65,6 +66,9 @@ reference for the exact signature, return unit, or backend requirement.
 - [UnitMismatchError API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.UnitMismatchError.html) — Documents the exception raised for incompatible physical units.
 - [DimensionMismatchError API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.DimensionMismatchError.html) — Documents the exception raised for incompatible physical dimensions.
 - [BackendError API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.BackendError.html) — Documents the exception raised for invalid or unsupported backend behavior.
+- [`get_default_backend` API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.get_default_backend.html) — Read the configured default backend.
+- [`set_default_backend` API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.set_default_backend.html) — Set the fallback used when the input backend is ambiguous.
+- [`using_backend` API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.using_backend.html) — Set a temporary default backend within a context.
 - [CustomArray API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.CustomArray.html) — Documents the base abstraction for custom arrays integrated with BrainUnit.
 
 - [brainunit.typing Module](https://brainx.chaobrain.com/brainunit/apis/brainunit.typing.html) — Documents unit-aware typing definitions and validation helpers.
@@ -72,6 +76,7 @@ reference for the exact signature, return unit, or backend requirement.
 
 - [brainunit.autograd Module](https://brainx.chaobrain.com/brainunit/apis/brainunit.autograd.html) — Documents unit-aware gradient, Jacobian, and Hessian transformations.
 - [brainunit.math Module](https://brainx.chaobrain.com/brainunit/apis/brainunit.math.html) — Documents unit-aware mathematical, statistical, array, and activation operations.
+- [`as_numpy` API](https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.math.as_numpy.html) — Convert an array or a quantity's mantissa to NumPy.
 - [brainunit.linalg Module](https://brainx.chaobrain.com/brainunit/apis/brainunit.linalg.html) — Documents unit-aware linear algebra operations.
 - [brainunit.lax Module](https://brainx.chaobrain.com/brainunit/apis/brainunit.lax.html) — Documents unit-aware wrappers around JAX `lax` primitives.
 - [brainunit.fft Module](https://brainx.chaobrain.com/brainunit/apis/brainunit.fft.html) — Documents unit-aware Fourier transform functions.

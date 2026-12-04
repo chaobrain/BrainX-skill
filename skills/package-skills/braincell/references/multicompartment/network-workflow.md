@@ -44,6 +44,6 @@ Check connection views before the first run. Initialization can invalidate them,
 
 Use `network.reset_state()` to replay from the initial State with the same scheduled input. A noisy `NetStim` replays the same event times after this reset. For independent noisy inputs, build a fresh network and source per trial with a distinct recorded `NetStim(seed=...)`. Keep the network seed and connection declarations fixed when the study varies input noise with matched wiring.
 
-- [BrainCell 0.2.0 Network API and minimal example](https://github.com/chaobrain/braincell/blob/v0.2.0/docs/design/network/current/api.md)
-- [BrainCell 0.2.0 event sources and seeds](https://github.com/chaobrain/braincell/blob/v0.2.0/docs/design/network/current/connections.md)
-- [BrainCell 0.2.0 network examples](https://github.com/chaobrain/braincell/tree/v0.2.0/examples/network)
+- [BrainCell 0.2.0 network and recording changes](https://brainx.chaobrain.com/braincell/apis/changelog.html#version-0-2-0)
+- [Cell network ownership](https://brainx.chaobrain.com/braincell/apis/generated/braincell.Cell.html#braincell.Cell.network_owner)
+- [Declare recordings and read named sample blocks](probe-reference.md)

@@ -35,4 +35,8 @@ Validate migrated startup State, units, timestep, connection direction, delay/we
 
 - [BrainSpikes 0.2.0 release metadata and description](https://pypi.org/pypi/brainspikes/0.2.0/json)
 - [BrainSpike public documentation](https://brainx.chaobrain.com/brainspike/index.html)
+- [BrainSpikes 0.2.0 changelog](https://brainx.chaobrain.com/brainspike/changelog.html#id1) — Check renamed and removed APIs before porting.
+- [BrainSpike API reference](https://brainx.chaobrain.com/brainspike/apis/index.html) — Look up the public model, simulator, and connectivity contracts.
+- [Brunel porting walkthrough](https://brainx.chaobrain.com/brainspike/nest-style/porting-walkthrough.html) — Compare PyNEST and BrainSpike Simulator setup and parameter mapping.
+- [NEST-compatible examples](https://brainx.chaobrain.com/brainspike/examples/nest-gallery.html) — Find the BrainSpike port of a PyNEST example.
 - [BrainX release change log](https://brainmodeling.readthedocs.io/CHANGELOG.html)

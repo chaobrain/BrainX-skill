@@ -136,5 +136,5 @@ See `prefix-library.md` for the complete prefix symbol and exponent table.
 
 ## Sources mirrored
 
-- https://brainunit.readthedocs.io/apis/generated/brainunit.Unit.html
-- https://brainunit.readthedocs.io/advanced_tutorials/combining_and_defining.html
+- https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.Unit.html
+- https://brainx.chaobrain.com/brainunit/advanced_tutorials/combining_and_defining.html

@@ -426,8 +426,8 @@ Use `einrearrange()` and `einrepeat()` through `array-mechanics.md` when element
 
 ## Sources mirrored
 
-- https://brainunit.readthedocs.io/apis/brainunit.math.html
-- https://brainunit.readthedocs.io/unit_operations/einstein_operations.html
+- https://brainx.chaobrain.com/brainunit/apis/brainunit.math.html
+- https://brainx.chaobrain.com/brainunit/unit_operations/einstein_operations.html
 - Use the module index above to open the generated page for a specific function.
-- https://brainunit.readthedocs.io/apis/generated/brainunit.math.einreduce.html
-- https://brainunit.readthedocs.io/apis/generated/brainunit.math.einsum.html
+- https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.math.einreduce.html
+- https://brainx.chaobrain.com/brainunit/apis/generated/brainunit.math.einsum.html
