@@ -1327,7 +1327,8 @@ No nested Markdown layer is declared.
 
 Keep this development skill under `.agents/skills/brainx-doc-sync/`. The
 installer and evaluation snapshot use the separate distribution tree in
-`skills/`.
+`skills/`. Set `metadata.internal` on the development skill so the Agent Skills
+CLI skips it during default discovery.
 
 Run the weekly GitHub Actions link audit against the skills in `manifest.json`.
 Publish broken link candidates and unexpected redirects in the run summary and
