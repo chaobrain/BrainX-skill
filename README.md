@@ -12,7 +12,8 @@ make your coding agent understand the power of BrainX
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 18 or newer for `npx brainx-skill`
+- Node.js 22.20.0 or newer for `npx skills`
 - macOS, Linux, or Windows
 
 The current examples target BrainX `2026.10.25` with Python 3.12 or newer.
@@ -36,6 +37,8 @@ The test checks that a 500 pA current drives the LIF neuron to fire and that
 npx brainx-skill install
 ```
 
+For direct installation with the Agent Skills CLI, choose an agent and scope:
+
 ```bash
 # Claude Code, current project
 npx skills add chaobrain/BrainX-skill --agent claude-code
@@ -53,8 +56,20 @@ npx skills add chaobrain/BrainX-skill --agent codex
 
 ## Update
 
+For installations made with `npx brainx-skill install`, run:
+
 ```bash
 npx brainx-skill update
+```
+
+For installations made with the Agent Skills CLI, choose the matching scope. Run the project command from the project directory:
+
+```bash
+# Current project
+npx skills update --project --source chaobrain/BrainX-skill
+
+# Global installation
+npx skills update --global --source chaobrain/BrainX-skill
 ```
 
 
