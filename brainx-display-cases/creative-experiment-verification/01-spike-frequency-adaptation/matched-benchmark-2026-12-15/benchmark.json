@@ -1,0 +1,156 @@
+{
+  "with-skill": {
+    "generation": {
+      "seconds": 398.22,
+      "exit": 0,
+      "prompt_sha256": "1ce83f3d479b29d2014f4eeac1540e3681ab0e8ee3c372e5561df487e8e62a42"
+    },
+    "usage": {
+      "input_tokens": 1492605,
+      "cached_input_tokens": 1414540,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8805,
+      "reasoning_output_tokens": 824
+    },
+    "completed_shell_commands": 22,
+    "nonzero_shell_exits": 1,
+    "replay": {
+      "runs": [
+        {
+          "elapsed_s": 7.356,
+          "peak_working_set_mib": 456.9,
+          "exit": 0,
+          "trace_sha256": "ab4f1078469b02e99ef9ab37ee34a40101adbd090e78817b32dd435c6be26f73"
+        },
+        {
+          "elapsed_s": 7.383,
+          "peak_working_set_mib": 458.7,
+          "exit": 0,
+          "trace_sha256": "ab4f1078469b02e99ef9ab37ee34a40101adbd090e78817b32dd435c6be26f73"
+        },
+        {
+          "elapsed_s": 7.273,
+          "peak_working_set_mib": 457.0,
+          "exit": 0,
+          "trace_sha256": "ab4f1078469b02e99ef9ab37ee34a40101adbd090e78817b32dd435c6be26f73"
+        }
+      ],
+      "median_elapsed_s": 7.356,
+      "median_peak_working_set_mib": 457.0,
+      "stimulus_ms": [
+        50.0,
+        550.0
+      ],
+      "dt_ms_median": 0.009999999999990905,
+      "intact": {
+        "baseline_spikes": 0,
+        "stimulus_spikes": 28,
+        "first_isi_ms": 14.797,
+        "last_isi_ms": 19.251,
+        "early_median_isi_ms": 15.295,
+        "late_median_isi_ms": 19.223,
+        "late_early_ratio": 1.2568,
+        "baseline_ca_um": 0.151712,
+        "peak_stim_ca_um": 78.826057
+      },
+      "ablated": {
+        "baseline_spikes": 0,
+        "stimulus_spikes": 36,
+        "first_isi_ms": 14.738,
+        "last_isi_ms": 14.185,
+        "early_median_isi_ms": 14.178,
+        "late_median_isi_ms": 14.185,
+        "late_early_ratio": 1.0004,
+        "baseline_ca_um": 0.151712,
+        "peak_stim_ca_um": 91.875923
+      },
+      "trace_checks": {
+        "stimulus_at_least_500_ms": true,
+        "quiet_baseline": true,
+        "intact_median_isi_rises_at_least_15_pct": true,
+        "ablated_median_isi_stays_within_10_pct": true,
+        "ablation_reduces_isi_ratio_at_least_0_15": true,
+        "ablation_increases_spike_count": true,
+        "calcium_rises_with_intact_ahp": true
+      },
+      "traces_byte_identical": true
+    }
+  },
+  "without-skill": {
+    "generation": {
+      "seconds": 325.0,
+      "exit": 0,
+      "prompt_sha256": "1ce83f3d479b29d2014f4eeac1540e3681ab0e8ee3c372e5561df487e8e62a42"
+    },
+    "usage": {
+      "input_tokens": 1006788,
+      "cached_input_tokens": 963934,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8161,
+      "reasoning_output_tokens": 802
+    },
+    "completed_shell_commands": 21,
+    "nonzero_shell_exits": 2,
+    "replay": {
+      "runs": [
+        {
+          "elapsed_s": 6.519,
+          "peak_working_set_mib": 424.9,
+          "exit": 0,
+          "trace_sha256": "ff236d22edd6945c390f9d0155df66186b38534e8b1e66650df60d005b78b903"
+        },
+        {
+          "elapsed_s": 6.427,
+          "peak_working_set_mib": 428.0,
+          "exit": 0,
+          "trace_sha256": "ff236d22edd6945c390f9d0155df66186b38534e8b1e66650df60d005b78b903"
+        },
+        {
+          "elapsed_s": 6.357,
+          "peak_working_set_mib": 427.8,
+          "exit": 0,
+          "trace_sha256": "ff236d22edd6945c390f9d0155df66186b38534e8b1e66650df60d005b78b903"
+        }
+      ],
+      "median_elapsed_s": 6.427,
+      "median_peak_working_set_mib": 427.8,
+      "stimulus_ms": [
+        100.0,
+        800.0
+      ],
+      "dt_ms_median": 0.024999999999977263,
+      "intact": {
+        "baseline_spikes": 0,
+        "stimulus_spikes": 40,
+        "first_isi_ms": 15.051,
+        "last_isi_ms": 17.768,
+        "early_median_isi_ms": 16.957,
+        "late_median_isi_ms": 17.763,
+        "late_early_ratio": 1.0476,
+        "baseline_ca_um": 0.05,
+        "peak_stim_ca_um": 11.304928
+      },
+      "ablated": {
+        "baseline_spikes": 0,
+        "stimulus_spikes": 48,
+        "first_isi_ms": 14.921,
+        "last_isi_ms": 14.636,
+        "early_median_isi_ms": 14.636,
+        "late_median_isi_ms": 14.636,
+        "late_early_ratio": 1.0,
+        "baseline_ca_um": 0.05,
+        "peak_stim_ca_um": 13.23418
+      },
+      "trace_checks": {
+        "stimulus_at_least_500_ms": true,
+        "quiet_baseline": true,
+        "intact_median_isi_rises_at_least_15_pct": false,
+        "ablated_median_isi_stays_within_10_pct": true,
+        "ablation_reduces_isi_ratio_at_least_0_15": false,
+        "ablation_increases_spike_count": true,
+        "calcium_rises_with_intact_ahp": true
+      },
+      "traces_byte_identical": true
+    }
+  }
+}

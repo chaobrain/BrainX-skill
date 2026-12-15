@@ -39,10 +39,33 @@ Result
 
    Calcium provides the slow signal. Nonzero AHP conductance converts it into an outward current that progressively lengthens the firing interval.
 
-With-BrainX skill/Without skill comparison
-------------------------------------------
+.. _with-brainx-skill-without-skill-comparison:
 
-A matched comparison belongs here after the same prompt, environment, hardware, seed policy, and verification criteria have been run with and without the BrainX skill.
+With and without BrainX Skill
+-----------------------------
+
+.. container:: result-lede
+
+   With BrainX Skill, the model showed stronger sustained adaptation and passed **7 of 7** independent checks. Setting only the AHP conductance to zero removed the slowing even though calcium still accumulated, identifying AHP feedback as the cause in this model. Halving the timestep preserved the spike counts.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 48 26 26
+
+   * - First 500 ms at 10 µA/cm²
+     - With BrainX Skill
+     - Without BrainX Skill
+   * - Median interval growth with AHP intact
+     - **+25.7%**
+     - +5.9%
+   * - Median interval growth after ablation
+     - +0.04%
+     - 0.00%
+   * - Spike count (intact → ablated)
+     - 28 → 36
+     - 29 → 35
+
+The without-skill run showed the same effect direction and passed **5 of 7** checks. It fell short on the size of the slowing and the reduction in slowing after ablation.
 
 .. grid:: 1 2 2 2
    :gutter: 2
@@ -50,20 +73,30 @@ A matched comparison belongs here after the same prompt, environment, hardware, 
 
    .. grid-item::
 
-      **With BrainX skill**
+      **With BrainX Skill**
 
-      .. container:: pending-label
+      .. image:: ../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/with-skill/experiment.png
+         :alt: Voltage, calcium, and interspike intervals for the with-skill run. The intervals continue to grow during the pulse when AHP is intact.
 
-         Source captured · benchmark pending
-
-      The generated BrainX experiment and scientific result are available above. Add measured generation time, runtime, memory, verification outcome, and code-quality criteria here.
+      :download:`Python script <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/with-skill/experiment.py>` ·
+      :download:`Traces (.npz) <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/with-skill/traces.npz>`
 
    .. grid-item::
 
-      **Without BrainX skill**
+      **Without BrainX Skill**
 
-      .. container:: pending-label
+      .. image:: ../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/without-skill/experiment.png
+         :alt: Voltage, calcium, outward AHP current, and firing rate for the without-skill run. The firing rate approaches a plateau after the initial decline.
 
-         Matched run not collected
+      :download:`Python script <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/without-skill/experiment.py>` ·
+      :download:`Traces (.npz) <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/without-skill/traces.npz>`
 
-      Add the baseline code and evidence only after running the identical prompt and protocol. Do not infer missing speed or accuracy values.
+.. dropdown:: Benchmark details
+
+   One implementation per setting used the same prompt, CPU, and BrainX packages. The implementations chose different model parameters, solvers, and pulse durations. Interval growth compares the first and last quarters of the intervals in each window. The checks use the full pulses (500 ms with Skill, 700 ms without Skill).
+
+   Generation took 398.22 s with Skill and 325.00 s without Skill. Across three fresh runs per script, median wall times were 7.36 and 6.43 s, and median peak working sets were 457.0 and 427.8 MiB, respectively.
+
+   :download:`Measurements (.json) <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/benchmark.json>` ·
+   :download:`Shared instructions <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/shared-instructions.md>` ·
+   :download:`Verification script <../../brainx-display-cases/creative-experiment-verification/01-spike-frequency-adaptation/matched-benchmark-2026-12-15/verify.py>`
