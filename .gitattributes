@@ -1,1 +1,6 @@
 brainx-display-cases/**/run*/**/*.csv whitespace=cr-at-eol
+
+# Keep published evaluation attachment hashes stable across platforms.
+docs/evaluations/**/*.json text eol=lf
+docs/evaluations/**/*.md text eol=lf
+docs/evaluations/**/common-instructions.txt -text whitespace=cr-at-eol
