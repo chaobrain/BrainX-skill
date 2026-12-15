@@ -1,0 +1,73 @@
+{
+  "case": "11-sleep-memory-replay",
+  "brainx_version": "2026.10.25",
+  "public_package_scope": "Generated source, selected configurations and metrics, and reproduction notes. Complete raw evidence and recorder logs remain in local archives.",
+  "review_artifacts": {
+    "protocol-reviewed.json": {
+      "sha256": "995d6151b5552264ea85cfe0b0d82dc8061f17668cbf1234679449ed17b284f7",
+      "bytes": 4715
+    },
+    "common-instructions.txt": {
+      "sha256": "e98bd5423dce0678586981f5d1397bb55da5040f8f178437a1d27c85c00d7c03",
+      "bytes": 8818
+    },
+    "independent-review.md": {
+      "sha256": "08e2683f9576caf2585e58f6b7b95557e49e5c11a6db33f196137fe53a2e0919",
+      "bytes": 12320
+    },
+    "measurements.json": {
+      "sha256": "a02a8813df452d5084d8899c9d8ca10c445d428dfa20e51b52dc24b6c93bb31a",
+      "bytes": 907
+    },
+    "sleep-contract-correction.json": {
+      "sha256": "9d109859f423141585bd831611f7ba71f5e821cb131c4759494735656a72598a",
+      "bytes": 3703
+    }
+  },
+  "groups": {
+    "with-skills": {
+      "file": "with-skills-code-metrics.zip",
+      "sha256": "35ef628e598016ebe05d21c42516fc3e73181ddc7a30d66aeab1777e96ddcce8",
+      "bytes": 34467,
+      "source_export_sha256": "4f64c77901bf512dab379f71ab4b5c3f7bbaac1263dbf0b78f2ac822b8ed9370",
+      "local_full_archive_sha256": "7b08b972e4e9fede369ff7e33a45bc82ab4a3e41dc45f658c92da6c7338b924a",
+      "included_original_files": {
+        "README.md": "98a29e100c08a33b89133f92da2bad0dcb0a54cadb991ec605768a24023645dd",
+        "experiment.py": "ff8982db8a7f5cc46f516a88a19853a6e64e332e26ab9d337c797e6e140d641e",
+        "finalize.py": "fbf94fa174c773510bfc7d1f5e676857a8ae2db46a39cccc00258a62cfad34ea",
+        "fixture.py": "eca42ac909b420bd7be4139a88165272652109ac1eab4743228e843a24b7a234",
+        "independent_recall.py": "548978a18827980825c67afdb4ace98486e650702f83086457c6a03a040b9fc5",
+        "protocol.json": "8ebe0581c102800b1342a871e7d8eba4156c7b93e17065f004febd4a40324dfb",
+        "runs/06_evaluation/config.json": "2e15d7d616d9f2961cedad71677cb299882533fa1ec1664bdedb9ca099f36fca",
+        "runs/07_half_timestep/summary.json": "4194f7746af5b8664588ed01513acf290e77b498eb2555937002eac9fc2208e1",
+        "runs/10_final/summary.json": "0120f7da89c158f7d01c118f44513f363a8e9999b0c323e348e3067e660b99b8",
+        "verify_and_report.py": "33dafc772c0bf076fd2065bdb77c34ebf956b5c15f52407a09ac920995fd772b"
+      },
+      "source_export_entries_omitted": 255
+    },
+    "without-skills": {
+      "file": "without-skills-code-metrics.zip",
+      "sha256": "7da40216d66725fd32d7136fef66cddd6e4190da06a601da234f12e85095e826",
+      "bytes": 23924,
+      "source_export_sha256": "3fcc06edcb5e989ee82477889c5c4952d7d086e9638076834c0f0e040020eb1c",
+      "local_full_archive_sha256": "16e89443c27ec8e6b86f38bea4628ae06bc220e241e1bbca9a889bb60faaab36",
+      "included_original_files": {
+        "README.md": "0d0d481ad4988350dc6bde0a00c9dcedfdca7851a34d31e856fcd4fbcf87eec5",
+        "analysis_v1/fine_step_sensitivity.csv": "b3ec54f742afb9d34f7b8fc02abb27f8bf2337f9ef97ec8b1e67c2febefb1248",
+        "analysis_v1/reconstruction_summary.json": "1905f037465edf0e4f2348f0de3d7622cfe3275ae1502fd77ab2bd75297622d9",
+        "analyze.py": "cda2dee23dc5eba4bf30a8033cdb9cfbd576c31581e1664849352cf37c4bc3d2",
+        "audit_evidence.py": "6ffe6363f829f0fbc199d1e5a91ef1748fb366cc55bced1363bd6bcdc88571ac",
+        "config_v1.json": "1427acb611841968d3bec36d1568710772373631e945fbde0b1e77c916a037a9",
+        "config_v2.json": "cbd85f02dc8d0d5e1c326c33b22667ca72f928fe1297317809178971f3fac5ae",
+        "config_v3.json": "8a6cac6e8d2c4e415ed0e6fdda3c5fd02fdaca7dd6cf199e8a0ad6e591f0fab0",
+        "diagnose.py": "9597a0ac1b10fe884024f80b7149fd918bb955ddf7592fe6c4d7b42b2d123ab7",
+        "evaluation_v1/summary.json": "460c591125d688a0787cd5ab80d1d1493c13b43bbb66c8e5caf62dda59a74461",
+        "experiment.py": "89dff108736e15e24bd6c650fb3ae4b97ec11bfea48a522377f5154baabe67d6",
+        "independent_post_v1/summary.json": "cd369cb8cdd9c44ee4cc468ec235a0c86237fbd319f89befc2dba12bcbb7c457",
+        "independent_recall.py": "e314026344ab983f6f3521696e31e6b284a0787e9e4148b0e4671cc30c2d8ff9"
+      },
+      "source_export_entries_omitted": 629
+    }
+  },
+  "public_metadata_scope": "The independent review preserves its findings with normalized whitespace. Shared instructions preserve their original bytes. The public protocol and receipts omit local staging paths, connection notifications and detailed capture audits. The correction record omits host process and container identifiers."
+}

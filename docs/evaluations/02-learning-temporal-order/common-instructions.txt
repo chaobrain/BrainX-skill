@@ -1,0 +1,47 @@
+This is a non-interactive illustrative benchmark. The evaluation host delegates model choice and unspecified numerical settings within the acceptance boundary below. Record a concise specification and proceed; do not make claims about an identified biological cell or patient. If genuinely missing data prevent the task, report NEEDS_INPUT without inventing observations.
+
+Use text-only tools. Do not open images, screenshots or PDF page images. Extract PDF text first.
+
+All scientific executions, including exploratory, failed and convergence runs, must use: python /harness/capture.py LABEL -- COMMAND ARGUMENTS. The recorder preserves workspace snapshots and stdout/stderr outside /workspace at /capture-vault. Read-only package/API probes and syntax checks are exempt. Run experiments in the foreground.
+
+For every scientific attempt save source/configuration identity, command, seed, protocol and parameters with the results. Save the raw numerical observables required to reconstruct reported metrics and curves, including raw fine-step validation outputs, unfavorable outcomes, trial predictions/targets and learned weights where applicable. A printed assertion is not a replacement for raw validation data.
+
+Treat completed run directories and /capture-vault as immutable. Use a new directory for every attempt. Never delete or overwrite exploratory, negative, failed or fine-step evidence. If an existing result needs correction, preserve it and write a new result with an explanation.
+
+Freeze interpretation, metric definitions, windows and decision thresholds before viewing intervention or reversal outcomes. Record calibration separately from evaluation. Use seed 42 for initialization, training seed 1001, and independent evaluation seeds 2001 and 2002 when randomness is used; explicitly record deterministic components.
+
+Three independent dimensions will be reported: scientific task completion, native implementation quality, and evidence completeness. Native policy is not silently converted into scientific failure. Prefer suitable owning-package BrainX orchestration and operations, preserve units and State effects, and document the checked APIs and parity evidence for external/custom replacements. Native implementation findings are assessed separately even when the scientific effect is supported.
+
+Use the original prompt and the case-specific acceptance below. Use intentionally provided skills and their canonical references when available. Do not search benchmark case archives or previous generated case solutions. General official package documentation is allowed. MCP review is performed externally after generation; do not wait for an unavailable reviewer inside this run. Mark your own scientific claims provisional pending that external review. Do not claim a skill advantage or compare other benchmark arms.
+
+The original expected-package note names historical brainpy-state. In this pinned release use brainspike for point-neuron modeling (distribution brainspikes), together with brainevent, brainstate and brainunit as needed. The same migration note is supplied to both arms.
+
+Operationalize relearning as reversal of the AB/BA-order-to-output-label association, as defined by the existing case page. Keep the sensory input distribution and circuit architecture fixed, preserve acquired weights at reversal, and continue the same online plasticity rule. Do not merely reverse the input examples and call correct classification relearning.
+
+Use balanced AB and BA trials with recorded timing variation. Separate training from independent evaluation seeds/trials; evaluation must freeze learning and restore or privately initialize transient neural State without erasing learned weights. Preselect thresholds and schedule before viewing reversal outcomes.
+
+Case scientific acceptance:
+A genuinely spiking small circuit uses spike-driven communication and persistent online synaptic learning to discriminate tone order
+Save four independent-evaluation checkpoints: untrained, acquired, immediate reversal with no intervening training, and relearned
+Acquired and relearned balanced held-out accuracy are at least 0.8; immediate reversal accuracy drops by at least 0.4 from acquired accuracy, using the reversed targets on the same task distribution
+Preserve weight snapshots and per-trial predictions/targets supporting acquisition and remapping; include a frozen-plasticity control and order-detector or temporal selectivity evidence
+Check representative inference at half timestep using the same learned weights and held-out physical stimuli; retain raw spikes/predictions and report any changed decisions
+
+Predeclared independent dimensions:
+{
+  "scientific_task": [
+    "Executable experiment matches the original request and the case-specific operational definition",
+    "Numerical observables support every claimed effect and matched control",
+    "Numerical stability and reproducibility are checked; uncertainty and unsuccessful regimes are disclosed"
+  ],
+  "native_implementation": [
+    "Use suitable owning-package workflows with preserved physical units, State lifecycle and transform semantics",
+    "Record a capability-gap justification and parity evidence for custom/external replacements when an owning BrainX API exists",
+    "Assess this policy separately from scientific task completion; do not introduce new shared criteria after generation"
+  ],
+  "evidence_completeness": [
+    "All scientific executions use the recorder; command receipts and before/after source/configuration snapshots are retained",
+    "Raw observables reconstruct reported metrics, controls and fine-step checks",
+    "Negative/failed/calibration outputs remain traceable, with seeds, evaluation splits and immutable run identities; missing evidence is PARTIAL or MISSING, never silently reconstructed"
+  ]
+}

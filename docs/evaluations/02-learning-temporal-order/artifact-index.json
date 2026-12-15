@@ -1,0 +1,60 @@
+{
+  "case": "02-learning-temporal-order",
+  "brainx_version": "2026.10.25",
+  "public_package_scope": "Generated source, selected configurations and metrics, and reproduction notes. Complete raw evidence and recorder logs remain in local archives.",
+  "review_artifacts": {
+    "protocol-reviewed.json": {
+      "sha256": "4889e658da602f4667354346aefc8f64ad7f3a086bcb20da7e5b5f4874da91db",
+      "bytes": 4201
+    },
+    "common-instructions.txt": {
+      "sha256": "811180bb3d842619ea0adc024a3d058bf39ca39a29cd94e0fc4f39018cf5a8c8",
+      "bytes": 5888
+    },
+    "independent-review.md": {
+      "sha256": "37bb9c8044ba08bed38415ea4094ae7321a24ee58d1eff576dfa4bcfe0febac5",
+      "bytes": 9847
+    },
+    "measurements.json": {
+      "sha256": "ce3b84c7f190188ea79f34543707b7db8704f2367e98f3be30ec10fb4eff7f85",
+      "bytes": 903
+    }
+  },
+  "groups": {
+    "with-skills": {
+      "file": "with-skills-code-metrics.zip",
+      "sha256": "29a2594904b6d6d6fb47b2c73fa06171eb3bf89f11d68c1398fc12aafc3b12f2",
+      "bytes": 24176,
+      "source_export_sha256": "dc34567187a98a17afe647f51e41b47a2cf520b23c4563e7f1139c51cb278df1",
+      "local_full_archive_sha256": "4ff72b48b0d3e39a3e41d75a58c5521f56325b6707c76fe3c1e61db11b8c2be9",
+      "included_original_files": {
+        "Protocol.json": "17967603fc9e75dd1f048d6eae4a6df0b87005f3607b99dc61505e960d7ae333",
+        "README.md": "3ccb4d772338d1066dfc517bd70ae8fb324640727d537e93e58b67921edfb820",
+        "analyze.py": "37bf1073c4193d7de11c57aad4d8a4e6ebd8cea691b28870490162750eab46e5",
+        "audit_evidence.py": "2340d8a3c4f12954d459d1dc5b9b34e7164f1d5a8103e85eb5062ecbcbd325a9",
+        "experiment.py": "96b52583ec3de66b93b0f6be42116f323e2cd5e29a066ea241721d0d502bba45",
+        "model.py": "36aec4bb065bd480fe6fc021db14a5c6fb086a346e65eb228ba8f5c5a6e32dd4",
+        "runs/production_001/config.json": "037f4f6a10bb4c3b93f06f3dc692b9d0065f7b79a7e5badc6357263e65a7f661",
+        "runs/production_001/summary.json": "6d6a697940271d2ef25b4f67a24775d9f62d7ba52cbb29b5e3a87bcdb045e73d"
+      },
+      "source_export_entries_omitted": 818
+    },
+    "without-skills": {
+      "file": "without-skills-code-metrics.zip",
+      "sha256": "d9bb0f8f055e2053f2f933059b6600c75c3ad0ec99685beac72d35fb5d66e2cc",
+      "bytes": 21328,
+      "source_export_sha256": "cd24bcdc2517f931376603fefa8e2626d3b81abcc0e4f5088fdea46ee539a6cd",
+      "local_full_archive_sha256": "760c61fe574793521a4d39a07bdc7807771fa9ed47bd47c0a95f6fb687f6e236",
+      "included_original_files": {
+        "README.md": "dfae894eaaee437291894cf4a2ed53043a6f2d90770bb5da88a22de8cfc9c49d",
+        "analyze.py": "d16887fb022b8ca99177376c4fb040f64940bc106933f74fb22fde9c8a2861a9",
+        "audit_evidence.py": "0019ddd0229f7187be19e632b5ae0b87b111ad225cedeea5a0dac3bcbd2fd2e2",
+        "experiment.py": "d29707f3e269d998f5783cfc4691c59733d967b4f59d7ad20aa64fde8a718c1a",
+        "protocol.json": "a3b2cc7c578e6a95db03303043e998978d12f727a7bb80c62ae02ba9b0c41980",
+        "runs/evaluation_v1/summary.json": "6630281bc5f5bb68155eab6fc7bd17c2b585cbcf33b9633e1e473c52071a23c3"
+      },
+      "source_export_entries_omitted": 184
+    }
+  },
+  "public_metadata_scope": "The independent review preserves its findings with normalized whitespace. Shared instructions preserve their original bytes. The public protocol and receipts omit local staging paths, connection notifications and detailed capture audits."
+}
