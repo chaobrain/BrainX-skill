@@ -13,13 +13,6 @@ Prompt
 Agent decision path
 -------------------
 
-.. note::
-
-   The decision path and downloadable source below preserve the historical
-   BrainPy-State showcase. For new point-neuron work in BrainX 2026.10.25,
-   use ``brainspike`` (distribution ``brainspikes``); reproduce the archived
-   source with its original environment rather than renaming imports.
-
 .. container:: agent-trace
 
    1. Classify the model as a point-neuron circuit with event-driven online learning.
@@ -44,22 +37,8 @@ Result
 
    The immediate failure after reversal establishes that the original mapping was learned; the later recovery shows plastic remapping in the same circuit.
 
-Paired evaluation: protocol v2
-------------------------------
-
-The protocol-v2 pair started on 1 December 2026 with ``codex/gpt-6.1-sol``,
-``xhigh``, Codex CLI 0.166.0 and one pinned BrainX image. Both agents received
-the original prompt and the same predeclared three-dimension contract. The
-shared version note maps the historical ``brainpy-state`` hint to BrainSpike.
-Only one group received the frozen skills; the without-skills group ran first.
-Each generation had four CPUs, 8 GiB memory and a 30-minute limit.
-
-Reversal means swapping the AB/BA-order-to-output-label association while
-preserving the architecture, sensory distribution and acquired weights.
-Both fresh six-neuron implementations use engineered temporal features and
-supervised persistent output-synapse learning. The historical showcase above
-is separate from this pair; neither new model learns temporal features from
-scratch or establishes acoustic/biological generalization.
+With-BrainX skill/Without skill comparison
+------------------------------------------
 
 .. grid:: 1 2 2 2
    :gutter: 2
@@ -69,75 +48,18 @@ scratch or establishes acoustic/biological generalization.
 
       **With BrainX skill**
 
-      **Scientific task: PASS. Native implementation: PASS.
-      Evidence completeness: COMPLETE.**
+      .. container:: pending-label
 
-      Held-out accuracy is **50% → 100% → 0% → 100%** across untrained,
-      acquired, immediate-reversal and relearned checkpoints, for both
-      evaluation seeds. Each seed/checkpoint has 128 balanced trials.
-      The fixed schedule uses 80 acquisition and 80 reversal trials.
+         Source captured · benchmark pending
 
-      Matched frozen weights prevent relearning. A representative half-step
-      check changes none of 128 decisions; matched spike times move by up
-      to 0.5 ms. The one-grid-step scheduling delay also halves.
-
-      **Agent wall time:** 987.688 s (16 min 27.688 s).
-
-      :download:`Selected source and metrics (ZIP)
-      <../evaluations/02-learning-temporal-order/with-skills-code-metrics.zip>`.
+      Measure training and evaluation separately while preserving sequential weight state, reversal timing, and independent evaluation state.
 
    .. grid-item::
 
       **Without BrainX skill**
 
-      **Scientific task: PASS. Native implementation: REFUSE.
-      Evidence completeness: COMPLETE.**
+      .. container:: pending-label
 
-      Accuracy follows the same **50% → 100% → 0% → 100%** sequence,
-      with 256 balanced trials per seed/checkpoint. Training uses 96
-      acquisition and 96 reversal trials. The frozen reversal branch stays
-      at 0%; a complete repeat reproduces all 450 numerical arrays.
+         Matched run not collected
 
-      Halving the timestep changes none of 2,048 checked decisions or output
-      counts. Matched spike times move by up to 0.25 ms; trajectories are
-      not identical.
-
-      **Agent wall time:** 614.948 s (10 min 14.948 s).
-
-      The native-policy refusal concerns direct NumPy physical-weight
-      initialization without the required checked BrainTools initializer
-      boundary justification. Its initial weights and subsequent learning
-      remain preserved and scientifically reconstructible.
-
-      :download:`Selected source and metrics (ZIP)
-      <../evaluations/02-learning-temporal-order/without-skills-code-metrics.zip>`.
-
-The independent reviewer decoded predictions directly from raw output spikes,
-recomputed balanced accuracy and timestep-level learning updates, and checked
-weight continuity, matched frozen controls and complete recorder coverage.
-Untrained 50% performance is the disclosed silent-output/tie baseline.
-Acquired and immediate-reversal spikes and weights match; only targets change.
-
-Scientific completion, implementation policy and evidence completeness remain
-separate dimensions. The half-step tests establish inference-decision
-stability; half-step learning was not tested. Different training lengths,
-decision windows, sample sizes and numerical settings prevent a simulation
-speed comparison. One pair on a previously refined development case supports
-no general skill-effect claim. Figure appearance was not visually reviewed.
-
-The public ZIPs contain generated source, selected configurations and
-metrics, and reproduction notes. The complete raw evidence and capture
-logs remain in local archives. The artifact index lists included files,
-omission counts, and SHA-256 values for the public and source archives.
-
-Evidence:
-:download:`reviewed protocol
-<../evaluations/02-learning-temporal-order/protocol-reviewed.json>`,
-:download:`shared instructions
-<../evaluations/02-learning-temporal-order/common-instructions.txt>`,
-:download:`independent three-dimension review
-<../evaluations/02-learning-temporal-order/independent-review.md>`,
-:download:`receipts and provider-reported usage
-<../evaluations/02-learning-temporal-order/measurements.json>`,
-:download:`artifact index and hashes
-<../evaluations/02-learning-temporal-order/artifact-index.json>`.
+      Require the same four accuracy checkpoints and weight-remapping evidence before comparing implementation or runtime.

@@ -66,7 +66,6 @@ myst_enable_extensions = ["dollarmath", "amsmath", "deflist", "colon_fence"]
 exclude_patterns = [
     "_build",
     "_static/**",
-    "evaluations/**",
     "Thumbs.db",
     ".DS_Store",
     "**.ipynb_checkpoints",
