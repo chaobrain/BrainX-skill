@@ -350,6 +350,14 @@ its manifest, provenance, and the exact result files needed for verification.
 Do not omit an unfavorable, failed, or excluded run when it affects the proposed
 scientific outcome.
 
+When the reviewer's read-only process cannot open local paths, use the calling
+host's existing project access to prepare the evidence before starting a fresh
+review. See the Codex reviewer README's **Prepare evidence by path** procedure.
+Use the original Step 5 request as the prompt and include the required review
+references and evidence files. Preserve the generated prompt and verify the
+returned packet digest before recording the review. If the calling host cannot
+read the required inputs or supply a complete evidence summary, use `BLOCKED`.
+
 Do not start an iteration review with `mcp__codex__codex-reply`; only a fresh
 `codex` call receives the injected system prompt. If the configured MCP server is
 unavailable, take the `BLOCKED` transition below.

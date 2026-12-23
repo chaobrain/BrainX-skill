@@ -93,6 +93,27 @@ error. Review constraints always override legacy instruction/permission options.
 
 Edit `system-prompt.md` to change the reviewer contract. Edit `skills.json` to change the BrainX skills exposed to fresh reviewer sessions.
 
+### Prepare evidence by path
+
+If the reviewer process cannot open local artifacts, the calling host can read
+its explicitly authorized evidence files and attach their exact UTF-8 contents.
+Use an already authorized project root. Create a JSON request with `prompt` set
+to the Step 5 review request and `files` listing the project-relative artifact
+paths to attach. Include the applicable skill guidance as project evidence when
+the reviewer cannot open its installed references. Include an audited text
+summary and digest manifest for binary outputs and large raw files.
+
+```text
+node <reviewer-runtime>/mcp-servers/codex/evidence.mjs <project-root> <review-request.json>
+```
+
+`evidence.mjs` emits a prompt with each file path, its SHA-256, and a SHA-256 for
+the complete packet. It accepts up to 24 UTF-8 files with a combined limit of
+192 KiB. Pass its stdout to the existing MCP `codex` tool as `prompt`. To compare
+a native Codex CLI invocation, use the same stdout, model and reviewer contract
+with `read-only` and approval `never`. The calling host retains its existing
+access and the reviewer needs no command tool to inspect these attachments.
+
 ## Verify
 
 ```bash
