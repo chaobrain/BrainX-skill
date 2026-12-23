@@ -1,6 +1,6 @@
 ---
 name: brainx-review
-description: Prepare and assess independent BrainX review materials when a frozen research policy requires design, evidence, comparison, or conclusion review.
+description: Freeze, request, resume, and assess independent BrainX review for a specific design, run, comparison, or conclusion under the active evidence and access requirements.
 ---
 
 ## Freeze the review subject
@@ -8,6 +8,12 @@ description: Prepare and assess independent BrainX review materials when a froze
 Give the reviewer the exact subject, evidence and policy references and the permitted scope. For a pre-run review, supply the design and applicable existing evidence.
 
 Record the actual reviewer identity, separation from the author, access restrictions and review receipt. Use the frozen policy to check independence. A different role name or session alone supplies no independent identity evidence.
+
+## Request or resume a read-only review
+
+Open [the Codex review workflow](references/codex-review.md) for a modeling evidence review. Use the exact frozen scope and evidence, start one logical review per subject, and retain the original report, thread, evidence digest and transport receipt. Resume a recorded review explicitly using its existing identity. Reuse stable IDs across retries and restarts.
+
+Before asking for a new review, inspect the saved review and execution state. For historical projects, preserve earlier reports, approvals, run IDs, paths and any recorded review ID. A pending or uncertain submission needs reconciliation before new work is authorized.
 
 | Outcome | Action |
 |---|---|

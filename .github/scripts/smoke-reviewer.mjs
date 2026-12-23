@@ -50,7 +50,7 @@ async function connect() {
     await client.connect(transport, { timeout: 50_000 });
     assert.equal(client.getServerVersion()?.name, 'brainx-codex-reviewer');
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(({ name }) => name), ['codex', 'codex-reply', 'step5-review', 'step5-reply']);
+    assert.deepEqual(tools.map(({ name }) => name), ['codex', 'codex-reply', 'step5-review', 'review-run', 'step5-reply', 'review-reply']);
     await client.ping();
     return client;
   } catch (error) {

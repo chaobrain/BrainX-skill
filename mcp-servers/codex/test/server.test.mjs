@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import cliInvocation from '../cli-invocation.cjs';
 
@@ -77,7 +80,7 @@ function assertContract(options) {
 test('advertises legacy tool names over MCP after initializing App Server', async (t) => {
   const session = new Session(t); await session.initialize();
   const result = await session.call('tools/list');
-  assert.deepEqual(result.tools.map((tool) => tool.name), ['codex', 'codex-reply', 'step5-review', 'step5-reply']);
+  assert.deepEqual(result.tools.map((tool) => tool.name), ['codex', 'codex-reply', 'step5-review', 'review-run', 'step5-reply', 'review-reply']);
   assert.deepEqual(result.tools[1].inputSchema.required, ['threadId', 'prompt']);
 });
 
@@ -162,6 +165,23 @@ test('rejects invalid input, unknown tools, and requests before initialization',
   assert.equal((await session.review({ prompt: '' })).isError, true);
   assert.equal((await session.review({ prompt: 'x', profile: 'unsafe' })).isError, true);
   assert.equal((await session.request('tools/call', { name: 'unknown', arguments: {} }).promise).error.code, -32602);
+});
+
+test('the brainx-review names share the existing Step 5 ledger and thread', async t => {
+  const state = await mkdtemp(join(tmpdir(), 'brainx-review-alias-'));
+  t.after(() => rm(state, { recursive: true, force: true }));
+  const session = new Session(t, { BRAINX_STEP5_STATE_DIR: state });
+  await session.initialize();
+  const required = Object.fromEntries(['specification', 'study', 'implementation', 'tests', 'run', 'assessment']
+    .map(role => [role, ['frozen.md']]));
+  const args = { reviewId: 'old-review', prompt: 'Review this fixture.', coverage: 'none', required };
+  const initial = (await session.review(args, 'step5-review')).structuredContent;
+  assert.equal(initial.route, 'legacy-mcp');
+  assert.deepEqual((await session.review(args, 'review-run')).structuredContent, { ...initial, reused: true });
+  const followup = { reviewId: args.reviewId, followupId: 'same-turn', prompt: 'Resume the historical review.' };
+  const resumed = (await session.review(followup, 'review-reply')).structuredContent;
+  assert.equal(resumed.threadId, initial.threadId);
+  assert.deepEqual((await session.review(followup, 'step5-reply')).structuredContent, { ...resumed, reused: true });
 });
 
 test('resolves Windows npm shims without a shell and preserves argument boundaries', () => {

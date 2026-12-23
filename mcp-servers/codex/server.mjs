@@ -103,9 +103,13 @@ const tools = [
     inputSchema: { type: 'object', required: ['reviewId', 'followupId', 'prompt'], additionalProperties: false,
       properties: { reviewId: { type: 'string' }, followupId: { type: 'string' }, prompt: { type: 'string' } } },
   },
-].map((tool) => ({ ...tool, outputSchema: {
+].flatMap(tool => tool.name.startsWith('step5-') ? [tool, {
+  ...tool,
+  name: tool.name === 'step5-review' ? 'review-run' : 'review-reply',
+  description: tool.description.replace('Default Step 5. ', '').replace('saved Step 5 review', 'saved BrainX review'),
+}] : [tool]).map((tool) => ({ ...tool, outputSchema: {
   type: 'object', properties: { threadId: { type: 'string' }, content: { type: 'string' },
-    ...(tool.name.startsWith('step5-') && { route: { enum: ['native-cli', 'legacy-mcp'] }, reused: { type: 'boolean' },
+    ...(!tool.name.startsWith('codex') && { route: { enum: ['native-cli', 'legacy-mcp'] }, reused: { type: 'boolean' },
       packetSha256: { type: 'string' }, fallbackReason: { type: 'string' }, model: { type: 'string' } }),
   },
   required: ['threadId', 'content'],
@@ -189,7 +193,7 @@ export function serve(client = new AppServerClient()) {
         protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(params?.protocolVersion)
           ? params.protocolVersion : '2024-11-05',
         capabilities: { tools: {} }, serverInfo: { name: 'brainx-codex-reviewer', version: '2.0.0' },
-        instructions: 'For a fresh BrainX modeling Step 5 iteration, use step5-review and keep its stable reviewId. Complete declared evidence uses native Codex CLI. Use step5-reply for explicit follow-up on that same review. The codex and codex-reply tools remain available for legacy callers.',
+        instructions: 'For a fresh BrainX evidence review, use review-run with a stable reviewId. The brainx-review skill owns the review workflow. Complete declared evidence uses native Codex CLI. Use review-reply for an explicit follow-up. The former Step 5 names and direct Codex MCP tools remain available for historical callers.',
       };
     }
     if (method === 'ping') return {};
@@ -200,8 +204,9 @@ export function serve(client = new AppServerClient()) {
         throw Object.assign(new Error('Unknown reviewer tool'), { code: -32602 });
       }
       try {
-        if (params.name.startsWith('step5-')) {
-          const result = await step5(params.name, params.arguments, signal);
+        if (!params.name.startsWith('codex')) {
+          const dispatchName = { 'review-run': 'step5-review', 'review-reply': 'step5-reply' }[params.name] ?? params.name;
+          const result = await step5(dispatchName, params.arguments, signal);
           return { content: [{ type: 'text', text: result.content }], structuredContent: result };
         }
         return await review(params.name, params.arguments, signal);
