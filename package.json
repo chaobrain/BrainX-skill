@@ -13,11 +13,17 @@
   },
   "files": [
     "adapters/",
+    "agents/",
+    "contracts/research-v1/",
     "installation/",
     "mcp-servers/codex/",
     "mcp-servers/fulltext-resolver/",
     "skills/package-skills/",
     "skills/brainx-modeling-loop/",
+    "skills/brainx-research/",
+    "skills/brainx-goto/",
+    "skills/brainx-evaluate/",
+    "skills/brainx-review/",
     "skills/brainx-visualization/",
     "skills/brainx-acceleration/",
     "skills/brainx-install/",
@@ -25,7 +31,8 @@
     "skills/bio-neuro-lit/",
     "manifest.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/__pycache__/**"
   ],
   "engines": {
     "node": ">=18"
@@ -34,7 +41,9 @@
     "@modelcontextprotocol/sdk": "^1.30.0",
     "enquirer": "^2.4.1",
     "linkedom": "^0.18.13",
+    "smol-toml": "^1.9.1",
     "turndown": "^7.2.4",
+    "yaml": "^2.9.1",
     "zod": "^4.5.4"
   },
   "repository": {

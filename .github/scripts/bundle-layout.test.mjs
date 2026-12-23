@@ -18,7 +18,9 @@ const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
 test('validates the repository with grouped package skills', async () => {
   const result = await validateBundle(repositoryRoot);
 
-  assert.equal(result.skills.length, 13);
+  for (const name of ['brainx-research', 'brainx-evaluate', 'brainx-review']) {
+    assert.ok(result.skills.some((skill) => skill.name === name));
+  }
   assert.ok(result.skills.some((skill) => skill.name === 'brainspike'));
   assert.ok(!result.skills.some((skill) => skill.name === 'brainpy-state'));
   assert.match(

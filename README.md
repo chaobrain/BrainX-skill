@@ -54,6 +54,17 @@ cd /actual/path/to/project
 npx skills add chaobrain/BrainX-skill --agent codex
 ```
 
+## Project research roles
+
+Run the role commands from the project root. Replace `codex` with `claude` for Claude Code.
+
+```bash
+npx brainx-skill roles install codex
+npx brainx-skill roles remove codex
+```
+
+The CLI reports installed, unchanged, removed, and preserved files. It keeps existing project files with the same filename or declared role name and preserves local edits during removal. To refresh an existing BrainX-managed role, remove it and install it again. Keep the ownership receipt `.brainx-roles.json` local to the project checkout. Use `roles export` to emit the native definitions as JSON.
+
 ## Update
 
 For installations made with `npx brainx-skill install`, run:

@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { DEFAULT_ADAPTERS, runInstaller } = require('./installer');
 const { runLiteratureMcp } = require('./literature-mcp');
+const { manageRoles, renderRoles } = require('./roles');
 const {
   InstallCancelledError,
   NonInteractiveInstallError,
@@ -15,7 +16,8 @@ const USAGE = `Usage:
   npx brainx-skill install
   npx brainx-skill update
   npx brainx-skill mcp install
-  npx brainx-skill mcp remove`;
+  npx brainx-skill mcp remove
+  npx brainx-skill roles <export|install|remove> <codex|claude>`;
 
 function parseCommand(args) {
   if (args.length === 1 && (args[0] === 'install' || args[0] === 'update')) {
@@ -24,6 +26,10 @@ function parseCommand(args) {
   if (args.length === 2 && args[0] === 'mcp'
       && (args[1] === 'install' || args[1] === 'remove')) {
     return `mcp:${args[1]}`;
+  }
+  if (args.length === 3 && args[0] === 'roles' && ['export', 'install', 'remove'].includes(args[1])
+      && (args[2] === 'codex' || args[2] === 'claude')) {
+    return `roles:${args[1]}:${args[2]}`;
   }
   return null;
 }
@@ -38,6 +44,14 @@ async function runCli(args, options = {}) {
   if (command.startsWith('mcp:')) {
     const mcpInstaller = options.mcpInstaller || runLiteratureMcp;
     return mcpInstaller(command.slice(4), options);
+  }
+  if (command.startsWith('roles:')) {
+    const [, action, provider] = command.split(':');
+    const roles = action === 'export'
+      ? await renderRoles(provider)
+      : await manageRoles(action, provider, options.cwd);
+    (options.stdout || process.stdout).write(JSON.stringify(roles, null, 2) + '\n');
+    return 0;
   }
 
   const installer = options.installer || runInstaller;

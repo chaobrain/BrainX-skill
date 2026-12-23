@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainX attested linear decay qualification report v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "conclusion_ref",
+    "status",
+    "evaluation",
+    "criterion",
+    "execution",
+    "check_method",
+    "reviews",
+    "review_refs",
+    "verified_facts",
+    "missing",
+    "limitations"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "conclusion_ref": {
+      "type": "string"
+    },
+    "protocol_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "spec_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "assessment_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "run_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "status": {
+      "enum": [
+        "UNVERIFIED",
+        "FIXTURE_VERIFIED",
+        "QUALIFIED"
+      ]
+    },
+    "evaluation": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "UNKNOWN"
+      ]
+    },
+    "criterion": {
+      "enum": [
+        "MET",
+        "NOT_MET",
+        "INCONCLUSIVE"
+      ]
+    },
+    "execution": {
+      "enum": [
+        "ATTESTED_SUCCEEDED",
+        "UNKNOWN"
+      ]
+    },
+    "method": {
+      "const": "analytic-linear-voltage-decay/v1"
+    },
+    "check_method": {
+      "const": "brainx-formal-linear-decay/v1"
+    },
+    "reviews": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pre",
+        "post"
+      ],
+      "properties": {
+        "pre": {
+          "$ref": "#/$defs/verdict"
+        },
+        "post": {
+          "$ref": "#/$defs/verdict"
+        }
+      }
+    },
+    "review_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pre",
+        "post"
+      ],
+      "properties": {
+        "pre": {
+          "type": "string"
+        },
+        "post": {
+          "type": "string"
+        }
+      }
+    },
+    "trust_environment": {
+      "enum": [
+        "fixture",
+        "deployment"
+      ]
+    },
+    "trust_policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "verified_facts": {
+      "$ref": "#/$defs/messages"
+    },
+    "missing": {
+      "$ref": "#/$defs/messages"
+    },
+    "limitations": {
+      "$ref": "#/$defs/messages"
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}@[a-f0-9]{64}$"
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "REFUSE",
+        "BLOCKED",
+        "UNKNOWN"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "QUALIFIED",
+              "FIXTURE_VERIFIED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "trust_environment",
+          "trust_policy_sha256",
+          "spec_ref",
+          "assessment_ref",
+          "run_ref",
+          "protocol_ref",
+          "method"
+        ],
+        "properties": {
+          "missing": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "execution": {
+            "const": "ATTESTED_SUCCEEDED"
+          },
+          "conclusion_ref": {
+            "$ref": "#/$defs/ref"
+          },
+          "reviews": {
+            "type": "object",
+            "properties": {
+              "pre": {
+                "const": "PASS"
+              },
+              "post": {
+                "const": "PASS"
+              }
+            }
+          },
+          "review_refs": {
+            "type": "object",
+            "properties": {
+              "pre": {
+                "$ref": "#/$defs/ref"
+              },
+              "post": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          },
+          "trust_environment": {
+            "enum": [
+              "fixture",
+              "deployment"
+            ]
+          },
+          "trust_policy_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "spec_ref": {
+            "$ref": "#/$defs/ref"
+          },
+          "assessment_ref": {
+            "$ref": "#/$defs/ref"
+          },
+          "run_ref": {
+            "$ref": "#/$defs/ref"
+          },
+          "protocol_ref": {
+            "$ref": "#/$defs/ref"
+          },
+          "method": {
+            "const": "analytic-linear-voltage-decay/v1"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "evaluation": {
+                "const": "PASS"
+              },
+              "criterion": {
+                "const": "MET"
+              }
+            }
+          },
+          {
+            "properties": {
+              "evaluation": {
+                "const": "FAIL"
+              },
+              "criterion": {
+                "const": "NOT_MET"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "QUALIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "trust_environment": {
+            "const": "deployment"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FIXTURE_VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "trust_environment": {
+            "const": "fixture"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "UNVERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "missing": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

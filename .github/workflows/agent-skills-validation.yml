@@ -13,8 +13,12 @@ on:
       - ".github/scripts/test_point_neuron_routing.py"
       - ".github/scripts/test_native_api_boundaries.py"
       - ".github/scripts/test_audit_links.py"
+      - ".github/scripts/test_local_research.py"
+      - ".github/scripts/test_decay_batch.py"
+      - ".github/scripts/test_formal_research.py"
       - ".github/workflows/agent-skills-validation.yml"
       - "manifest.json"
+      - "contracts/research-v1/**"
       - ".github/scripts/*.mjs"
       - "adapters/**"
       - "installation/**"
@@ -33,8 +37,12 @@ on:
       - ".github/scripts/test_point_neuron_routing.py"
       - ".github/scripts/test_native_api_boundaries.py"
       - ".github/scripts/test_audit_links.py"
+      - ".github/scripts/test_local_research.py"
+      - ".github/scripts/test_decay_batch.py"
+      - ".github/scripts/test_formal_research.py"
       - ".github/workflows/agent-skills-validation.yml"
       - "manifest.json"
+      - "contracts/research-v1/**"
       - ".github/scripts/*.mjs"
       - "adapters/**"
       - "installation/**"
@@ -86,6 +94,14 @@ jobs:
 
       - name: Test the documentation link auditor
         run: python .github/scripts/test_audit_links.py
+
+      - name: Test immutable research record integrity
+        run: |
+          python -B .github/scripts/test_local_research.py
+          python -B .github/scripts/test_decay_batch.py
+
+      - name: Test attested review records and qualification
+        run: python -B .github/scripts/test_formal_research.py
 
       - name: Check point-neuron skill routing
         run: python .github/scripts/test_point_neuron_routing.py -v

@@ -24,6 +24,10 @@ Use skill-root-relative paths inside published Markdown. For a cross-skill route
 ```text
 skills/
 ├── brainx-modeling-loop/
+├── brainx-research/
+├── brainx-goto/
+├── brainx-evaluate/
+├── brainx-review/
 ├── brainx-general-guard/
 ├── bio-neuro-lit/
 ├── package-skills/
@@ -41,6 +45,32 @@ skills/
 
 
 ## 2. Skill Layer Design
+
+### File-first research
+
+Use `brainx-research` to freeze and query the protocol and specific evidence records, `brainx-evaluate` for method-specific numerical checks, and `brainx-review` to prepare frozen review materials. The local CPU decay demonstration joins these records independently of Studio. The existing modeling workflow remains available while the replacement and its evidence paths are validated.
+
+The Coordinator uses [GoTo](skills/brainx-goto/SKILL.md) to select bounded work using those existing methods and scientific algorithms. Record actual follow-up against the original choice, expected evidence, and frozen research references.
+
+The migration baseline is `702d150ba570dd5220bd6b687ccb6e1f70b73574`. Use the [joint specification](contracts/research-v1/common.md) for the replacement and the [CPU fixture](skills/brainx-research/references/local-decay.md) to check the first executable path.
+
+### Native role definitions
+
+The `agents/` sources define Coordinator, five scientific specialists, and Reviewer. Use `brainx roles export codex` or `brainx roles export claude` to produce a JSON mapping from filenames to native configuration text. The local checkout uses `node installation/bin/brainx.js roles export <codex|claude>`.
+
+Run `brainx roles install <codex|claude>` from the project root to place the definitions in the native agents directory. Use `brainx roles remove <codex|claude>` to remove receipt-owned files that still match the installed file identity and content. Existing project roles and local edits are preserved. The installer reports the files it preserves.
+
+The eight existing responsibilities map to five specialists. Mechanism takes Mechanism and Scale, Modeling takes Dynamics and Connectivity, Simulation takes Simulation, Adaptation takes Adaptation, and Analysis takes Observation and Validation. Use Coordinator for the root instructions and use the applicable specialist through the provider's native tool. Independent review requires separate identity and isolation evidence under the frozen policy. [Codex role configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Claude Code role configuration](https://code.claude.com/docs/en/sub-agents)
+
+### Migration baseline
+
+| Current path | Migration evidence to retain |
+| --- | --- |
+| `brainx-modeling-loop`, steps 0–1 | User scope, consequential clarifications, locked specification, optional literature gate, and the actual source pages consulted. Read existing `brainmodeling-memory.md` and `NeuroSpecification.md` when handling historical work. |
+| Steps 2–4 | Runnable model, acceleration and scientific equivalence, exact configuration, data and environment, actual execution status, raw output, and logs. Reuse local BrainX APIs and domain scripts. |
+| Steps 5–6 and resume | Frozen reviewed subject and findings, scoped repair and rerun, review outcomes and limits, plots and explanation, existing checkpoint/artifact relationships. Review independence needs evidence beyond the legacy Codex MCP thread. |
+| `installation/lib/{installer,bundle,receipt,adapter-transaction}.js` and `adapters/` | Existing package name `brainx-skill`, `brainx` binary, manifest discovery, per-provider Skill roots and receipt-owned updates. Role configuration ownership and native discovery require direct provider tests before rollout. |
+| `mcp-servers/codex/server.mjs` | Legacy reviewer uses Codex App Server for fresh and resumed review threads. Keep the legacy installation path until native replacement meets equivalent review and history requirements. |
 
 ### bio-neuro-lit
 
