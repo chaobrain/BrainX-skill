@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -64,4 +64,30 @@ test('incomplete evidence falls back before dispatch, bad evidence and uncertain
   await assert.rejects(review('step5-review', pending, signal), /already reserved/);
   assert.equal(native, 1);
   assert.equal(legacy, 1);
+});
+
+test('a restarted service reconciles the original terminal event without dispatching a replacement review', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'brainx-review-restore-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const rollout = join(root, input.reviewId, 'codex', 'sessions', 'rollout-' + threadId + '.jsonl');
+  const line = (type, payload) => JSON.stringify({ type, payload }) + '\n';
+  const content = `- **OUTCOME:** \`PASS\`\n${digest(evidence)}`;
+  const options = { root, contract: 'Review.', instructions: 'Guidance.',
+    legacy() { throw Error('Unexpected fallback.'); },
+    async native(_dir, _prompt, _args, _signal, onThread) {
+      await onThread(threadId);
+      await mkdir(join(root, input.reviewId, 'codex', 'sessions'));
+      await writeFile(rollout, line('session_meta', { id: threadId }) + line('event_msg', { type: 'task_started', turn_id: 'original' }));
+      throw Error('Transport ended before a receipt.');
+    },
+  };
+  await assert.rejects(step5Reviewer(options)('step5-review', input, signal), /ended before a receipt/);
+  const recovered = step5Reviewer({ ...options, native() { throw Error('Unexpected resubmission.'); } });
+  await assert.rejects(recovered('step5-review', input, signal), /already reserved/);
+  await appendFile(rollout, line('response_item', { type: 'message', role: 'assistant', status: 'completed',
+    phase: 'final_answer', content: [{ type: 'output_text', text: content }] })
+    + line('event_msg', { type: 'task_complete', turn_id: 'original', last_agent_message: content }));
+  assert.deepEqual(await recovered('step5-review', input, signal), {
+    threadId, content, route: 'native-cli', packetSha256: digest(evidence), reused: true,
+  });
 });

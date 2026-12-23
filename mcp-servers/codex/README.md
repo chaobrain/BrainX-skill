@@ -78,12 +78,12 @@ run through Node without a shell. Custom wrappers should expose an executable.
 
 ## Use
 
-Start Step 5 with `mcp__codex__step5-review`. Its returned `content` is the reviewer
+Start an independent evidence review with `mcp__codex__review-run`, as documented by `brainx-review`. Its returned `content` is the reviewer
 response available to the calling agent in the same turn. The response is a
 complete Markdown document; the reviewer remains read-only and does not create
 the file. The calling modeling agent saves `content` verbatim as
 `reviews/iteration-<N>.md`, records that path and `structuredContent.threadId`, and
-uses `step5-reply` only for a follow-up that must continue the reviewer's context.
+uses `review-reply` only for a follow-up that must continue the reviewer's context.
 
 Use a stable, project-specific `reviewId` for the approved iteration and keep it
 in the iteration checkpoint. Supply `coverage`, `prompt`, and `required` paths
@@ -92,14 +92,14 @@ grouped under `specification`, `study`, `implementation`, `tests`, `run` and
 `evidence` as the exact JSON string from `evidence.mjs --packet`. Requesting the
 same `reviewId` and input returns the recorded result. The service reserves the
 ID on disk before starting. An interrupted or uncertain submission keeps that
-reservation so a retry cannot start a second review.
+reservation so a retry cannot start a second review. A retry can reconstruct the exact report from the original native thread when the bounded saved transcript has the corresponding terminal event, complete final answer and packet digest. Until then it stays pending and launches nothing.
 
 If a declared path is absent from the packet, the service selects legacy MCP
 before dispatch and reports `fallbackReason: "evidence-incomplete"`. Provide
-`cwd` and the ordinary Step 5 path-based `prompt` for this fallback. A packet
+`cwd` and the ordinary review path-based `prompt` for this fallback. A packet
 with a malformed digest is rejected. Native errors and refusals after dispatch
 never start an additional legacy review. Pass `reviewId`, a stable `followupId`
-and the follow-up `prompt` to `step5-reply`. Native launches are read-only with
+and the follow-up `prompt` to `review-reply`. Native launches are read-only with
 shell, web and other MCP tools disabled. They use an isolated Codex home to
 retain the thread. Step 5 records live under `~/.brainx/step5` unless the
 operator sets `BRAINX_STEP5_STATE_DIR`.
@@ -128,7 +128,7 @@ node <reviewer-runtime>/mcp-servers/codex/evidence.mjs <project-root> <review-re
 
 `evidence.mjs` emits a prompt with each file path, its SHA-256, and a SHA-256 for
 the complete packet. It accepts up to 24 UTF-8 files with a combined limit of
-192 KiB. With `--packet`, pass the exact output as `evidence` to `step5-review`.
+192 KiB. With `--packet`, pass the exact output as `evidence` to `review-run`.
 Without that flag the output is a prepared prompt for legacy calls and comparisons. To compare
 a native Codex CLI invocation, use the same stdout, model and reviewer contract
 with `read-only` and approval `never`. The calling host retains its existing

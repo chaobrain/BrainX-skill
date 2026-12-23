@@ -23,7 +23,7 @@ Changing only the regional exchange interval from `0.5` to `0.2` to `0.1 ms` pro
 
 Non-integer clock ratios, asynchronous interpolation, arbitrary multirate cellular integration, and other exchange kernels require their own implementation and scientific validation. Re-run refinement and matched controls under the intended exchange rule before interpreting results.
 
-Open `references/multiscale-composition.md` for the separately verified common-clock point/HH-cell/region graph. Open `brainx-modeling-loop` → `references/multiscale-coupling.md` for scientific units, observables, windows, and delay decisions.
+Open `references/multiscale-composition.md` for the separately verified common-clock point/HH-cell/region graph. Open `brainx-research` → `references/multiscale-coupling.md` for scientific units, observables, windows, and delay decisions.
 
 ## Sources
 

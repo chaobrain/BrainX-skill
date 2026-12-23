@@ -19,7 +19,7 @@
     "mcp-servers/codex/",
     "mcp-servers/fulltext-resolver/",
     "skills/package-skills/",
-    "skills/brainx-modeling-loop/",
+    "archive/brainx-modeling-loop/",
     "skills/brainx-research/",
     "skills/brainx-goto/",
     "skills/brainx-evaluate/",

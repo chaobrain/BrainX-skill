@@ -38,11 +38,11 @@ const exposedSkills = skillNames.map((name) => ({
 const reviewReferences = {
   training: resolve(
     repositoryRoot,
-    'skills/brainx-modeling-loop/references/training-workflow.md',
+    'skills/brainx-research/references/training-workflow.md',
   ),
   fitting: resolve(
     repositoryRoot,
-    'skills/brainx-modeling-loop/references/parameter-fitting-workflow.md',
+    'skills/brainx-research/references/parameter-fitting-workflow.md',
   ),
 };
 

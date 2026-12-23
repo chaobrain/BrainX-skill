@@ -18,7 +18,7 @@ Set `gain=0` and compare against separately driven components under the same see
 
 BrainCell `0.2.0` in the tested image imports BrainPy transitively. The application code uses public BrainCell/BrainSpike APIs, but this three-scale fixture does not establish a BrainPy-free runtime. Native point-neuron and training tests block BrainPy imports independently.
 
-Open `brainx-modeling-loop` → `references/multiscale-coupling.md` for exchange-window, resampling, multiple-clock, and scientific-delay decisions. The common-clock fixture does not validate arbitrary multirate coupling or insertion of custom components into the NEST Simulator.
+Open `brainx-research` → `references/multiscale-coupling.md` for exchange-window, resampling, multiple-clock, and scientific-delay decisions. The common-clock fixture does not validate arbitrary multirate coupling or insertion of custom components into the NEST Simulator.
 
 Open `references/multirate-coupling.md` for the separately verified integer-clock point/regional exchange, count conservation, availability timestamps, and lack of demonstrated monotonic refinement.
 

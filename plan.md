@@ -23,7 +23,6 @@ Use skill-root-relative paths inside published Markdown. For a cross-skill route
 
 ```text
 skills/
-├── brainx-modeling-loop/
 ├── brainx-research/
 ├── brainx-goto/
 ├── brainx-evaluate/
@@ -48,7 +47,7 @@ skills/
 
 ### File-first research
 
-Use `brainx-research` to freeze and query the protocol and specific evidence records, `brainx-evaluate` for method-specific numerical checks, and `brainx-review` to prepare frozen review materials. The local CPU decay demonstration joins these records independently of Studio. The existing modeling workflow remains available while the replacement and its evidence paths are validated.
+Use `brainx-research` to freeze and query the protocol and specific evidence records, `brainx-evaluate` for method-specific numerical checks, and `brainx-review` to prepare frozen review materials. The local CPU decay demonstration joins these records independently of Studio. The historical Loop remains available as archived evidence.
 
 The Coordinator uses [GoTo](skills/brainx-goto/SKILL.md) to select bounded work using those existing methods and scientific algorithms. Record actual follow-up against the original choice, expected evidence, and frozen research references.
 
@@ -108,144 +107,9 @@ The eight existing responsibilities map to five specialists. Mechanism takes Mec
 
 Keep the source roles, canonical workflow, candidate contract, selection rules, evidence discipline, modeling-memory handoff, output structure, and costly failures in `skills/bio-neuro-lit/SKILL.md`. Keep exact Europe PMC and Full-Text Resolver schemas plus optional-helper commands in `skills/bio-neuro-lit/references/tool-contracts.md`. Route explicitly required original supplements missing from the reader to `references/required-supplements.md` for targeted official retrieval and provenance verification; this is not a local-PDF library workflow or replacement discovery engine. Keep reusable Exa and DeepXiv integrations in `skills/bio-neuro-lit/scripts/` and preserve their upstream MIT attribution in `skills/bio-neuro-lit/THIRD_PARTY_NOTICES.md`.
 
-### brainx-modeling-loop
+### Research operations
 
-Use this workflow after `brainx-general-guard` for any end-to-end modeling project: a new or changed model, mechanism comparison, simulation or fitting study, experiment-derived prediction, or scientific result report. Its step-0 clarification gate runs before package-specific skills; the guard remains the first cross-cutting pass, while this workflow owns clarification, specification, literature gating, implementation order, review, and handoff.
-
-#### Scientific design and researcher interaction
-
-Run the mandatory step-0 gate after inspecting the request and supplied artifacts. Ask one dependent question at a time and wait for unresolved scientific intent or data and experimental facts that cannot reasonably be inferred and require the researcher's decision: conflicting goals or scales, unknown data units or semantics, missing experimental conditions, unclear explicitly requested reproduction, or changes to fixed design or acceptance criteria. Preserve the hard stop for those choices; keep the draft specification and step-0 checkpoint until resolved or delegated. Honor existing authorization and explicit delegation; `I don't know` leaves a researcher-owned choice unresolved.
-
-For open model development, choose, document, and validate unspecified implementation details, parameters, solvers, sample sizes, controls, and analysis definitions within the supplied scientific scope. Record agent choices separately from user-fixed settings and experimental facts, freeze evaluation choices, and bound claims. Use the development request as authorization within that scope without a second specification approval. References alone do not require quantitative reproduction. Ask only when a choice changes the supplied scope or resolves a researcher-owned uncertainty; do not ask merely because numerical results depend on a parameter.
-
-For mechanism comparisons, open `references/mechanism-comparison.md` during step 0 before choosing the implementation. Map causal explanations to distinguishing observations, preserve the required differences in the model, and check assumptions that could change the conclusion. Keep the detailed workflow in that reference.
-
-#### Get started
-
-Read `brainmodeling-memory.md` first and choose exactly one entry case:
-
-| Entry case | Condition | Start position |
-|---|---|---|
-| `fresh-new` | No memory or prior loop work must be preserved | Step 0, with a draft `report.md` |
-| `resume` | Memory or any prior loop artifact exists | Verified `Resume at` target |
-
-Missing or inconsistent checkpoint data is recovered inside `resume`; it does not
-create a third entry case. If a locked specification exists without `report.md`,
-create the draft report before resuming the recorded step.
-
-Keep the complete append-only memory contract in this `Get started` section:
-
-```markdown
-# Brain modeling memory
-
-## Checkpoint
-- Iteration: <integer>
-- Step: 0 | 1 | 2 | 3 | 4 | 5 | 6
-- Resume at: <iteration>/<step> | complete
-
-### Artifacts
-- `<path or stable identifier>`: <contents and status>
-
-### Important milestones
-- <decision, review outcome, blocker, or completed result with its evidence pointer>
-
-## Literature evidence: <topic> - <YYYY-MM-DD>
-- Research question: <question addressed>
-- Review artifact: <path or stable identifier>
-- Essential papers and modeling consequences: <concise evidence records>
-- Cross-paper synthesis: <supported decisions, uncertainty, and required tests>
-```
-
-Create only the title at `fresh-new`, then append one checkpoint after every
-step, including a blocked step, beginning with iteration 1, step 0. Treat `Iteration` and `Step`
-as the recorded work and `Resume at` as the next action. Never overwrite an
-earlier checkpoint. Append corrections as a new checkpoint with the same
-iteration and step and state which earlier record it supersedes. On `resume`,
-verify the latest artifact pointers and follow the resume target. Infer the
-target from milestones for older checkpoint blocks.
-
-#### Fixed workflow
-
-| Step | Action | Required result |
-|---|---|---|
-| 0 | Inspect the researcher request and data, resolve the mandatory clarification gate, lock the short `NeuroSpecification.md` under applicable authorization, then resolve or skip the optional literature gate | Locked `Researcher request`, `Inspected data contract`, and `Acceptance boundary`, reconciled with required literature evidence; initialize `report.md` as `draft`; a blocked gate remains at step 0 |
-| Optional gate | Invoke `bio-neuro-lit` only when an unknown, unverified, controversial, ambiguous, or recency-sensitive scientific premise could change the model, experiment, validation, or claims | Essential evidence appended to memory; any specification revision passes the same clarification gate before relocking |
-| 1 | Invoke `brainx-general-guard`, select the represented scales, and study the relevant modeling skills, references, APIs, and scripts. Use `references/multiscale-coupling.md` for exchange units, axes, clocks, and causal order when scales exchange signals. After refusal, map findings and restudy every affected route | Initial or iteration-specific BrainX study record and grounded implementation design |
-| 2 | Implement the BrainX model, preprocessing, protocol, controls, metrics, tests, and active training/fitting coverage | BrainX-native model and experiment code |
-| 3 | Open `brainx-acceleration`, improve the workload, and prove scientific parity | Accelerated code or an explicit unchanged decision |
-| 4 | Open `references/run-experiment.md`, then `references/monitor-experiment.md` | Inspectable experiment artifacts |
-| 5 | Start a fresh Codex MCP review and use its injected `mcp-servers/codex/system-prompt.md` contract | A new checkpoint with the outcome and resume target, plus any returned review output and `threadId` |
-| 6 | Hand review-passed evidence to `brainx-visualization` and finalize the report | Final `report.md`, inspected figures, `FIGURE_MANIFEST.md`, and completed memory |
-
-The optional literature gate follows the initial NeuroSpecification and remains inside step 0 rather than creating a new checkpoint number. Trigger it for unknown mechanisms, unsupported scientific premises, competing explanations, evidence-dependent design choices, ambiguous reproduction targets, or recency-sensitive claims. Skip it for fixed canonical mechanisms and uncertainty limited to BrainX APIs, implementation, optimization, debugging, or data-driven fitting.
-
-After step 0 locks, every modeling project keeps a project-level `report.md`.
-Keep its document lifecycle (`draft`, `blocked`, `final`), scientific outcome
-(`pending`, `supported`, `partially_supported`, `refuted`, `inconclusive`,
-`invalid`), and review outcome (`pending`, `PASS`, `REFUSE`, `BLOCKED`)
-separate. Before a refused or blocked transition, run diagnostic closure: update
-the report and, when numeric or event data exist, render a diagnostic figure and
-`FIGURE_MANIFEST.md`; when no plot-worthy data exist, record the missing
-prerequisite explicitly in both files. Mark diagnostic results provisional and
-record their artifacts in the new
-checkpoint for the finished or paused step. On `REFUSE`, step 5 records the
-reviewed iteration and sets `Resume at` to step 1 of the next iteration.
-`BLOCKED` keeps the resume target at the current iteration's step 5 and records
-the blocker and available evidence. `PASS` sets the resume target to step 6,
-which uses final figures linked to review-passed evidence.
-
-#### Optional training and fitting coverage
-
-Training and fitting are optional coverage additions across steps 2-5 and any
-step-1 refusal restudy, not standalone stages:
-
-| Specification mode | Coverage |
-|---|---|
-| `forward-simulation` | Open neither optional workflow. |
-| `task-training` | Keep `references/training-workflow.md` active through implementation, acceleration, experiment execution, and Codex review. |
-| `parameter-fitting` | Keep `references/parameter-fitting-workflow.md` active through implementation, acceleration, experiment execution, Codex review, and refusal restudy of fitting findings. |
-| `hybrid` | Keep both workflow references active and preserve their distinct objectives, State lifecycles, evidence, and review checks. |
-
-#### Current and planned references
-
-```text
-brainx-modeling-loop/references/
-├── mechanism-comparison.md
-├── paper-reproduction.md
-├── multiscale-coupling.md
-├── training-workflow.md
-├── parameter-fitting-workflow.md
-│   └── parameter-fitting-workflow/
-│       └── scripts/fitting_hh_neuron.py
-├── run-experiment.md
-├── monitor-experiment.md
-└── visualization-workflow.md        # optional future mechanics; root routes to brainx-visualization
-```
-
-Keep experiment-execution and visualization mechanics out of the root skill. Route
-paper/code reproduction during step 0 to `references/paper-reproduction.md` for source reconciliation, complete analysis contracts and later source-informed reanalysis. Route
-step 4 to `references/run-experiment.md` and then `references/monitor-experiment.md`; keep the review contract only in
-`mcp-servers/codex/system-prompt.md`; the MCP adapter injects it into fresh and resumed `codex`
-calls. Keep the exact `mcp__codex__codex` invocation and required artifact-path
-packet in the step-5 skill body. Require an explicit MCP tool timeout long enough
-for full artifact review and automatic MCP tool approval in non-interactive
-Codex hosts, require the reviewer to return only a Markdown document in
-`content`, and have the calling agent save it verbatim as
-`reviews/iteration-<N>.md` before classification. Retain `threadId` only for
-reviewer-context follow-up. Until a configured MCP server exists, step 5 remains
-blocked, diagnostic closure still produces the status report and figure
-manifest, and memory preserves the last completed artifacts.
-
-Keep model construction and train-step mechanics in the owning package skills.
-Keep the experimental contract, mechanical gates, run discipline, evidence,
-and essential Braintools component choices in `training-workflow.md`; consolidate
-its package and reference routes at the end. Route loss, optimizer,
-initialization, preprocessing, surrogate, and cognitive-task details to the
-active package's Braintools references. Treat Trainer as optional execution
-boilerplate after the package-owned step passes the workflow's mechanical gates.
-Route large temporal workloads to BrainTrace only when sequence-length-dependent
-BPTT activation memory is the bottleneck and an eligibility-trace estimator is
-scientifically acceptable.
+Use the frozen scope and current evidence to select the applicable operation. `brainx-research` owns the Research Tree and Run evidence. The routed package owns implementation, `brainx-evaluate` owns numerical assessment, `brainx-review` owns independent review, and `brainx-goto` selects an evidence-based next action. Preserve older projects by their original Run, operation, review and artifact identities. The [historical guide](archive/brainx-modeling-loop/SKILL.md) remains in the release archive.
 
 #### Experiment execution workflow references
 
@@ -287,8 +151,8 @@ Do not use PyTorch MPS checks for BrainX. Official BrainX extras are CPU, CUDA 1
 ##### Reference boundary
 
 Keep all environment, CPU/GPU, provenance, immutable-run, remote-launch, and
-checkpoint-resume decisions in `skills/brainx-modeling-loop/references/run-experiment.md`.
-After launch, open only `skills/brainx-modeling-loop/references/monitor-experiment.md`
+checkpoint-resume decisions in `skills/brainx-research/references/run-experiment.md`.
+After launch, open only `skills/brainx-research/references/monitor-experiment.md`
 for liveness, health, stop, retry, collection, and reporting decisions.
 
 ##### Boundaries and common failures
@@ -309,8 +173,8 @@ for liveness, health, stop, retry, collection, and reporting decisions.
 
 - Boundary: own inverse-problem design, gradient or derivative-free estimator selection, parameter recovery, identifiability, and predictive validation around a routed BrainX simulator.
 - Activate when observed data are used to estimate BrainCell, BrainSpike, BrainMass, or multiscale model parameters.
-- Use `references/parameter-fitting-workflow.md` as active coverage through `brainx-modeling-loop` steps 2-5 for `parameter-fitting` and the fitting part of `hybrid`.
-- Route model equations, construction, simulation, and observations to the selected package skills; route task-training discipline to the modeling loop's training reference.
+- Use `brainx-research` → `references/parameter-fitting-workflow.md` for parameter estimation and the fitting portion of a hybrid protocol.
+- Route model equations, construction, simulation, and observations to the selected package skills; route task-training discipline to the research training reference.
 
 ##### Underlying mental model
 
@@ -336,7 +200,7 @@ for liveness, health, stop, retry, collection, and reporting decisions.
 
 | Route | Need | Crafting sources |
 |---|---|---|
-| `skills/brainx-modeling-loop/references/parameter-fitting-workflow/scripts/fitting_hh_neuron.py` | Study the complete custom BrainCell HH candidate-evaluation and Nevergrad composition | Official BrainCell `SC01_fitting_a_hh_neuron.py`; requires its upstream trace CSVs and current-API reconciliation |
+| `skills/brainx-research/references/parameter-fitting-workflow/scripts/fitting_hh_neuron.py` | Study the complete custom BrainCell HH candidate-evaluation and Nevergrad composition | Official BrainCell `SC01_fitting_a_hh_neuron.py`; requires its upstream trace CSVs and current-API reconciliation |
 | `skills/package-skills/braincell/references/braintools/input-current.md`, `metric.md`, and `optimizer.md` | Select generated cellular protocols, standard losses, and BrainTools fitting backends before accepting custom or generic infrastructure | Shared BrainTools input, metric, and optimization sources copied into the self-contained BrainCell skill |
 | `skills/package-skills/brainmass/references/fitting-with-objectives-api.md` | Select the owning BrainMass `Fitter` interface, objective, backend, callback, or result field | BrainMass orchestration, gradient fitting, gradient-free fitting, and custom-objective sources |
 | Active package's BrainState and Braintools routes | Differentiate a custom stateful rollout, constrain parameters, or select metric and optimizer families | BrainState autodiff and parameter sources plus BrainTools metric and optimizer sources |
@@ -737,7 +601,7 @@ Open these only from `skills/package-skills/braincell/references/multicompartmen
 #### Script References
 
 - `references/scripts/hh_neuron_basics.py`; [source](https://brainx.chaobrain.com/braincell/examples/hh_neuron_basics.html); canonical point-neuron current clamp; skill-body support.
-- `references/scripts/fitting_hh_neuron.py`; [source](https://github.com/chaobrain/braincell/blob/main/examples/single_compartment/SC01_fitting_a_hh_neuron.py); complete custom HH derivative-free fitting composition; mirrored by `brainx-modeling-loop/references/parameter-fitting-workflow/scripts/fitting_hh_neuron.py`; requires the upstream input and output trace CSVs.
+- `references/scripts/fitting_hh_neuron.py`; [source](https://github.com/chaobrain/braincell/blob/main/examples/single_compartment/SC01_fitting_a_hh_neuron.py); complete custom HH derivative-free fitting composition; mirrored by `brainx-research/references/parameter-fitting-workflow/scripts/fitting_hh_neuron.py`; requires the upstream input and output trace CSVs.
 - `references/scripts/fi_curve.py`; [source](https://brainx.chaobrain.com/braincell/examples/fi_curve.html); vectorized current sweep; direct reference.
 - `references/scripts/channel_ablation.py`; [source](https://brainx.chaobrain.com/braincell/examples/channel_ablation.html); current suppression comparison; channel-library branch.
 - `references/scripts/calcium_channel_gating.py`; [source](https://brainx.chaobrain.com/braincell/examples/calcium_channel_gating.html); gating diagnostic; channel-library branch.
@@ -1192,7 +1056,7 @@ Do not duplicate these package-specific workflows inside `skills/brainx-visualiz
 #### Purpose and boundary
 
 - Open first for every BrainX modeling, simulation, training, review, debugging, or optimization task.
-- When the request is an end-to-end project (new or changed model, mechanism comparison, simulation or fitting study, experiment-derived prediction, or scientific result report), open `brainx-modeling-loop` immediately after this guard and complete its step-0 clarification gate before opening package-specific skills. Use this guard alone for focused package or API work whose model design is already fixed.
+- When the request is an end-to-end project (new or changed model, mechanism comparison, simulation or fitting study, experiment-derived prediction, or scientific result report), use `brainx-research` after the guard to resolve the required scientific scope and evidence before implementation. Use this guard alone for focused package or API work whose model design is already fixed.
 - Identify every modeling scale explicitly represented, then open only the package skills that own those scales. Keep the guard active as the cross-cutting implementation layer.
 - Follow: classify represented scales → check only whether required packages are present → study the owning package skills and task-relevant example scripts → reconcile examples with the current root workflow → choose owning-package orchestration → compose absolutely simple code → transform only custom stateful execution → validate scientific behavior.
 
@@ -1214,7 +1078,7 @@ Use the finest explicitly modeled unit to distinguish adjacent scales: point-neu
 
 Keep the implementation at the selected scale. Do not introduce aggregate population-rate State into a point-neuron model, or point neurons into an aggregate model, merely to simplify execution. When both mechanisms are scientifically represented, treat the task as multiscale and open both owning skills.
 
-When represented scales exchange signals, open `brainx-modeling-loop` → `references/multiscale-coupling.md` for exchanged observables, units, axes, clocks, and causal order.
+When represented scales exchange signals, open `brainx-research` → `references/multiscale-coupling.md` for exchanged observables, units, axes, clocks, and causal order.
 
 #### Installed-package inspection boundary
 
@@ -1245,7 +1109,7 @@ When represented scales exchange signals, open `brainx-modeling-loop` → `refer
 
 Before a generic library replaces a BrainTools-owned operation, require an API-gap artifact naming the checked BrainTools APIs, exact missing capability, smallest external boundary, and unit, State, shape, and numerical parity evidence. Missing one optional backend is not a general BrainTools gap when another routed API covers the operation.
 
-8. Keep the guard's mechanism-comparison invariant brief: preserve distinctions required by the question and check assumptions that could change the conclusion. Route the detailed workflow to `skills/brainx-modeling-loop/references/mechanism-comparison.md`.
+8. Keep the guard's mechanism-comparison invariant brief: preserve distinctions required by the question and check assumptions that could change the conclusion. Route the detailed workflow to `skills/brainx-research/references/mechanism-comparison.md`.
 
 #### Reference routing
 

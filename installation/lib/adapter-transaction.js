@@ -119,6 +119,7 @@ async function prepareAdapter(adapter, destination, bundle, previousRecord, opti
     });
   });
   const transactionOptions = { fsApi, pathApi };
+  const activeNames = new Set(bundle.skills.map(skill => skill.name));
 
   try {
     await assertNoSymlinkComponents(
@@ -226,6 +227,12 @@ async function prepareAdapter(adapter, destination, bundle, previousRecord, opti
       for (const owned of previousRecord ? previousRecord.skills : []) {
         if (!await pathExists(owned.directory, fsApi)) {
           continue;
+        }
+        if (!activeNames.has(owned.name)) {
+          const stat = await fsApi.lstat(owned.directory);
+          if (!stat.isDirectory() || await digestTree(owned.directory, transactionOptions).catch(() => undefined) !== owned.digest) {
+            continue;
+          }
         }
         const backupPath = pathApi.join(backupRoot, owned.name);
         await fsApi.rename(owned.directory, backupPath);

@@ -67,8 +67,8 @@ function assertContract(options) {
   assert.match(options.baseInstructions, /Open and read `brainx-general-guard` first/);
   assert.match(options.baseInstructions, /RETURN_TO_STUDY/);
   assert.match(options.baseInstructions, /# BrainX iteration review/);
-  assert.match(options.developerInstructions, /TRAINING_REVIEW_REFERENCE: .*training-workflow\.md/);
-  assert.match(options.developerInstructions, /FITTING_REVIEW_REFERENCE: .*parameter-fitting-workflow\.md/);
+  assert.match(options.developerInstructions, /TRAINING_REVIEW_REFERENCE: .*brainx-research.*training-workflow\.md/);
+  assert.match(options.developerInstructions, /FITTING_REVIEW_REFERENCE: .*brainx-research.*parameter-fitting-workflow\.md/);
   assert.doesNotMatch(options.developerInstructions, /^- brainx-modeling-loop$/m);
   assert.equal(options.config['skills.config'].length, 8);
   assert.ok(options.config['skills.config'].every((skill) => skill.enabled));

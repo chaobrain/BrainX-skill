@@ -25,15 +25,18 @@ class PointNeuronRoutingTests(unittest.TestCase):
             "brainx-general-guard": (
                 r"(?im)^\|\s*Point neurons\b[^|\n]*\|\s*`?BrainSpike\b"
             ),
-            "brainx-modeling-loop": (
-                r"(?im)^\s*-\s+`brainspike`\s+for\s+(?:all\s+)?point[- ]neurons?\b"
-            ),
         }
         for name, route in routes.items():
             with self.subTest(skill=name):
                 skill = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
                 self.assertRegex(skill, route)
                 self.assertNotRegex(skill, LEGACY)
+
+    def test_the_fixed_loop_is_absent_from_new_installations(self):
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        self.assertNotIn("brainx-modeling-loop", manifest["skills"])
+        self.assertTrue((ROOT / "archive/brainx-modeling-loop/SKILL.md").is_file())
+        self.assertFalse((ROOT / "skills/brainx-modeling-loop").exists())
 
 
 class MigrationMaintenanceTests(unittest.TestCase):

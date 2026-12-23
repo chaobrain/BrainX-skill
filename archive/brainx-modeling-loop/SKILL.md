@@ -279,15 +279,105 @@ Step 4 must eventually return inspectable run artifacts: the exact configuration
 
 **Step result:** completed experiment artifacts and a memory checkpoint pointing to step 5.
 
-## Step 5: Hand off the frozen review subject
+## Step 5: Ask Codex to review code and results
 
-Open `brainx-review` → `references/codex-review.md` to request or resume the independent review. Retain the original report, review ID, thread ID, receipt, verdict, and reviewed artifact links. Use the saved record when continuing a historical iteration.
+Use `mcp__codex__step5-review` with a stable `reviewId` for the completed
+iteration. Reuse it across reconnects and restarts. Complete frozen evidence
+selects native read-only Codex CLI. A missing required attachment selects
+the legacy read-only reviewer before any native call. Both routes use the
+authoritative `mcp-servers/codex/system-prompt.md` contract.
+
+Start one fresh Step 5 review for each completed iteration. Send the
+locked specification, step-1 study record, implementation and tests, acceleration
+evidence, experiment configuration, raw run artifacts, metrics, deterministic
+result assessment, claim-evidence matrix, proposed next action, and all evidence
+required by active training/fitting coverage. The returned `content` is the
+reviewer's Markdown report in the calling agent's current turn. Before
+classifying it, save it verbatim as `reviews/iteration-<N>.md`; do not reformat,
+summarize, or mix the main agent's analysis into that file. Read its verdict and
+follow the transition below in the current conversation.
+
+Prepare the project-relative evidence packet with `evidence.mjs --packet` as
+described in the reviewer README. Declare the required paths under
+`specification`, `study`, `implementation`, `tests`, `run`, `assessment`, and
+`coverage` when training or fitting applies. Include the packet as `evidence`
+and use the original work directory as `cwd` for legacy path-based fallback.
+Use a `prompt` in this form:
+
+```text
+Review completed BrainX iteration <N>.
+
+PROJECT_ROOT: <absolute project-root path>
+ACTIVE_COVERAGE: none | training | fitting | training+fitting
+
+SPECIFICATION:
+- <path>/NeuroSpecification.md
+
+LOOP_MEMORY:
+- <path>/brainmodeling-memory.md
+
+BRAINX_STUDY_RECORD:
+- <path to every step-1 study artifact through this iteration>
+
+IMPLEMENTATION:
+- <path to each model, data-processing, and experiment source file>
+
+TESTS:
+- <path to each relevant test and its result artifact>
+
+ACCELERATION_AND_PARITY:
+- <path to baseline, parity, runtime, and memory evidence>
+
+EXPERIMENT_RUN:
+- <path to exact run configuration>
+- <path to code, data, and environment provenance>
+- <path to logs>
+- <path to raw results>
+- <path to metrics>
+- <path to artifact manifest>
+
+RESULT_ASSESSMENT:
+- <path to deterministic assessment and claim-evidence matrix>
+
+TRAINING_OR_FITTING_EVIDENCE:
+- <path to every active coverage artifact, or none>
+
+PRIOR_REVIEW_EVIDENCE:
+- <path to prior raw reviews and addressed findings, or none>
+
+Read every listed artifact and review this iteration using the injected reviewer
+contract. Do not edit files. Return only the required Markdown report.
+```
+
+List concrete files, not only directories. Keep large data in place and provide
+its manifest, provenance, and the exact result files needed for verification.
+Do not omit an unfavorable, failed, or excluded run when it affects the proposed
+scientific outcome.
+
+Preserve the packet and the returned transport receipt. Use
+`mcp__codex__step5-reply` with the original `reviewId` and a stable `followupId`
+for explicit read-only continuation on the recorded thread. A repeat call with
+unchanged input returns its saved receipt. A started call with uncertain outcome
+is blocked from resubmission. If the configured service predates Step 5 routing,
+use `mcp__codex__codex` only when no call was submitted through the new route.
+If the configured service is unavailable, take the `BLOCKED` transition below.
+
+For a non-interactive Codex host, configure the MCP registration with
+`default_tools_approval_mode = "approve"`; otherwise the host cannot present an
+MCP approval prompt and may report the denied call as `user cancelled MCP tool
+call`. Also set `tool_timeout_sec = 1800`, or another explicit budget longer than
+the largest expected review. When no `threadId` or response is returned, verify
+approval first and timeout second before treating it as researcher cancellation.
+
+Collect the records for the applicable outcome, then append a new step-5 checkpoint for iteration `N` before advancing or pausing. Include the verbatim report path and `threadId` when available. Diagnostic closure updates the project report and figure manifest while preserving the evidence-backed scientific outcome.
 
 | Outcome | Transition |
-| --- | --- |
-| `REFUSE` | Record the specific findings and set `Resume at` to step 1 of iteration `N+1`. |
-| `BLOCKED` | Preserve the artifacts and blockers and leave `Resume at` at `N/5`. |
-| `PASS` | Record the accepted scope and set `Resume at` to `N/6`. |
+|---|---|
+| `REFUSE` | Run diagnostic closure, record the findings and required corrections, and set `Resume at` to step 1 of iteration `N+1`. Repeat steps 1-5 with the same optional coverage. |
+| `BLOCKED` | Preserve all artifacts, run diagnostic closure, and set `Report status: blocked` and `Review outcome: BLOCKED`. Record the blocker and available call evidence, set `Resume at` to `N/5`, and pause until the blocker changes. |
+| `PASS` | Record the accepted code/result scope and set `Resume at` to `N/6`. |
+
+Do not argue with a refusal inside Step 5 or substitute self-review for independent review. Start a new iteration review after package restudy, revised implementation, acceleration, and experiment execution.
 
 **Step result:** a new step-5 checkpoint with its outcome and resume target, a current `report.md`, and a preserved `reviews/iteration-<N>.md` when the reviewer returned a report.
 

@@ -1,13 +1,13 @@
 ---
 name: brainx-general-guard
-description: Use first for every BrainX modeling, simulation, training, review, debugging, or optimization task. For an end-to-end project involving a new model, mechanism comparison, simulation, fitting, or experimental predictions, immediately route to brainx-modeling-loop before selecting package skills; use this skill alone for focused package or API work with the model design fixed.
+description: Use first for every BrainX modeling, simulation, training, review, debugging, or optimization task. Route scientific scope and experimental evidence to brainx-research, then use the owning package for the chosen model. Use this skill alone for focused package or API work with a fixed design.
 ---
 
 # BrainX general guard
 
 ## Purpose and boundary
 
-Use this guard first to identify the represented modeling scales, route end-to-end scientific work to `brainx-modeling-loop`, open the owning package skills, and keep package orchestration ahead of lower-level infrastructure. Keep it active for cross-cutting API selection, execution, interoperability, and validation decisions.
+Use this guard first to identify the represented modeling scales, route experimental scope to `brainx-research`, open the owning package skills, and keep package orchestration ahead of lower-level infrastructure. Keep it active for cross-cutting API selection, execution, interoperability, and validation decisions.
 
 ### Workflow routing
 
@@ -15,10 +15,10 @@ Treat workflow ownership separately from biological-scale ownership. This guard 
 
 | Request shape | Next route |
 |---|---|
-| A new or changed model, mechanism comparison, simulation or fitting study, experiment-derived prediction, or scientific result report | Open `brainx-modeling-loop` immediately after this guard. Complete its step-0 clarification gate before opening package-specific modeling skills. |
+| A new or changed model, mechanism comparison, simulation or fitting study, experiment-derived prediction, or scientific result report | Use `brainx-research` to resolve scientific scope and the evidence contract. Select the required package skills for the authorized design. |
 | A focused implementation, API, debugging, or optimization task with the model design and acceptance criteria already fixed | Continue with this guard and the package skill that owns the represented scale. |
 
-Do not route an end-to-end project directly from this guard to `brainmass`, `brainspike`, `braincell`, or other package skills. The modeling loop owns clarification, specification, literature gating, implementation order, review, and handoff; package skills own the selected biological scale after step 0.
+Use `brainx-research` for the specification and evidence record, `brainx-review` for independent review, and `brainx-goto` to select a follow-up operation. Package skills implement the authorized scientific design for each represented scale.
 
 ## Check package presence without inspecting installed BrainX
 
@@ -50,7 +50,7 @@ Select every row supported by the user's task. A single-scale task opens one mod
 
 Keep the implementation at the selected scale. Do not introduce aggregate population-rate State into a point-neuron model, or point neurons into an aggregate model, merely to simplify execution. When both mechanisms are scientifically represented, treat the task as multiscale and open both owning skills.
 
-When represented scales exchange signals, open `brainx-modeling-loop` → `references/multiscale-coupling.md` for exchanged observables, units, axes, clocks, and causal order.
+When represented scales exchange signals, open `brainx-research` → `references/multiscale-coupling.md` for exchanged observables, units, axes, clocks, and causal order.
 
 ## Write BrainX-native code
 
@@ -109,7 +109,7 @@ An unavailable optional backend does not establish a general BrainTools gap when
 
 Derive claims from observables that distinguish the claimed mechanism; validate the baseline and mechanism before calibration, and mark unsourced calibrated regimes as phenomenological.
 
-- Before production, verify that the model preserves the differences required by the original question. Prioritize unmeasured assumptions whose plausible alternatives could change the main conclusion; constrain claims to the supported measurement and tested conditions. For phenomenon-driven mechanism comparisons, open `brainx-modeling-loop` → `references/mechanism-comparison.md` for causal-chain design, structural distinguishability, and decisive assumption checks.
+- Before production, verify that the model preserves the differences required by the original question. Prioritize unmeasured assumptions whose plausible alternatives could change the main conclusion and constrain claims to the supported measurement and tested conditions. For phenomenon-driven mechanism comparisons, open `brainx-research` → `references/mechanism-comparison.md` for causal-chain design, structural distinguishability, and decisive assumption checks.
 
 - Freeze parameters, evaluation seeds, metrics or scores, thresholds or windows, and displayed cases before viewing intervention outcomes; otherwise calibrate separately and report held-out or nearby sensitivity.
 - Validate each matched control independently, then compare and save control and intervention evidence at every nuisance setting and aligned physical time or event landmark; a normalized summary is not a substitute for those paired observables.

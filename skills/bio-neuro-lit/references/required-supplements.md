@@ -24,4 +24,4 @@ Inspect complete relevant pages and captions. Render a PDF when extraction loses
 
 ## Hand off the evidence
 
-Distinguish verified source values from unstated implementation choices and conflicts between the article, supplement and executable author code. For an active reproduction, hand these records to `brainx-modeling-loop` → `references/paper-reproduction.md` before implementation or revised analysis. Keep case-specific parameters and findings in the project evidence, not in this skill. If a decisive definition remains missing, state the unsupported claim and the evidence needed; do not fill the gap and call it verified reproduction.
+Distinguish verified source values from unstated implementation choices and conflicts between the article, supplement and executable author code. For an active reproduction, hand these records to `brainx-research` → `references/paper-reproduction.md` before implementation or revised analysis. Keep case-specific parameters and findings in the project evidence, not in this skill. If a decisive definition remains missing, state the unsupported claim and the evidence needed; do not fill the gap and call it verified reproduction.
