@@ -20,13 +20,15 @@ def simulate(initial_mv, tau_ms, dt_ms, steps):
     def drift(voltage):
         return -voltage / tau
 
-    voltage = jnp.asarray(initial_mv, dtype=jnp.float32) * u.mV
+    def advance(voltage, _):
+        voltage = brainstate.nn.exp_euler_step(drift, voltage)
+        return voltage, voltage.to_decimal(u.mV)
+
+    initial = jnp.asarray(initial_mv, dtype=jnp.float32)
     tau = tau_ms * u.ms
     with brainstate.environ.context(dt=dt_ms * u.ms):
-        values = [float(voltage.to_decimal(u.mV))]
-        for _ in range(steps):
-            voltage = brainstate.nn.exp_euler_step(drift, voltage)
-            values.append(float(voltage.to_decimal(u.mV)))
+        _, trajectory = brainstate.transform.scan(advance, initial * u.mV, None, length=steps)
+    values = jnp.concatenate((initial[None], trajectory)).tolist()
     if not all(math.isfinite(value) for value in values):
         raise ValueError("Simulation produced a non-finite value")
     return {"voltage_unit": "mV", "voltage": values}
