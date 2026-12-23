@@ -26,13 +26,7 @@ function createFixture(t) {
   const homeDir = path.join(root, 'home');
   const packageRoot = path.join(root, 'package');
   mkdirSync(path.join(packageRoot, 'mcp-servers', 'fulltext-resolver'), { recursive: true });
-  mkdirSync(path.join(packageRoot, 'mcp-servers', 'codex'), { recursive: true });
-  mkdirSync(path.join(packageRoot, 'skills', 'brainx-general-guard'), { recursive: true });
   writeFileSync(path.join(packageRoot, 'mcp-servers', 'fulltext-resolver', 'server.mjs'), '// resolver\n');
-  writeFileSync(path.join(packageRoot, 'mcp-servers', 'codex', 'server.mjs'), '// reviewer\n');
-  writeFileSync(path.join(packageRoot, 'mcp-servers', 'codex', 'system-prompt.md'), '# Review\n');
-  writeFileSync(path.join(packageRoot, 'mcp-servers', 'codex', 'skills.json'), '[]\n');
-  writeFileSync(path.join(packageRoot, 'skills', 'brainx-general-guard', 'SKILL.md'), '# Guard\n');
   writeFileSync(path.join(packageRoot, 'package.json'), JSON.stringify({
     dependencies: {
       '@modelcontextprotocol/sdk': '^1.0.0',
@@ -129,21 +123,20 @@ test('CLI routes one-command MCP install and remove operations', async () => {
   assert.deepEqual(commands, ['install']);
 });
 
-test('installs all three MCP servers and repeated installation is idempotent', async (t) => {
+test('installs only the literature MCP servers and repeated installation is idempotent', async (t) => {
   const fixture = createFixture(t);
   const mock = createRunner(fixture.homeDir);
   const options = installOptions(fixture, mock);
 
   assert.equal(await runLiteratureMcp('install', options), 0);
-  assert.deepEqual([...mock.servers.keys()], ['europepmc', 'fulltext_resolver', 'codex']);
+  assert.deepEqual([...mock.servers.keys()], ['europepmc', 'fulltext_resolver']);
 
   const paths = runtimePaths(fixture.homeDir, path, process.platform);
   assert.ok(existsSync(paths.europePmcExecutable));
   assert.ok(existsSync(paths.resolverServer));
-  assert.ok(existsSync(paths.codexReviewerServer));
-  assert.ok(existsSync(path.join(paths.reviewerSkillsRoot, 'brainx-general-guard', 'SKILL.md')));
+  assert.ok(!existsSync(paths.codexReviewerServer));
   const receipt = JSON.parse(readFileSync(paths.receiptPath, 'utf8'));
-  assert.deepEqual(Object.keys(receipt.servers), ['europepmc', 'fulltext_resolver', 'codex']);
+  assert.deepEqual(Object.keys(receipt.servers), ['europepmc', 'fulltext_resolver']);
 
   const mutatingCalls = mock.calls.filter(({ args }) => ['add', 'install'].includes(args[1]) || args[0] === 'tool').length;
   assert.equal(await runLiteratureMcp('install', options), 0);
@@ -154,7 +147,7 @@ test('installs all three MCP servers and repeated installation is idempotent', a
   assert.match(options.stdout.text, /already registered/);
 });
 
-test('keeps the exact legacy BrainX reviewer registration and its settings', async (t) => {
+test('removes the exact former BrainX reviewer registration and keeps an unrelated codex alias', async (t) => {
   const fixture = createFixture(t);
   const legacyPath = path.join(fixture.packageRoot, 'mcp-servers', 'codex', 'server.mjs');
   const legacy = {
@@ -165,18 +158,41 @@ test('keeps the exact legacy BrainX reviewer registration and its settings', asy
   const options = installOptions(fixture, mock);
 
   assert.equal(await runLiteratureMcp('install', options), 0);
-  assert.equal(mock.servers.get('codex'), legacy);
-  assert.equal(
-    mock.calls.some(({ args }) => args[0] === 'mcp' && args[1] === 'remove' && args[2] === 'codex'),
-    false,
-  );
-  assert.match(options.stdout.text, /Keeping the existing BrainX Codex reviewer/);
+  assert.equal(mock.servers.has('codex'), false);
+  assert.match(options.stdout.text, /Removed the retired BrainX Codex reviewer/);
 
   const receipt = JSON.parse(readFileSync(
     runtimePaths(fixture.homeDir, path, process.platform).receiptPath,
     'utf8',
   ));
-  assert.deepEqual(receipt.servers.codex, { command: 'node', args: [legacyPath] });
+  assert.equal(receipt.servers.codex, undefined);
+  const custom = configuredServer({ command: '/user/server', args: [] });
+  mock.servers.set('codex', custom);
+  assert.equal(await runLiteratureMcp('install', options), 0);
+  assert.equal(mock.servers.get('codex'), custom);
+});
+
+test('upgrades receipt-owned reviewer while retaining the literature runtimes and historical review state', async (t) => {
+  const fixture = createFixture(t);
+  const mock = createRunner(fixture.homeDir);
+  const options = installOptions(fixture, mock);
+  assert.equal(await runLiteratureMcp('install', options), 0);
+  const paths = runtimePaths(fixture.homeDir, path, process.platform);
+  const spec = { command: options.nodeBin, args: [paths.codexReviewerServer] };
+  const receipt = JSON.parse(readFileSync(paths.receiptPath, 'utf8'));
+  receipt.servers.codex = spec;
+  writeFileSync(paths.receiptPath, JSON.stringify(receipt));
+  mock.servers.set('codex', configuredServer(spec));
+  await mkdir(path.dirname(paths.codexReviewerServer), { recursive: true });
+  await writeFile(paths.codexReviewerServer, '// former reviewer');
+  const history = path.join(fixture.homeDir, '.brainx', 'step5', 'original-review.json');
+  await mkdir(path.dirname(history), { recursive: true });
+  await writeFile(history, 'original bytes');
+  assert.equal(await runLiteratureMcp('install', options), 0);
+  assert.deepEqual([...mock.servers.keys()], ['europepmc', 'fulltext_resolver']);
+  assert.ok(!existsSync(paths.codexReviewerServer));
+  assert.equal(readFileSync(history, 'utf8'), 'original bytes');
+  assert.equal(mock.calls.filter(call => call.command === 'npm').length, 1);
 });
 
 test('refuses to overwrite a conflicting existing registration', async (t) => {
@@ -217,7 +233,7 @@ test('removes only receipt-owned registrations and managed runtime', async (t) =
 
 test('rolls back registrations when a later registration fails', async (t) => {
   const fixture = createFixture(t);
-  const mock = createRunner(fixture.homeDir, { failAdd: 'codex' });
+  const mock = createRunner(fixture.homeDir, { failAdd: 'fulltext_resolver' });
   const options = installOptions(fixture, mock);
 
   assert.equal(await runLiteratureMcp('install', options), 1);
@@ -226,5 +242,5 @@ test('rolls back registrations when a later registration fails', async (t) => {
   const removals = mock.calls
     .filter(({ args }) => args[0] === 'mcp' && args[1] === 'remove')
     .map(({ args }) => args[2]);
-  assert.deepEqual(removals, ['fulltext_resolver', 'europepmc']);
+  assert.deepEqual(removals, ['europepmc']);
 });

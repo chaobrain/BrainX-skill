@@ -11,7 +11,7 @@ Record the actual reviewer identity, separation from the author, access restrict
 
 ## Request or resume a read-only review
 
-Open [the Codex review workflow](references/codex-review.md) for a modeling evidence review. Use the exact frozen scope and evidence, start one logical review per subject, and retain the original report, thread, evidence digest and transport receipt. Resume a recorded review explicitly using its existing identity. Reuse stable IDs across retries and restarts.
+Open [the native reviewer workflow](references/native-review.md) for a modeling evidence review in Claude Code or Codex. Use the exact frozen scope and evidence, start one logical review per subject, and retain the original report, thread, evidence digest and transport receipt. Resume a recorded review explicitly using its existing identity. Reuse stable IDs across retries and restarts.
 
 Before asking for a new review, inspect the saved review and execution state. For historical projects, preserve earlier reports, approvals, run IDs, paths and any recorded review ID. A pending or uncertain submission needs reconciliation before new work is authorized.
 

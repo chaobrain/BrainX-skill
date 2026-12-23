@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "type": "commonjs",
   "scripts": {
-    "test": "node --test .github/scripts/*.test.mjs mcp-servers/codex/test/*.test.mjs mcp-servers/fulltext-resolver/test/*.test.mjs",
+    "test": "node --test .github/scripts/*.test.mjs review/*.test.mjs mcp-servers/fulltext-resolver/test/*.test.mjs",
     "prepublishOnly": "npm test"
   },
   "bin": {
@@ -16,7 +16,8 @@
     "agents/",
     "contracts/research-v1/",
     "installation/",
-    "mcp-servers/codex/",
+    "review/",
+    "!review/*.test.mjs",
     "mcp-servers/fulltext-resolver/",
     "skills/package-skills/",
     "archive/brainx-modeling-loop/",

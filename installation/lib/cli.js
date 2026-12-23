@@ -17,6 +17,7 @@ const USAGE = `Usage:
   npx brainx-skill update
   npx brainx-skill mcp install
   npx brainx-skill mcp remove
+  npx brainx-skill review <packet|run|reply|history> <request-or-receipt.json>
   npx brainx-skill roles <export|install|remove> <codex|claude>`;
 
 function parseCommand(args) {
@@ -26,6 +27,9 @@ function parseCommand(args) {
   if (args.length === 2 && args[0] === 'mcp'
       && (args[1] === 'install' || args[1] === 'remove')) {
     return `mcp:${args[1]}`;
+  }
+  if (args.length === 3 && args[0] === 'review' && ['packet', 'run', 'reply', 'history'].includes(args[1])) {
+    return `review:${args[1]}`;
   }
   if (args.length === 3 && args[0] === 'roles' && ['export', 'install', 'remove'].includes(args[1])
       && (args[2] === 'codex' || args[2] === 'claude')) {
@@ -44,6 +48,12 @@ async function runCli(args, options = {}) {
   if (command.startsWith('mcp:')) {
     const mcpInstaller = options.mcpInstaller || runLiteratureMcp;
     return mcpInstaller(command.slice(4), options);
+  }
+  if (command.startsWith('review:')) {
+    const { reviewFromFile } = await import('../../review/claude-review.mjs');
+    const result = await reviewFromFile(command.slice(7), args[2], options.cwd ?? process.cwd());
+    (options.stdout || process.stdout).write(JSON.stringify(result, null, 2) + '\n');
+    return 0;
   }
   if (command.startsWith('roles:')) {
     const [, action, provider] = command.split(':');

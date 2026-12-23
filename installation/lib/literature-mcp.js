@@ -4,7 +4,7 @@ const childProcess = require('node:child_process');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { codexInvocation, npmInvocation } = require('../../mcp-servers/codex/cli-invocation.cjs');
+const { codexInvocation, npmInvocation } = require('./tool-invocation.cjs');
 
 const EUROPE_PMC_NAME = 'europepmc';
 const FULLTEXT_NAME = 'fulltext_resolver';
@@ -57,9 +57,7 @@ function runtimePaths(homeDir, pathApi, platform) {
     resolverRoot: pathApi.join(root, 'fulltext-resolver'),
     resolverServer: pathApi.join(root, 'fulltext-resolver', 'server.mjs'),
     bundleRoot,
-    codexReviewerRoot: pathApi.join(bundleRoot, 'mcp-servers', 'codex'),
     codexReviewerServer: pathApi.join(bundleRoot, 'mcp-servers', 'codex', 'server.mjs'),
-    reviewerSkillsRoot: pathApi.join(bundleRoot, 'skills'),
     europePmcRoot,
     europePmcBinDir,
     europePmcExecutable: pathApi.join(
@@ -78,10 +76,6 @@ function expectedServers(paths, nodeBin) {
     [FULLTEXT_NAME]: {
       command: nodeBin,
       args: [paths.resolverServer],
-    },
-    [CODEX_REVIEWER_NAME]: {
-      command: nodeBin,
-      args: [paths.codexReviewerServer],
     },
   };
 }
@@ -246,30 +240,12 @@ async function installRuntimes(options) {
   } = options;
 
   const resolverSource = pathApi.join(packageRoot, 'mcp-servers', 'fulltext-resolver');
-  const codexReviewerSource = pathApi.join(packageRoot, 'mcp-servers', 'codex');
-  const skillsSource = pathApi.join(packageRoot, 'skills');
   if (!(await pathExists(fsApi, pathApi.join(resolverSource, 'server.mjs')))) {
     throw new Error(`Bundled Full-Text Resolver is missing: ${resolverSource}`);
-  }
-  if (!(await pathExists(fsApi, pathApi.join(codexReviewerSource, 'server.mjs')))) {
-    throw new Error(`Bundled BrainX Codex reviewer is missing: ${codexReviewerSource}`);
-  }
-  if (!(await pathExists(fsApi, skillsSource))) {
-    throw new Error(`Bundled BrainX skills are missing: ${skillsSource}`);
   }
 
   await fsApi.mkdir(paths.root, { recursive: true });
   await fsApi.cp(resolverSource, paths.resolverRoot, {
-    recursive: true,
-    force: true,
-  });
-  await fsApi.rm(paths.bundleRoot, { recursive: true, force: true });
-  await fsApi.mkdir(pathApi.dirname(paths.codexReviewerRoot), { recursive: true });
-  await fsApi.cp(codexReviewerSource, paths.codexReviewerRoot, {
-    recursive: true,
-    force: true,
-  });
-  await fsApi.cp(skillsSource, paths.reviewerSkillsRoot, {
     recursive: true,
     force: true,
   });
@@ -316,9 +292,6 @@ async function installRuntimes(options) {
   if (!(await pathExists(fsApi, paths.resolverServer))) {
     throw new Error(`Full-Text Resolver server was not created: ${paths.resolverServer}`);
   }
-  if (!(await pathExists(fsApi, paths.codexReviewerServer))) {
-    throw new Error(`BrainX Codex reviewer server was not created: ${paths.codexReviewerServer}`);
-  }
 }
 
 async function addServer(runner, codexBin, name, spec) {
@@ -341,6 +314,23 @@ async function removeServer(runner, codexBin, name) {
   );
 }
 
+async function retireReviewer(options, receipt) {
+  const { fsApi, pathApi, paths, runner, codexBin, stdout, packageRoot } = options;
+  const saved = receipt?.servers[CODEX_REVIEWER_NAME];
+  const existing = await getCodexServer(runner, codexBin, CODEX_REVIEWER_NAME);
+  const certified = saved?.args.length === 1 && pathApi.resolve(saved.args[0]) === paths.codexReviewerServer;
+  const standardLegacy = legacyReviewerSpec(existing, packageRoot, pathApi);
+  const env = existing?.transport?.env;
+  const matches = certified && matchesExpected(existing, saved) && (!env || !Object.keys(env).length);
+  if (existing && (matches || standardLegacy)) {
+    await removeServer(runner, codexBin, CODEX_REVIEWER_NAME);
+    writeLine(stdout, 'Removed the retired BrainX Codex reviewer registration.');
+  }
+  if (certified && (!existing || matches || standardLegacy)) {
+    await fsApi.rm(paths.bundleRoot, { recursive: true, force: true });
+  }
+}
+
 async function installLiteratureMcp(options) {
   const {
     fsApi,
@@ -349,20 +339,10 @@ async function installLiteratureMcp(options) {
     runner,
     codexBin,
     stdout,
-    packageRoot,
   } = options;
 
-  let expected = options.expected;
+  const expected = options.expected;
   const inspected = await inspectServers(runner, codexBin, expected);
-  const legacyReviewer = legacyReviewerSpec(
-    inspected[CODEX_REVIEWER_NAME].existing,
-    packageRoot,
-    pathApi,
-  );
-  if (legacyReviewer) {
-    expected = { ...expected, [CODEX_REVIEWER_NAME]: legacyReviewer };
-    inspected[CODEX_REVIEWER_NAME].matches = true;
-  }
   const conflicts = conflictingNames(inspected);
   if (conflicts.length) {
     throw new Error(
@@ -371,14 +351,9 @@ async function installLiteratureMcp(options) {
   }
 
   const receipt = await readRuntimeReceipt(paths, fsApi);
-  if (legacyReviewer && !receipt) {
-    writeLine(stdout, 'Keeping the existing BrainX Codex reviewer registration and settings.');
-  }
   if (!receiptOwns(receipt, expected)) {
     const exactButUnowned = Object.entries(inspected)
-      .filter(([name, state]) => (
-        state.matches && (name !== CODEX_REVIEWER_NAME || !legacyReviewer)
-      ))
+      .filter(([, state]) => state.matches)
       .map(([name]) => name);
     if (exactButUnowned.length) {
       throw new Error(
@@ -389,18 +364,19 @@ async function installLiteratureMcp(options) {
 
   const runtimesExist = await pathExists(fsApi, paths.europePmcExecutable)
     && await pathExists(fsApi, paths.resolverServer)
-    && await pathExists(fsApi, paths.codexReviewerServer)
     && await pathExists(fsApi, pathApi.join(paths.root, 'node_modules'));
   if (
     runtimesExist
     && receiptOwns(receipt, expected)
+    && !receipt.servers[CODEX_REVIEWER_NAME]
     && Object.values(inspected).every((state) => state.matches)
   ) {
+    await retireReviewer(options, receipt);
     writeLine(stdout, 'BrainX MCP servers are already registered.');
     return 0;
   }
 
-  await installRuntimes(options);
+  if (!runtimesExist) await installRuntimes(options);
 
   const added = [];
   try {
@@ -411,6 +387,7 @@ async function installLiteratureMcp(options) {
       }
     }
 
+    await retireReviewer(options, receipt);
     const nextReceipt = {
       schemaVersion: RUNTIME_SCHEMA_VERSION,
       servers: expected,
@@ -431,7 +408,7 @@ async function installLiteratureMcp(options) {
     throw error;
   }
 
-  writeLine(stdout, 'Registered Codex MCP servers: europepmc, fulltext_resolver, codex');
+  writeLine(stdout, 'Registered literature MCP servers: europepmc, fulltext_resolver');
   writeLine(stdout, 'Restart Codex or reload MCP configuration before using the new tools.');
   return 0;
 }
@@ -447,10 +424,9 @@ async function removeLiteratureMcp(options) {
 
   const receipt = await readRuntimeReceipt(paths, fsApi);
   const expectedNames = Object.keys(options.expected);
-  const receiptHasEveryServer = receipt
-    && expectedNames.every((name) => receipt.servers[name])
-    && Object.keys(receipt.servers).every((name) => expectedNames.includes(name));
-  const expected = receiptHasEveryServer ? receipt.servers : options.expected;
+  const receiptHasEveryServer = receiptOwns(receipt, options.expected);
+  const expected = receiptHasEveryServer
+    ? Object.fromEntries(expectedNames.map(name => [name, receipt.servers[name]])) : options.expected;
   const inspected = await inspectServers(runner, codexBin, expected);
   const conflicts = conflictingNames(inspected);
   if (conflicts.length) {
@@ -474,6 +450,7 @@ async function removeLiteratureMcp(options) {
       await removeServer(runner, codexBin, name);
     }
   }
+  await retireReviewer(options, receipt);
   await fsApi.rm(paths.root, { recursive: true, force: true });
   writeLine(stdout, 'Removed the BrainX MCP registrations and managed runtime.');
   return 0;

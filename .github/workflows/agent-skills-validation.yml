@@ -71,8 +71,6 @@ jobs:
           node-version: 24
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm test
-      - run: npm install --global @openai/codex@0.170.0 --no-audit --no-fund
-      - run: node .github/scripts/smoke-reviewer.mjs
 
   validate:
     name: Validate Agent Skills

@@ -13,7 +13,7 @@ class PointNeuronRoutingTests(unittest.TestCase):
     def test_skill_discovery_uses_brainspike(self):
         manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
         reviewer = json.loads(
-            (ROOT / "mcp-servers/codex/skills.json").read_text(encoding="utf-8")
+            (ROOT / "review/skills.json").read_text(encoding="utf-8")
         )
         for name, skills in (("installer", manifest["skills"]), ("reviewer", reviewer)):
             with self.subTest(discovery=name):
