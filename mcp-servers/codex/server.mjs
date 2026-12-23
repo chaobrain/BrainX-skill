@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AppServerClient } from './app-server.mjs';
+import { step5Reviewer } from './step5.mjs';
 
 const serverDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(serverDirectory, '../..');
@@ -85,8 +86,28 @@ const tools = [
       properties: { threadId: { type: 'string' }, prompt: { type: 'string' } },
     },
   },
+  {
+    name: 'step5-review', description: 'Default Step 5. Start at most one native read-only review of complete evidence, or use legacy Codex MCP when evidence is incomplete. Reuse the same reviewId for retries.',
+    inputSchema: {
+      type: 'object', required: ['reviewId', 'prompt', 'coverage', 'required'], additionalProperties: false,
+      properties: {
+        reviewId: { type: 'string' }, prompt: { type: 'string' }, model: { type: 'string' }, cwd: { type: 'string' },
+        coverage: { enum: ['none', 'training', 'fitting', 'training+fitting'] },
+        required: { type: 'object', additionalProperties: { type: 'array', items: { type: 'string' } } },
+        evidence: { type: 'string', description: 'Exact JSON packet returned by evidence.mjs --packet.' },
+      },
+    },
+  },
+  {
+    name: 'step5-reply', description: 'Read-only continuation of a saved Step 5 review. Reuse followupId for retries.',
+    inputSchema: { type: 'object', required: ['reviewId', 'followupId', 'prompt'], additionalProperties: false,
+      properties: { reviewId: { type: 'string' }, followupId: { type: 'string' }, prompt: { type: 'string' } } },
+  },
 ].map((tool) => ({ ...tool, outputSchema: {
-  type: 'object', properties: { threadId: { type: 'string' }, content: { type: 'string' } },
+  type: 'object', properties: { threadId: { type: 'string' }, content: { type: 'string' },
+    ...(tool.name.startsWith('step5-') && { route: { enum: ['native-cli', 'legacy-mcp'] }, reused: { type: 'boolean' },
+      packetSha256: { type: 'string' }, fallbackReason: { type: 'string' }, model: { type: 'string' } }),
+  },
   required: ['threadId', 'content'],
 } }));
 
@@ -111,13 +132,18 @@ function reviewOptions(args = {}, mcpServerNames = []) {
 }
 
 export function serve(client = new AppServerClient()) {
-  let initialization;
   let initialized = false;
   const active = new Map();
   const locks = new Set();
   const input = createInterface({ input: process.stdin, crlfDelay: Infinity });
   const write = (message) => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`);
   const error = (id, code, message) => write({ id, error: { code, message } });
+  const step5 = step5Reviewer({ contract: systemPrompt, instructions: skillInstructions,
+    references: coverage => [resolve(resolveSkillDirectory('brainx-general-guard'), 'SKILL.md'),
+      ...(coverage.includes('training') ? [reviewReferences.training] : []),
+      ...(coverage.includes('fitting') ? [reviewReferences.fitting] : [])]
+      .map(path => readFileSync(path, 'utf8')).join('\n\n'),
+    legacy: async (name, args, signal) => (await review(name, args, signal)).structuredContent });
 
   async function review(name, args, signal) {
     if (!args || typeof args.prompt !== 'string' || !args.prompt.trim()) {
@@ -126,6 +152,9 @@ export function serve(client = new AppServerClient()) {
     if (name === 'codex' && args.profile !== undefined) {
       throw new Error('profile is not supported; use explicit model, cwd or config overrides');
     }
+    signal.throwIfAborted();
+    await client.initialize();
+    signal.throwIfAborted();
     let threadId;
     if (name === 'codex') {
       const servers = args.cwd ? await client.readMcpServerNames(args.cwd) : client.mcpServerNames;
@@ -154,14 +183,13 @@ export function serve(client = new AppServerClient()) {
   async function dispatch(message, signal) {
     const { id, method, params } = message;
     if (method === 'initialize') {
-      if (initialization) throw Object.assign(new Error('Already initialized'), { code: -32600 });
-      initialization = client.initialize();
-      await initialization;
+      if (initialized) throw Object.assign(new Error('Already initialized'), { code: -32600 });
       initialized = true;
       return {
         protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(params?.protocolVersion)
           ? params.protocolVersion : '2024-11-05',
         capabilities: { tools: {} }, serverInfo: { name: 'brainx-codex-reviewer', version: '2.0.0' },
+        instructions: 'For a fresh BrainX modeling Step 5 iteration, use step5-review and keep its stable reviewId. Complete declared evidence uses native Codex CLI. Use step5-reply for explicit follow-up on that same review. The codex and codex-reply tools remain available for legacy callers.',
       };
     }
     if (method === 'ping') return {};
@@ -171,7 +199,13 @@ export function serve(client = new AppServerClient()) {
       if (!tools.some((tool) => tool.name === params?.name)) {
         throw Object.assign(new Error('Unknown reviewer tool'), { code: -32602 });
       }
-      try { return await review(params.name, params.arguments, signal); }
+      try {
+        if (params.name.startsWith('step5-')) {
+          const result = await step5(params.name, params.arguments, signal);
+          return { content: [{ type: 'text', text: result.content }], structuredContent: result };
+        }
+        return await review(params.name, params.arguments, signal);
+      }
       catch (failure) { return { isError: true, content: [{ type: 'text', text: failure.message }] }; }
     }
     throw Object.assign(new Error('Method not found'), { code: -32601 });

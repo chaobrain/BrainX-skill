@@ -77,7 +77,7 @@ function assertContract(options) {
 test('advertises legacy tool names over MCP after initializing App Server', async (t) => {
   const session = new Session(t); await session.initialize();
   const result = await session.call('tools/list');
-  assert.deepEqual(result.tools.map((tool) => tool.name), ['codex', 'codex-reply']);
+  assert.deepEqual(result.tools.map((tool) => tool.name), ['codex', 'codex-reply', 'step5-review', 'step5-reply']);
   assert.deepEqual(result.tools[1].inputSchema.required, ['threadId', 'prompt']);
 });
 

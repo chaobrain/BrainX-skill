@@ -281,12 +281,13 @@ Step 4 must eventually return inspectable run artifacts: the exact configuration
 
 ## Step 5: Ask Codex to review code and results
 
-Use the configured BrainX Codex MCP server. Its
-`mcp-servers/codex/system-prompt.md` is the authoritative review contract and is
-injected as `base-instructions` into every fresh `mcp__codex__codex` call. Do not
-duplicate that contract in this skill or paste it into the review request.
+Use `mcp__codex__step5-review` with a stable `reviewId` for the completed
+iteration. Reuse it across reconnects and restarts. Complete frozen evidence
+selects native read-only Codex CLI. A missing required attachment selects
+the legacy read-only reviewer before any native call. Both routes use the
+authoritative `mcp-servers/codex/system-prompt.md` contract.
 
-Start one fresh `mcp__codex__codex` call for each completed iteration. Send the
+Start one fresh Step 5 review for each completed iteration. Send the
 locked specification, step-1 study record, implementation and tests, acceleration
 evidence, experiment configuration, raw run artifacts, metrics, deterministic
 result assessment, claim-evidence matrix, proposed next action, and all evidence
@@ -296,9 +297,12 @@ classifying it, save it verbatim as `reviews/iteration-<N>.md`; do not reformat,
 summarize, or mix the main agent's analysis into that file. Read its verdict and
 follow the transition below in the current conversation.
 
-Before calling, verify that every listed path exists. Set the MCP call's working
-directory to the project root when the tool exposes a working-directory argument,
-then call `mcp__codex__codex` with a `prompt` in this form:
+Prepare the project-relative evidence packet with `evidence.mjs --packet` as
+described in the reviewer README. Declare the required paths under
+`specification`, `study`, `implementation`, `tests`, `run`, `assessment`, and
+`coverage` when training or fitting applies. Include the packet as `evidence`
+and use the original work directory as `cwd` for legacy path-based fallback.
+Use a `prompt` in this form:
 
 ```text
 Review completed BrainX iteration <N>.
@@ -350,17 +354,13 @@ its manifest, provenance, and the exact result files needed for verification.
 Do not omit an unfavorable, failed, or excluded run when it affects the proposed
 scientific outcome.
 
-When the reviewer's read-only process cannot open local paths, use the calling
-host's existing project access to prepare the evidence before starting a fresh
-review. See the Codex reviewer README's **Prepare evidence by path** procedure.
-Use the original Step 5 request as the prompt and include the required review
-references and evidence files. Preserve the generated prompt and verify the
-returned packet digest before recording the review. If the calling host cannot
-read the required inputs or supply a complete evidence summary, use `BLOCKED`.
-
-Do not start an iteration review with `mcp__codex__codex-reply`; only a fresh
-`codex` call receives the injected system prompt. If the configured MCP server is
-unavailable, take the `BLOCKED` transition below.
+Preserve the packet and the returned transport receipt. Use
+`mcp__codex__step5-reply` with the original `reviewId` and a stable `followupId`
+for explicit read-only continuation on the recorded thread. A repeat call with
+unchanged input returns its saved receipt. A started call with uncertain outcome
+is blocked from resubmission. If the configured service predates Step 5 routing,
+use `mcp__codex__codex` only when no call was submitted through the new route.
+If the configured service is unavailable, take the `BLOCKED` transition below.
 
 For a non-interactive Codex host, configure the MCP registration with
 `default_tools_approval_mode = "approve"`; otherwise the host cannot present an
@@ -377,7 +377,7 @@ Collect the records for the applicable outcome, then append a new step-5 checkpo
 | `BLOCKED` | Preserve all artifacts, run diagnostic closure, and set `Report status: blocked` and `Review outcome: BLOCKED`. Record the blocker and available call evidence, set `Resume at` to `N/5`, and pause until the blocker changes. |
 | `PASS` | Record the accepted code/result scope and set `Resume at` to `N/6`. |
 
-Do not argue with a refusal inside step 5 and do not substitute self-review for the MCP Codex call. The next Codex call occurs only after the refusal has passed through package restudy, revised implementation, acceleration, and experiment execution.
+Do not argue with a refusal inside Step 5 or substitute self-review for independent review. Start a new iteration review after package restudy, revised implementation, acceleration, and experiment execution.
 
 **Step result:** a new step-5 checkpoint with its outcome and resume target, a current `report.md`, and a preserved `reviews/iteration-<N>.md` when the reviewer returned a report.
 
