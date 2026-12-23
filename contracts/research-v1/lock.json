@@ -1,8 +1,9 @@
 {
   "version": 1,
   "files": {
-    "common.md": "d4298357f7041eb19c9ebcf25bc18493b1ac7c6177e57cac67bb1ff3bf432428",
+    "common.md": "927156751ac498c876539d6b07c0db1100ead9569dc3e95f1f5738504cce3977",
     "qualification.schema.json": "9a0c8e02fa75bc4e396f03e0a5efaee7357a83f8eae932e0231e2c861c46acac",
-    "formal-qualification.schema.json": "35404c129220f4e9470d1533b0b5ce4ccaf1d387c412eef46467e84c884cdd88"
+    "formal-qualification.schema.json": "35404c129220f4e9470d1533b0b5ce4ccaf1d387c412eef46467e84c884cdd88",
+    "local-evidence.schema.json": "63dfa1e5429cd6245a38e0ff8f134c1870c2fdb0b54363336f50ea0777ab4b3d"
   }
 }

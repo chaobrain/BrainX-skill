@@ -14,4 +14,4 @@ Import `research-check.md` through Studio's Markdown import to see the same repo
 
 This fixture compares synthetic voltage decay in mV with its analytic solution at a fixed tolerance. Run with `--tolerance-mv 1e-12` to observe a numerical FAIL on the tested float32 implementation. Altering a frozen record in place makes recomputation unavailable. A fresh run always has a distinct execution ID.
 
-The qualification status is UNVERIFIED for this fixture. Running the same evaluator confirms its numerical judgment on the stored values. Formal qualification requires authorization, provenance and whichever review the frozen policy requires. The fixture covers protocol, RunSpec, Run, assessment and conclusion records.
+The report gives the recomputed numerical assessment, the local Run reference and the demonstration's review requirement separately. The local Run is a process observation. For a remote experiment, retain the original backend job ID and receipt. Open `brainx-review` for a separate read-only review of the frozen evidence.

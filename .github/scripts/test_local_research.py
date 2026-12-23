@@ -91,13 +91,17 @@ class LocalDecayTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             success = local_decay.run_demo(directory, 1e-4)
-            first = local_decay.qualification(directory, success)
-            self.assertEqual(first["status"], "UNVERIFIED")
+            first = local_decay.check_evidence(directory, success)
+            self.assertNotIn("status", first)
             self.assertEqual(first["evaluation"], "PASS")
-            self.assertEqual(local_decay.qualification(directory, success), first)
+            self.assertEqual(first["independent_review"], "NOT_REQUIRED")
+            self.assertEqual(first["execution"], "REPORTED_SUCCEEDED")
+            self.assertNotIn("qualification", local_decay.markdown(first))
+            self.assertEqual(local_decay.check_evidence(directory, success), first)
+            self.assertFalse((directory / "receipts").exists())
 
             strict = local_decay.run_demo(directory, 1e-12)
-            second = local_decay.qualification(directory, strict)
+            second = local_decay.check_evidence(directory, strict)
             self.assertNotEqual(second["run_ref"], first["run_ref"])
             self.assertEqual(second["evaluation"], "FAIL")
 
@@ -109,12 +113,12 @@ class LocalDecayTests(unittest.TestCase):
             forged_conclusion = append_record(records, {
                 **conclusion, "refs": {**conclusion["refs"], "assessment": forged},
             })
-            rejected = local_decay.qualification(directory, forged_conclusion)
+            rejected = local_decay.check_evidence(directory, forged_conclusion)
             self.assertEqual(rejected["evaluation"], "UNKNOWN")
             self.assertIn("Recorded assessment differs from recomputation", rejected["missing"])
 
             record_path(records, first["run_ref"]).unlink()
-            self.assertEqual(local_decay.qualification(directory, success)["evaluation"], "UNKNOWN")
+            self.assertEqual(local_decay.check_evidence(directory, success)["evaluation"], "UNKNOWN")
 
 
 if __name__ == "__main__":

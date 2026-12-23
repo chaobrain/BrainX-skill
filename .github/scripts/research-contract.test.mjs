@@ -8,10 +8,10 @@ const directory = 'contracts/research-v1';
 const bytes = (root, name) => readFileSync(resolve(root, directory, name), 'utf8').replaceAll('\r\n', '\n');
 const localLock = JSON.parse(bytes('.', 'lock.json'));
 
-test('pins the joint research specification and local qualification schema', () => {
+test('pins the joint evidence specification and archived qualification schemas', () => {
   assert.equal(localLock.version, 1);
   assert.deepEqual(Object.keys(localLock.files).sort(),
-    ['common.md', 'formal-qualification.schema.json', 'qualification.schema.json']);
+    ['common.md', 'formal-qualification.schema.json', 'local-evidence.schema.json', 'qualification.schema.json']);
   for (const [name, hash] of Object.entries(localLock.files)) {
     assert.equal(createHash('sha256').update(bytes('.', name)).digest('hex'), hash, name);
   }

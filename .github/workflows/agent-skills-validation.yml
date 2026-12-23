@@ -181,6 +181,3 @@ jobs:
         run: |
           python -B .github/scripts/test_local_research.py
           python -B .github/scripts/test_decay_batch.py
-
-      - name: Test attested review records and qualification
-        run: python -B .github/scripts/test_formal_research.py

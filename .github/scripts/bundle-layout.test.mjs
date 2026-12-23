@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   rmSync,
@@ -23,6 +24,12 @@ test('validates the repository with grouped package skills', async () => {
   }
   assert.ok(result.skills.some((skill) => skill.name === 'brainspike'));
   assert.ok(!result.skills.some((skill) => skill.name === 'brainpy-state'));
+  for (const path of ['brainx-research/scripts/formal.py', 'brainx-review/scripts/review.py',
+    'brainx-review/references/trust.template.json', 'brainx-review/references/p3-deployment-handoff.md']) {
+    assert.equal(existsSync(join(repositoryRoot, 'skills', path)), false, path);
+  }
+  assert.ok(existsSync(join(repositoryRoot, 'skills/brainx-review/references/native-review.md')));
+  assert.ok(existsSync(join(repositoryRoot, 'contracts/research-v1/formal-qualification.schema.json')));
   assert.match(
     result.skills.find((skill) => skill.name === 'brainstate').sourcePath,
     /skills[/\\]package-skills[/\\]brainstate$/,

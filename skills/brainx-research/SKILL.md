@@ -22,9 +22,7 @@ Use an isolated directory or Git worktree for each contributor. Give one actual 
 
 Pass actual measurements by dimension on the Run, with its backend, execution scope, and real execution ID. Provide in-flight and reserve estimates separately. Set `history_complete` only after reconciling the applicable history with the backend. Missing measurements or conflicting values leave the remaining estimate unknown.
 
-Open [the CPU demonstration](references/local-decay.md) to run a fixed BrainState method, inspect its evidence and reproduce the qualification check. Load the installed `brainx-evaluate` skill for comparison rules and `brainx-review` when policy requires independent assessment.
-
-For the attested CPU reference workflow, open `brainx-review` → `references/attested-review.md` before authorizing or running the frozen RunSpec.
+Open [the CPU demonstration](references/local-decay.md) to run a fixed BrainState method and recompute its numerical assessment. Record numerical assessments, independent review verdicts and actual backend receipts separately. Load `brainx-evaluate` for comparison rules and `brainx-review` for the independent review required by the frozen policy.
 
 For a finite BrainState batch, see [the comparison and frontier fixture](references/finite-comparison.md).
 

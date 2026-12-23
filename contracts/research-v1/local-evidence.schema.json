@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainX local reference evidence report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "conclusion_ref",
+    "independent_review",
+    "evaluation",
+    "execution",
+    "verified_facts",
+    "missing",
+    "limitations"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "conclusion_ref": {
+      "type": "string"
+    },
+    "protocol_ref": {
+      "$ref": "#/$defs/frozenReference"
+    },
+    "assessment_ref": {
+      "$ref": "#/$defs/frozenReference"
+    },
+    "run_ref": {
+      "$ref": "#/$defs/frozenReference"
+    },
+    "independent_review": {
+      "enum": [
+        "NOT_REQUIRED",
+        "UNKNOWN"
+      ]
+    },
+    "evaluation": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "UNKNOWN"
+      ]
+    },
+    "execution": {
+      "enum": [
+        "REPORTED_SUCCEEDED",
+        "UNKNOWN"
+      ]
+    },
+    "method": {
+      "const": "analytic-linear-voltage-decay/v1"
+    },
+    "verified_facts": {
+      "$ref": "#/$defs/messages"
+    },
+    "missing": {
+      "$ref": "#/$defs/messages"
+    },
+    "limitations": {
+      "type": "array",
+      "$ref": "#/$defs/messages",
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "frozenReference": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}@[0-9a-f]{64}$"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

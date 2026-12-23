@@ -32,7 +32,7 @@ def implementation(decay):
             for module in (__file__, Path(__file__).with_name("tree.py"), decay.__file__)}
 
 
-def prepare_demo(directory, tolerance, *, formal_author=None):
+def prepare_demo(directory, tolerance):
     if not math.isfinite(tolerance) or tolerance <= 0:
         raise ValueError("Tolerance must be finite and positive")
     decay = evaluation_module()
@@ -43,9 +43,6 @@ def prepare_demo(directory, tolerance, *, formal_author=None):
         "tolerance_mv": tolerance,
         "review_required": False,
     }
-    if formal_author is not None:
-        policy.update(author=formal_author, review_required=True,
-                      review_phases=["pre", "post"], acceptance="absolute-tolerance/v1")
     root = "local-decay-" + digest(encode(policy))[:24]
 
     def add(record_id, kind, refs, content):
@@ -110,10 +107,10 @@ def execute_demo(directory, spec_ref):
     })
 
 
-def qualification(directory, conclusion_ref):
+def check_evidence(directory, conclusion_ref):
     result = {
-        "version": 1, "conclusion_ref": conclusion_ref, "status": "UNVERIFIED",
-        "evaluation": "UNKNOWN", "execution": "UNKNOWN", "verified_facts": [],
+        "version": 1, "conclusion_ref": conclusion_ref,
+        "evaluation": "UNKNOWN", "independent_review": "UNKNOWN", "execution": "UNKNOWN", "verified_facts": [],
         "missing": [], "limitations": ["Synthetic fixture and locally writable execution records"],
     }
     try:
@@ -124,6 +121,10 @@ def qualification(directory, conclusion_ref):
         result.update(protocol_ref=conclusion["refs"]["protocol"],
                       assessment_ref=conclusion["refs"]["assessment"])
         protocol = records[result["protocol_ref"]]["content"]
+        if protocol.get("review_required") is False:
+            result["independent_review"] = "NOT_REQUIRED"
+        else:
+            result["missing"].append("Independent review must be read from its original report")
         assessment = records[result["assessment_ref"]]
         run = records[assessment["refs"]["run"]]
         spec = records[run["refs"]["spec"]]["content"]
@@ -142,11 +143,8 @@ def qualification(directory, conclusion_ref):
             raise ValueError("Recorded assessment differs from recomputation")
         result["evaluation"] = evaluation["result"]
         result["verified_facts"].append("Recomputed the numerical assessment on the recorded trajectory")
-        if protocol.get("review_required") is not False:
-            result["missing"].append("Applicable independent review receipt")
     except (OSError, ValueError, TypeError, KeyError, OverflowError) as error:
         result["missing"].append(str(error))
-    result["missing"].append("Independently verifiable execution provenance and formal research authorization")
     return result
 
 
@@ -156,8 +154,8 @@ def markdown(result):
     details = [f"- {item}" for group in ("verified_facts", "missing", "limitations") for item in result[group]]
     return "\n".join([
         "# BrainX CPU reference check", "",
-        f"Research qualification **{result['status']}**",
         f"Numerical evaluation **{result['evaluation']}**",
+        f"Independent review **{result['independent_review']}**",
         f"Execution evidence **{result['execution']}**",
         "", *references, "", *details, "",
     ])
@@ -179,7 +177,7 @@ def main():
         ref = run_demo(args.directory, args.tolerance_mv)
     else:
         ref = args.conclusion_ref
-    result = qualification(args.directory, ref)
+    result = check_evidence(args.directory, ref)
     print(markdown(result) if args.markdown else json.dumps(result, indent=2))
 
 

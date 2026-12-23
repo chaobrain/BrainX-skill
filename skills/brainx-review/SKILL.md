@@ -21,4 +21,4 @@ Before asking for a new review, inspect the saved review and execution state. Fo
 | REFUSE | Send specific findings to the owner and request required review of the revised version. |
 | BLOCKED | Record the missing capacity, identity, access or evidence and limit the conclusion. |
 
-Open [the attested review workflow](references/attested-review.md) for the supported CPU reference method, receipt formats, exact review binding and the shared qualification command. Use its fixture mode to exercise the chain before enabling deployment trust.
+Keep the independent review verdict and its original evidence separate from the numerical assessment and backend receipt. Preserve historical `QUALIFIED` and `FIXTURE_VERIFIED` reports with their original bytes, inputs and method revision. New projects record these three evidence sources separately and have no deployment-signature intake or qualification issuance step.
